@@ -6,7 +6,9 @@ description: Verifieer lokale site-updates, bronverschillen, offline afhankelijk
 # Onafhankelijk verifiëren
 
 - Controleer manifest, vergelijking en de lijst van lokale afwijkingen. Elke
-  gewijzigde of nieuwe bron moet zijn verwerkt of expliciet geblokkeerd.
+  gewijzigde of nieuwe bron moet zijn verwerkt of expliciet geblokkeerd. Nieuwe
+  upstream-doelen horen standaard in de repo; controleer dat ieder doel is
+  toegevoegd of met reden en deblokkade-opties in de blockerlijst staat.
   Controleer dat eerdere lokale functies niet zijn overschreven.
 - Voer `npm run site:test` en `npm run site:verify -- <run-id>` uit. Het
   laatste controleert de downloadkopie, niet de geïntegreerde website.

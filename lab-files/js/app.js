@@ -65,7 +65,7 @@
     }
     vak.type = 'checkbox';
     vak.className = 'check';
-    const titel = stap.querySelector('h3')?.textContent?.trim() || 'Stap';
+    const titel = stap.querySelector('h3')?.textContent?.trim() || stap.querySelector('h2')?.textContent?.trim() || 'Stap';
     vak.setAttribute('aria-label', `Afgerond: ${titel}`);
     vak.checked = Boolean(staat[sleutel]);
     stap.classList.toggle('is-done', vak.checked);

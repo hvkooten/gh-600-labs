@@ -10,24 +10,36 @@ description: Integreer bovenstroomse sitewijzigingen zorgvuldig en houd lokale a
    herschreven kopie onder `site`; de vergelijking noemt de doelbestanden.
    Behandel de lijst als verplicht behoudscontract: controleer ieder item en
    neem samenhangende HTML, CSS en JavaScript samen mee in de beoordeling.
-2. Bij `onbekende-basis`: er is geen betrouwbare eerdere bronversie. Vergelijk
+2. Voeg nieuwe upstream-doelbestanden standaard aan de repo toe; voor een
+   nieuw doel is geen historische basis nodig. Controleer eerst inhoud,
+   afhankelijkheden, veiligheid en bestemming. Pas relatieve paden,
+   stylesheet-/scriptverwijzingen en navigatie aan de lokale structuur aan.
+   Gebruik bestaande gedeelde assets zoals `lab-files/js/app.js` en
+   `lab-files/css/styles.css` in plaats van upstream-hashbestanden te kopiëren.
+   Inspecteer archieven zonder code uit te voeren. Voeg een doel niet toe als
+   een concrete veiligheids-, privacy-, ontbrekende-afhankelijkheids- of
+   bestemmingsblokkade dit onwerkbaar maakt; registreer het dan als blocker.
+3. Bij `onbekende-basis`: er is geen betrouwbare eerdere bronversie. Vergelijk
    bron en lokale versie inhoudelijk, documenteer lokale afwijkingen en behoud
    die. Verwerk alleen wijzigingen waarvan bedoeling en veiligheid duidelijk
    zijn; meld de rest als conflict. Gebruik geen bulkvervanging.
-3. Bij een bestaande basis: vergelijk de oude ruwe bron in de bijbehorende run
+4. Bij een bestaande basis: vergelijk de oude ruwe bron in de bijbehorende run
    met de nieuwe ruwe bron en de actuele lokale versie. Pas alleen de
    bovenstroomse wijziging toe. Bij `beide-gewijzigd` is handmatige
    drie-wegbeoordeling verplicht. `niet-meer-ontdekt` bewijst geen verwijdering:
    verwijder geen lokaal bestand automatisch.
-4. Zet verwijzingen om naar de bestaande lokale structuur, inclusief menu's
+5. Zet verwijzingen om naar de bestaande lokale structuur, inclusief menu's
    die uit `lab-files/js/app.js` worden opgebouwd. Houd externe diensten,
    formulieren en privacy-effecten expliciet; stuur nooit persoonsgegevens.
    Breng benodigde assets alleen over na inspectie en pas alle bijbehorende
    verwijzingen aan. Laat externe navigatie buiten scope online.
-5. Houd `SITE-LOCAL-CHANGES.md` bij met per bestand de lokale afwijking,
-   reden, bewijs en status. Het gegenereerde `local-changes.json` bevat
-   hashstatussen, niet de semantische beschrijving.
-6. Laat de verifier controleren. Alleen na volledige verwerking, geen
+6. Houd `SITE-LOCAL-CHANGES.md` bij met per bestand de lokale afwijking,
+   reden, bewijs en status. Voeg een blockerlijst toe met per issue eerst de
+   aanbevolen deblokkade-optie, daarna alternatieven, benodigde goedkeuring en
+   gevolgen. Elk nieuw doel moet zijn toegevoegd of daar expliciet staan. Het
+   gegenereerde `local-changes.json` bevat hashstatussen, niet de semantische
+   beschrijving.
+7. Laat de verifier controleren. Alleen na volledige verwerking, geen
    onopgeloste conflicten en een geslaagde verificatie mag je op verzoek van de
    orchestrator `npm run site:compare -- --accept <run-id>` uitvoeren. Dit
    commando voert ook de regressietests uit en weigert een basis bij fouten.

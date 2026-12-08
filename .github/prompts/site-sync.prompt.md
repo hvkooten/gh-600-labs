@@ -6,7 +6,10 @@ agent: site-orchestrator
 
 Start de GH-600-site-update met de skill `site-orchestration`. Download eerst
 naar een aparte run, vergelijk met de lokale bestanden, inventariseer en behoud
-lokale aanpassingen, integreer veilige bovenstroomse wijzigingen en laat ze
+lokale aanpassingen, voeg nieuwe bronbestanden standaard toe na
+veiligheids-/afhankelijkheidscontrole en werk lokale verwijzingen bij. Laat
+resterende blockers met de aanbevolen deblokkade-optie eerst documenteren en
 onafhankelijk controleren. Herhaal verbeteren en controleren maximaal drie
 keer. Leg alleen na volledige verwerking en geslaagde verificatie een nieuwe
-basis vast. Meld conflicten, uitgesloten bronnen en niet-uitgevoerde controles.
+basis vast. Meld toegevoegde bestanden, blockers, uitgesloten bronnen en
+niet-uitgevoerde controles.

@@ -11,7 +11,12 @@ description: Orkestreer een begrensde download-vergelijk-merge-controlelus voor 
 2. Geef run-id en vergelijking aan `site-integrator`. Vraag om selectieve
    integratie en de lijst `SITE-LOCAL-CHANGES.md`. Bij een onbekende
    basis is vergelijken van beide volledige versies nodig; neem niet aan dat
-   verschillen automatisch bronwijzigingen zijn.
+   verschillen automatisch bronwijzigingen zijn. Laat alle nieuwe
+   upstream-doelbestanden standaard toevoegen nadat ze op inhoud, veiligheid
+   en afhankelijkheden zijn gecontroleerd; pas lokale paden en verwijzingen
+   aan. Vereis dat elk nieuw doel is geïntegreerd of als blocker is vastgelegd.
+   Vraag om een blockerlijst met de best voorgestelde deblokkade-optie eerst,
+   gevolgd door alternatieven.
 3. Geef run-id, wijzigingen en lokale afwijkingen aan `site-verifier`. Vraag om
    controle van HTML, CSS, JS, menu-links, Unicode, lokale bestanden en gedrag.
 4. Laat `site-integrator` de concrete bevindingen corrigeren en roep de
@@ -22,7 +27,8 @@ description: Orkestreer een begrensde download-vergelijk-merge-controlelus voor 
    `npm run site:compare -- --accept <run-id>`. Deze actie vervangt de vorige
    basis en voert de regressietests uit. Bij een gedeeltelijke update of
    falende tests nooit accepteren.
-6. Meld de resultaten inclusief niet-gecontroleerde aspecten, online bronnen en
+6. Meld de resultaten inclusief toegevoegde doelen, blockers met gerangschikte
+   deblokkade-opties, niet-gecontroleerde aspecten, online bronnen en
    uitgesloten documenten. Claim geen volledige offline werking zonder bewijs.
 
 Geen sitegegevens naar een externe dienst sturen, geen formulieren indienen,

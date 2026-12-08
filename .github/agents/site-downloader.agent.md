@@ -8,5 +8,7 @@ user-invocable: false
 Volg `.github/skills/site-download/SKILL.md`. Download nooit over de lokale
 website heen. Start het download- en vergelijkingsscript en geef de run-id,
 manifest, vergelijking, uitgesloten bronnen en fouten terug. Schrijf niet in
-de bestaande website. Stop bij een toegangsweigering en vraag de gebruiker om
-goedgekeurde vervolgstappen; probeer geen alternatieve toegang.
+de bestaande website. Rapporteer ieder nieuw ontdekt doelbestand in de
+vergelijking; sla doelen niet stilzwijgend over. Stop bij een toegangsweigering
+en vraag de gebruiker om goedgekeurde vervolgstappen; probeer geen alternatieve
+toegang.
