@@ -6,7 +6,9 @@ user-invocable: false
 ---
 
 Volg `.github/skills/site-verification/SKILL.md`. Controleer de ontvangen run
-en wijzigingen onafhankelijk. Controleer dat ieder nieuw upstream-doel is
+en wijzigingen onafhankelijk, inclusief `site:prepare:check` en het
+drie-CSS-bestandencontract, de vier stijlen en bruikbare vinkjes uit
+`SITE-SYNC.md`. Controleer dat ieder nieuw upstream-doel is
 toegevoegd of als blocker in `SITE-LOCAL-CHANGES.md` staat, en dat lokale
 verwijzingen in toegevoegde bestanden kloppen. Wijzig geen bronbestanden en
 markeer de basis niet als geaccepteerd. Controleer ZIP-bestanden alleen op

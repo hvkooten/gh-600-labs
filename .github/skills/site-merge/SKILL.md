@@ -39,13 +39,21 @@ description: Integreer bovenstroomse sitewijzigingen zorgvuldig en houd lokale a
    formulieren en privacy-effecten expliciet; stuur nooit persoonsgegevens.
    Breng benodigde assets alleen over na inspectie en pas alle bijbehorende
    verwijzingen aan. Laat externe navigatie buiten scope online.
-6. Houd `SITE-LOCAL-CHANGES.md` bij met per bestand de lokale afwijking,
+6. Volg het presentatiecontract in `SITE-SYNC.md`. Behoud de gegenereerde
+   `lab-files/css/styles.css` met bronrecords; overschrijf deze nooit met een
+   upstream-stylesheet. Behoud `fonts.css`, `themes.css`, `presentation.js`
+   en de lokale appfuncties. Lokaliseer assetverwijzingen en voer na HTML-merge
+   `npm run site:prepare` en `npm run site:prepare:check` uit.
+   Importeer beoordeelde gedeelde bron-CSS expliciet met
+   `npm run site:prepare -- --source-css "logisch/pad.css=goedgekeurd/bestand.css"`.
+   Controleer de bruine bronklassen, vier stijlen, favicon en checkboxen.
+7. Houd `SITE-LOCAL-CHANGES.md` bij met per bestand de lokale afwijking,
    reden, bewijs en status. Voeg een blockerlijst toe met per issue eerst de
    aanbevolen deblokkade-optie, daarna alternatieven, benodigde goedkeuring en
    gevolgen. Elk nieuw doel moet zijn toegevoegd of daar expliciet staan. Het
    gegenereerde `local-changes.json` bevat hashstatussen, niet de semantische
    beschrijving.
-7. Laat de verifier controleren. Alleen na volledige verwerking, geen
+8. Laat de verifier controleren. Alleen na volledige verwerking, geen
    onopgeloste conflicten en een geslaagde verificatie mag je op verzoek van de
    orchestrator `npm run site:compare -- --accept <run-id>` uitvoeren. Dit
    commando voert ook de regressietests uit en weigert een basis bij fouten.

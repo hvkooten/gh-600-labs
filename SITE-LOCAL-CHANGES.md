@@ -1,5 +1,37 @@
 # Te behouden lokale aanpassingen
 
+## Actueel presentatiecontract
+
+Dit contract vervangt de eerdere beschrijvingen van losse CSS en de tweestanden-
+layoutwissel hieronder. Alle 27 rootpagina's gebruiken dezelfde PNG-favicon en
+uitsluitend `lab-files/css/fonts.css`, `lab-files/css/styles.css` en
+`lab-files/css/themes.css`. Er staan geen CSS-blokken of style-attributen meer
+in de pagina's. `styles.css` bewaart de oorspronkelijke regels/klassen met
+bronmetadata en geïsoleerde paginascopes; niet overschrijven bij een sync.
+De vroegere `labstijl.css`, `index-layouts.css` en de twee app-stylesheets zijn
+hierin opgenomen. De app zelf blijft geblokkeerd.
+
+`lab-eigenwerk.html` is de bruine referentie. De officiële kleuren,
+kolomindeling en licht/donkerwaarden blijven behouden. De afzonderlijke lokale
+laag `themes.css` biedt daarnaast blauw, bosgroen en aubergine.
+`lab-files/js/presentation.js` bewaart de stijl onder `gh600-site-style-v1`
+en migreert de oude indexkeuze. Alle pagina's hebben de stijlkeuze bovenaan.
+
+Getekende `.ok`-checklists zijn echte, gelabelde checkboxen geworden met eigen
+opslag `gh600-checklists-v1`; ze veranderen de bestaande stap-totalen niet.
+De alles-knoppen nemen stappen en checklistvakjes mee. De labgids behoudt zijn
+eigen opslag en notities; de alles-knop wijzigt alleen de vinkjes. Het
+oefenexamen behoudt de bedoelde antwoordvergrendeling na nakijken.
+Het linker inhoudsmenu markeert de afgeronde stappen. De gedeelde app herstelt
+de invul- en beoordelingsvelden van de officiële lab-4-tabel.
+
+Na iedere integratie zijn `npm run site:prepare`, `npm run site:prepare:check`
+en de bestaande regressietests verplicht. Het script verwerkt ook nieuwe
+rootpagina's; goedgekeurde wijzigingen in een gedeelde bronstylesheet worden
+expliciet geïmporteerd met `--source-css logisch/pad.css=goedgekeurd/bestand.css`.
+Zie `SITE-SYNC.md` voor de volledige werkwijze. Google Fonts blijven online
+nodig. De bestaande inhoudelijke syncblockers blijven ongewijzigd.
+
 ## Vervolg run 2026-12-08T12-26-36-703Z-6032
 
 Deze actuele status gaat vóór de historische runnotities hieronder. Geen basis
@@ -7,7 +39,7 @@ geaccepteerd. `comparison.json` en `local-changes.json` blijven de momentopname
 van vóór de integratie; hun `nieuw-bovenstrooms` betekent niet dat het doel nog
 ontbreekt.
 
-### Toegevoegd en lokale keuzes
+### Toegevoegd en lokale keuzes (historisch, presentatiecontract gaat voor)
 
 - `labstijl.css`: eigen stylesheet voor de andere labstijl, niet dezelfde
   stylesheet als `lab-files/css/styles.css`; geen gehashte kopie.
@@ -20,7 +52,16 @@ ontbreekt.
   `06 - Mini-lab Break Your Agent.html` en
   `07 - Mini-lab Spec-Driven Development.html`: onderlinge navigatie blijft
   lokaal; links naar de drie uitgesloten docs blijven online. De links naar de
-  geblokkeerde starter-app zijn vervangen door een beschikbaarheidsmelding.
+  geblokkeerde starter-app zijn vervangen door een beschikbaarheidsmelding. Elk
+  mini-lab linkt bovenin terug naar `index.html` en gebruikt de gedeelde
+  `lab-files/js/app.js` en `labstijl.css`. De voorbereiding en genummerde
+  stappen krijgen afvinkbare checkboxen; voortgang wordt onder
+  `gh600-lab-v1` opgeslagen en als voltooid in het bovenmenu getoond. De
+  knop onderaan zet alle checkboxen van de huidige pagina aan of uit. De
+  linkerzijbalk toont per mini-lab een uitklapbare takenlijst met de individuele
+  afvinkstatus; taaknamen worden onder `gh600-mini-task-titles-v1` bewaard. De
+  handmatige routes in mini-lab 5 en 7 zijn optioneel en tellen niet mee voor
+  de voltooiingsstatus.
 - `oefenexamen.html`: lokaal oefenexamen met browseropslag; verwijzing naar
   `oud-examen.html` blijft lokaal.
 - `oud-examen.html`: gebruikt gedeelde `./lab-files/css/styles.css`,
@@ -33,11 +74,15 @@ ontbreekt.
   `downloads/starterkit-mini-lab-6.zip` en
   `downloads/software-factory-kit.zip`: toegevoegd, byte-identiek aan de ruwe
   runbron. `.gitignore` laat uitsluitend deze drie `downloads/`-bestanden toe.
-- `index.html` heeft nu kaarten voor de mini-labs en beide examens; de al
-  kapotte appkaart vermeldt de blokkade. `lab-files/js/app.js` bevat de nieuwe
-  menu-items buiten de bestaande pagerreeks. `lab-sf.html` biedt de lokale
-  software-factory-kit aan; `lab-aw.html` waarschuwt voor de geblokkeerde demo.
-  De bestaande voltooi-, voortgangs-, tabel- en overlaylogica blijft behouden.
+- `index.html` heeft nu kaarten voor de mini-labs en beide examens. De inline
+  CSS is verplaatst naar `lab-files/css/index-layouts.css`; de index gebruikt
+  de upstream-klassen en kan tussen de nieuwe en oude vormgeving wisselen. Die
+  keuze wordt onder `gh600-index-layout` bewaard. `lab-files/js/index-layout.js`
+  handelt de wissel af. `lab-files/js/app.js` toont per mini-lab de
+  afgevinkte taken in de linkerzijbalk en bevat de nieuwe menu-items buiten de
+  bestaande pagerreeks. `lab-sf.html` biedt de lokale software-factory-kit
+  aan; `lab-aw.html` waarschuwt voor de geblokkeerde demo. De bestaande
+  voltooi-, voortgangs-, tabel- en overlaylogica blijft behouden.
 - Voor de mini-labs, het werkblad en het oefenexamen zijn de onbruikbare
   downloadkopie-fontpaden vervangen door de oorspronkelijke online Google
   Fonts-URL. De fonts en de uitgesloten docs zijn niet offline beschikbaar.
@@ -104,9 +149,9 @@ toegevoegde ZIP's byte-identiek zijn aan hun ruwe runbron; dit was geen
 inhoudelijke vergelijking. De twee concrete risico's hierboven blijven
 blockers.
 
-### Verificatie en beperkingen
+### Verificatie en beperkingen van de eerdere integratie
 
-- `npm run site:test`: 20 geslaagd. `npm run site:verify --
+- `npm run site:test`: 30 geslaagd. `npm run site:verify --
   2026-12-08T12-26-36-703Z-6032`: 296 verwijzingen, nul fouten, drie uitgesloten
   docs, 21 externe verwijzingen; dit verifieert de downloadkopie.
 - Lokale nieuwe pagina's: statische verwijzingen en fragmenten, syntaxis van

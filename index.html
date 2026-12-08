@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="nl">
+<html lang="nl" data-site-page="page-0eb547304658" data-site-family="blue" data-site-style="brown">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,32 +7,38 @@
   <title>GH-600 Agent Lab: van user story naar gecontroleerde PR | Skills4-IT</title>
   <meta name="description" content="Praktijklab GH-600: bouw stap voor stap een repository waarin GitHub Copilot-agents een user story oppakken, binnen afgedwongen grenzen.">
   <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/">
-  <link rel="icon" href="../../favicon.ico" sizes="any">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="./lab-files/css/fonts.css">
-  <link rel="stylesheet" href="./lab-files/css/styles.css">
+
   <script>try{if(!localStorage.getItem('gh600-gegevens-verstuurd'))document.documentElement.classList.add('gate')}catch(e){}</script>
   <script src="./lab-files/js/app.js" defer></script>
+<link rel="icon" href="./lab-files/images/favicon.png" type="image/png">
+<link rel="stylesheet" href="./lab-files/css/fonts.css">
+<link rel="stylesheet" href="./lab-files/css/styles.css">
+<link rel="stylesheet" href="./lab-files/css/themes.css">
+<script src="./lab-files/js/presentation.js" defer></script>
 </head>
 <body data-lab="index">
 <div class="layout">
-  <aside class="sidebar" aria-label="Labs"></aside>
-  <main>
-    <div class="eyebrow">GH-600 Developing in Agentic AI Systems · Praktijklab</div>
-    <h1>Van user story naar gecontroleerde pull request</h1>
-    <p class="lead">In dit lab bouw je in acht stappen één eindproduct: een repository waarin GitHub Copilot-agents een user story zelfstandig oppakken, binnen grenzen die jij bepaalt. Elke stap hoort bij een examendomein van GH-600.</p>
-    <div class="meta">
-      <span class="chip">1,5 dag klassikaal + zelfstudie</span>
-      <span class="chip">GitHub Copilot cloud agent, CLI en VS Code</span>
-      <span class="chip exam">Alle 6 examendomeinen</span>
-    </div>
+<aside class="sidebar" aria-label="Labs"></aside>
+<div class="kolom">
+<header class="wrap hero">
+  <p class="eyebrow">GH-600 Developing in Agentic AI Systems · Praktijklab</p>
+  
+  <h1>Van user story naar gecontroleerde pull request</h1>
+  <div class="meta"><span class="chip">1,5 dag klassikaal + zelfstudie</span><span class="chip">Copilot cloud agent, CLI en VS Code</span><span class="chip exam">Alle 6 examendomeinen</span></div>
+  <p class="lead">In dit lab bouw je in acht stappen één eindproduct: een repository waarin GitHub Copilot-agents een user story zelfstandig oppakken, binnen grenzen die jij bepaalt. Elke stap hoort bij een examendomein van GH-600.</p>
+  <div class="goal">
+    <a class="lab-card hoofd" href="lab-0.html"><span class="when">Begin hier · ± 30 minuten</span><h3>Lab 0: voorbereiding →</h3><p>Je eigen kopie van de starter-repo, de oefenissues en een check of Copilot klaarstaat.</p></a>
+    <a class="lab-card" href="app/index.html"><span class="when">Uitproberen</span><h3>MijnDeclaraties in je browser →</h3><p>Dien een declaratie in als medewerker, keur goed als teamleider, boek als Financiën en bekijk de audittrail. Mét de fouten uit de oefenissues. Er wordt niets opgeslagen.</p></a>
+  </div>
+</header>
 
-    <div class="start-card"><a class="lab-card" href="lab-0.html"><span class="when">Begin hier</span><h3>Lab 0: voorbereiding (15 min) →</h3><p>Je eigen kopie van de starter-repo, de oefenissues en een check of Copilot klaarstaat.</p></a></div>
-
-    <h2>Het eindproduct</h2>
-    <p>Aan het eind wijs je een user story toe aan Copilot en typ je zelf geen regel code. Wat je wel doet: het plan goedkeuren, de pull request reviewen en mergen. Alles daartussen is vastgelegd en controleerbaar.</p>
-    <div class="flow">Issue: user story (input, succescriteria, autonomie, controle)
+<main class="wrap">
+<h2>Het eindproduct</h2>
+<p class="lead section-lead">Aan het eind wijs je een user story toe aan Copilot en typ je zelf geen regel code. Wat je wel doet: het plan goedkeuren, de pull request reviewen en mergen. Alles daartussen is vastgelegd en controleerbaar.</p>
+<div class="code"><div class="label">Van issue tot bewijs</div><pre>Issue: user story (input, succescriteria, autonomie, controle)
   │
   ▼
 story-orchestrator ── custom agent met alleen read, search, agent
@@ -48,60 +54,71 @@ Pull request
   └─► ruleset ...... geen merge zonder groene checks + menselijke review
   │
   ▼
-Bewijs: sessielog · PR-tijdlijn · workflow-artifacts · audit log</div>
+Bewijs: sessielog · PR-tijdlijn · workflow-artifacts · audit log</pre></div>
+<div class="callout achmea"><strong>Waarom deze case?</strong> Vijf van de zeven intakes beschrijven bijna hetzelfde: een user story of bug uit Azure DevOps die een agent analyseert, plant, bouwt en test, met een mens die het plan en de PR goedkeurt. Dat patroon bouwen we hier na in GitHub. De oefenapp is de declaratie-app van een fictieve verzekeraar: medewerkers declareren er hun onkosten. De agents, guardrails en workflows neem je zo mee naar je eigen repositories, ook buiten Node.js (zie de SAP/ABAP-tips per lab).</div>
 
-    <div class="callout achmea">
-      <strong>Waarom deze case?</strong>
-      Vijf van de zeven intakes beschrijven bijna hetzelfde: een user story of bug uit Azure DevOps die een agent analyseert, plant, bouwt en test, met een mens die het plan en de PR goedkeurt. Dat patroon bouwen we hier na in GitHub. De oefenapp is de declaratie-app van een fictieve verzekeraar: medewerkers declareren er hun onkosten. De agents, guardrails en workflows neem je zo mee naar je eigen repositories, ook buiten Node.js (zie de SAP/ABAP-tips per lab).
-    </div>
-
-    <div class="start-card"><div class="lab-card"><span class="when">Tijdelijk niet beschikbaar</span><h3>MijnDeclaraties in je browser</h3><p>De benodigde appmodules ontbreken. Zie SITE-LOCAL-CHANGES.md voor de blokkade.</p></div></div>
-
-    <h2>De labs</h2>
-    <div class="labs">
-      <a class="lab-card" href="gh600-lab-guide.html"><span class="when">Hands-on · alle domeinen · 300 min</span><h3>G. Your First Agentic Software Factory</h3><p>Een interactieve labgids van vijf uur: stap voor stap van preflight tot guardrails en de Copilot cloud agent, met prompts, checks en voortgang die je kunt exporteren.</p></a>
-      <a class="lab-card" href="gh600-starterkit-v1.4.zip" download><span class="when">Download · bij labgids G · zip, 16 kB</span><h3>Starterkit voor de labgids ↓</h3><p>De starterrepository naast de labgids: de declaratie-app, basistests, zes custom agents, een agent skill, een plansjabloon, het state-bestand, CI-workflow, setup voor de cloud agent, MCP-configuratie en de oefenissues.</p></a>
-      <a class="lab-card" href="https://github.com/Skills4-IT/agentic-software-factory" target="_blank" rel="noopener"><span class="when">GitHub-repository</span><h3>Agentic Software Factory →</h3><p>Bekijk de Agentic Software Factory van Skills4-IT op GitHub.</p></a>
-      <a class="lab-card" href="./github-copilot-customization.html"><span class="when">Naslag · Engels · frontend (Angular)</span><h3>Instructies, prompts, skills of agents? →</h3><p>Wanneer je welk type maatwerk voor Copilot gebruikt, met een beslisboom, vergelijkingstabel en complete voorbeeldopzet voor een frontendproject.</p></a>
-      <a class="lab-card" href="./github-copilot-customization-backend.html"><span class="when">Naslag · Engels · backend (Java)</span><h3>Dezelfde naslag voor backend →</h3><p>Dezelfde keuzes, met voorbeelden voor een Java-backend: instructies per pad, skills en custom agents voor services.</p></a>
-      <a class="lab-card" href="lab-1.html"><span class="when">Domein 1 · 15–20%</span><h3>1. Van melding naar agenttaak</h3><p>Een summiere bugmelding omzetten naar een taak met input, output, succescriteria en autonomieniveau.</p></a>
-      <a class="lab-card" href="lab-2.html"><span class="when">Domein 2 · 20–25%</span><h3>2. Instructies, agents en tools</h3><p>Repository- en padinstructies, vier custom agents met minimale tools, een skill en setup steps.</p></a>
-      <a class="lab-card" href="lab-3.html"><span class="when">Domein 3 · 10–15%</span><h3>3. Plan, state en sessies</h3><p>Plan-eerst werken, overdracht via bestanden en PR's, sessies hervatten in de CLI.</p></a>
-      <a class="lab-card" href="lab-4.html"><span class="when">Domein 4 · 15–20%</span><h3>4. Evalueren en bijsturen</h3><p>Een agentrun beoordelen op bewijs, de oorzaak van fouten vinden en de juiste knop bijdraaien.</p></a>
-      <a class="lab-card" href="lab-5.html"><span class="when">Domein 5 · 15–20%</span><h3>5. Meerdere agents</h3><p>Een orchestrator die specialisten aanstuurt, en een reviewpipeline met matrix, needs en artifacts.</p></a>
-      <a class="lab-card" href="lab-6.html"><span class="when">Domein 6 · 10–15%</span><h3>6. Guardrails en bewijs</h3><p>Hooks die gevaarlijke acties blokkeren, een ruleset op main en een bewijsdossier.</p></a>
-      <a class="lab-card" href="lab-7.html"><span class="when">Eindopdracht</span><h3>7. Issue tot merge</h3><p>US-103 laten bouwen door de orchestrator en INC-2291 laten onderzoeken, met de ruleset als poort.</p></a>
-      <a class="lab-card" href="lab-eigenwerk.html"><span class="when">Werkblad · naar je eigen organisatie</span><h3>J. Naar je eigen werk →</h3><p>Vertaal het labontwerp naar je eigen repository, tools, bronnen, guardrails en menselijke goedkeuringen.</p></a>
-      <a class="lab-card" href="lab-aw.html"><span class="when">Bonus · domein 2 en 6</span><h3>W. GitHub Agentic Workflows</h3><p>Een agent in Markdown die elk nieuw issue beoordeelt, en die door safe outputs niets anders kán dan labels en één comment.</p></a>
-      <a class="lab-card" href="lab-sf.html"><span class="when">Bonus · domein 4, 5 en 6</span><h3>F. Software factory</h3><p>Zeven agents van issue tot PR: een goedkeuringspoort, bevroren acceptatietests, twee engineers tegelijk en een mutatietest.</p></a>
-      <a class="lab-card" href="lab-mcp.html"><span class="when">Bonus · domein 2 en 6</span><h3>M. MCP in de praktijk</h3><p>Met een Skills4-IT-account een user story uit Azure DevOps via MCP omzetten naar een GitHub-issue, en zien waar het misgaat.</p></a>
-      <a class="lab-card" href="examen.html"><span class="when">Examen</span><h3>Examenvoorbereiding</h3><p>De belangrijkste examenvallen per domein en waar je verder oefent.</p></a>
-    </div>
-
-    <h2>Mini-labs en oefenexamen</h2>
-    <div class="labs">
-      <a class="lab-card" href="01%20-%20Mini-lab%20Custom%20Agent.html"><h3>1. Custom Agent</h3><p>Bouw je eerste custom agent.</p></a>
-      <a class="lab-card" href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html"><h3>2. Azure DevOps MCP</h3><p>Verbind je agent met Azure DevOps.</p></a>
-      <a class="lab-card" href="03%20-%20Mini-lab%20Persistent%20Memory.html"><h3>3. Persistent Memory</h3><p>Geef je agent persistent geheugen.</p></a>
-      <a class="lab-card" href="04%20-%20Mini-lab%20Self-correcting%20Agent.html"><h3>4. Self-correcting Agent</h3><p>Bouw een zelfcorrigerende agent.</p></a>
-      <a class="lab-card" href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html"><h3>5. Agentic Software Factory</h3><p>Werk met een team van agents.</p></a>
-      <a class="lab-card" href="06%20-%20Mini-lab%20Break%20Your%20Agent.html"><h3>6. Break Your Agent</h3><p>Test guardrails voor je agent.</p></a>
-      <a class="lab-card" href="07%20-%20Mini-lab%20Spec-Driven%20Development.html"><h3>7. Spec-Driven Development</h3><p>Bouw een feature vanuit een spec.</p></a>
-      <a class="lab-card" href="oefenexamen.html"><h3>Mini-oefenexamen GH-600</h3><p>Oefenvragen met uitleg en dashboard.</p></a>
-      <a class="lab-card" href="oud-examen.html"><h3>Eerdere examenvoorbereiding</h3><p>Herhaal de feiten en verwijzingen.</p></a>
-    </div>
-
-    <h2>Hoe je dit lab gebruikt</h2>
-    <ul>
-      <li><strong>Basisroute en verdieping.</strong> Elke stap met een vinkje hoort bij de basisroute. Stappen met het label <em>Verdieping</em> zijn voor wie al verder is. Je hoeft ze niet te doen om de volgende lab te kunnen volgen.</li>
-      <li><strong>Laat Copilot het werk doen.</strong> Bij veel stappen staat een <em>prompt</em> die je aan Copilot geeft. Daarna controleer je het resultaat met de referentie. Dat is precies de vaardigheid die het examen toetst: kun je beoordelen wat een agent deed?</li>
-      <li><strong>Achter geraakt?</strong> De branch <code>oplossing</code> in de starter-repo bevat het complete eindproduct. Kopieer de map die je mist en ga verder.</li>
-      <li><strong>Voortgang</strong> wordt alleen in deze browser bewaard. <button type="button" data-reset style="font:inherit;color:var(--blue);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Voortgang wissen</button></li>
-    </ul>
-
-    <nav class="pager" aria-label="Volgende"></nav>
-  </main>
+<h2>De labs</h2>
+<p class="lead section-lead">Lab 1 tot en met 7 vormen de basisroute. Elk lab hoort bij een examendomein.</p>
+<div class="labs">
+  <a class="lab-card" href="lab-1.html"><span class="when">Domein 1 · 15–20%</span><h3><span class="chip">1</span>Van melding naar agenttaak</h3><p>Een summiere bugmelding omzetten naar een taak met input, output, succescriteria en autonomieniveau.</p></a>
+  <a class="lab-card" href="lab-2.html"><span class="when">Domein 2 · 20–25%</span><h3><span class="chip">2</span>Instructies, agents en tools</h3><p>Repository- en padinstructies, vier custom agents met minimale tools, een skill en setup steps.</p></a>
+  <a class="lab-card" href="lab-3.html"><span class="when">Domein 3 · 10–15%</span><h3><span class="chip">3</span>Plan, state en sessies</h3><p>Plan-eerst werken, overdracht via bestanden en PR's, sessies hervatten in de CLI.</p></a>
+  <a class="lab-card" href="lab-4.html"><span class="when">Domein 4 · 15–20%</span><h3><span class="chip">4</span>Evalueren en bijsturen</h3><p>Een agentrun beoordelen op bewijs, de oorzaak van fouten vinden en de juiste knop bijdraaien.</p></a>
+  <a class="lab-card" href="lab-5.html"><span class="when">Domein 5 · 15–20%</span><h3><span class="chip">5</span>Meerdere agents</h3><p>Een orchestrator die specialisten aanstuurt, en een reviewpipeline met matrix, needs en artifacts.</p></a>
+  <a class="lab-card" href="lab-6.html"><span class="when">Domein 6 · 10–15%</span><h3><span class="chip">6</span>Guardrails en bewijs</h3><p>Hooks die gevaarlijke acties blokkeren, een ruleset op main en een bewijsdossier.</p></a>
+  <a class="lab-card" href="lab-7.html"><span class="when">Eindopdracht · alle domeinen</span><h3><span class="chip">7</span>Issue tot merge</h3><p>US-103 laten bouwen door de orchestrator en INC-2291 laten onderzoeken, met de ruleset als poort.</p></a>
+  <a class="lab-card" href="lab-eigenwerk.html"><span class="when">Werkblad · naar je eigen organisatie</span><h3><span class="chip">J</span>Naar je eigen werk</h3><p>Vertaal het labontwerp naar je eigen repository, tools, bronnen, guardrails en menselijke goedkeuringen.</p></a>
 </div>
-</body>
-</html>
 
+<h2>Bonuslabs</h2>
+<div class="labs">
+  <a class="lab-card" href="lab-mcp.html"><span class="when">Bonus · domein 2 en 6</span><h3><span class="chip">M</span>MCP in de praktijk</h3><p>Met een Skills4-IT-account een user story uit Azure DevOps via MCP omzetten naar een GitHub-issue, en zien waar het misgaat.</p></a>
+  <a class="lab-card" href="lab-aw.html"><span class="when">Bonus · domein 2 en 6</span><h3><span class="chip">W</span>GitHub Agentic Workflows</h3><p>Een agent in Markdown die elk nieuw issue beoordeelt, en die door safe outputs niets anders kán dan labels en één comment.</p></a>
+  <a class="lab-card" href="lab-sf.html"><span class="when">Bonus · domein 4, 5 en 6</span><h3><span class="chip">F</span>Software factory</h3><p>Zeven agents van issue tot PR: een goedkeuringspoort, bevroren acceptatietests, twee engineers tegelijk en een mutatietest.</p></a>
+</div>
+
+<h2>Labgids: Agentic Software Factory</h2>
+<p class="lead section-lead">Een hands-on route van vijf uur langs alle domeinen, los van de labs hierboven.</p>
+<div class="labs">
+  <a class="lab-card" href="gh600-lab-guide.html"><span class="when">Hands-on · alle domeinen · 300 min</span><h3><span class="chip">G</span>Your First Agentic Software Factory</h3><p>Stap voor stap van preflight tot guardrails en de Copilot cloud agent, met prompts, checks en voortgang die je kunt exporteren.</p></a>
+  <a class="lab-card" href="gh600-starterkit-v1.4.zip" download=""><span class="when">Download · bij de labgids · zip, 16 kB</span><h3>Starterkit voor de labgids ↓</h3><p>De declaratie-app, basistests, zes custom agents, een agent skill, een plansjabloon, het state-bestand, CI-workflow, setup voor de cloud agent, MCP-configuratie en de oefenissues.</p></a>
+  <a class="lab-card" href="https://github.com/Skills4-IT/agentic-software-factory" target="_blank" rel="noopener"><span class="when">Download · GitHub-repository</span><h3>Agentic Software Factory ↓</h3><p>De complete Agentic Software Factory van Skills4-IT (Code → Download ZIP, of <code>git clone</code>).</p></a>
+</div>
+
+<h2>Mini-labs</h2>
+<p class="lead section-lead">Korte labs op de oefenapp Mijn Declaratie. Download eerst de oefenapp.</p>
+<div class="labs">
+  <a class="lab-card" href="downloads/mijn-declaratie-mini-labs.zip" download=""><span class="when">Download · mini-labs 1–7</span><h3>Oefenapp Mijn Declaratie ↓</h3><p>De starter-app voor de mini-labs. Gebruik een bestaande oefenrepo als je al begonnen bent; de zip bevat geen resultaten uit eerdere labs.</p></a>
+  <a class="lab-card" href="01%20-%20Mini-lab%20Custom%20Agent.html"><span class="when">Mini-lab 1</span><h3>Custom Agent</h3><p>Bouw je eerste custom agent.</p></a>
+  <a class="lab-card" href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html"><span class="when">Mini-lab 2</span><h3>Azure DevOps MCP</h3><p>Verbind je agent met Azure DevOps.</p></a>
+  <a class="lab-card" href="03%20-%20Mini-lab%20Persistent%20Memory.html"><span class="when">Mini-lab 3</span><h3>Persistent Memory</h3><p>Geef je agent een persistent geheugen.</p></a>
+  <a class="lab-card" href="04%20-%20Mini-lab%20Self-correcting%20Agent.html"><span class="when">Mini-lab 4</span><h3>Self-correcting Agent</h3><p>Bouw een zelfcorrigerende agent.</p></a>
+  <a class="lab-card" href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html"><span class="when">Mini-lab 5</span><h3>Agentic Software Factory</h3><p>Bouw je eerste Agentic Software Factory.</p></a>
+  <a class="lab-card" href="downloads/starterkit-mini-lab-5.zip" download=""><span class="when">Download · mini-lab 5</span><h3>Agentkit ↓</h3><p>Voorbeeldbestanden voor de agents in de Agentic Software Factory.</p></a>
+  <a class="lab-card" href="06%20-%20Mini-lab%20Break%20Your%20Agent.html"><span class="when">Mini-lab 6</span><h3>Break Your Agent</h3><p>Probeer je agent te breken.</p></a>
+  <a class="lab-card" href="downloads/starterkit-mini-lab-6.zip" download=""><span class="when">Download · mini-lab 6</span><h3>Hookkit ↓</h3><p>De hookbestanden voor het lab over guardrails en beveiliging: geen push naar main, geen BSN.</p></a>
+  <a class="lab-card" href="07%20-%20Mini-lab%20Spec-Driven%20Development.html"><span class="when">Mini-lab 7 · bonus</span><h3>Spec-Driven Development</h3><p>Bouw een feature vanuit een spec.</p></a>
+</div>
+
+<h2>Examen en naslag</h2>
+<div class="labs">
+  <a class="lab-card" href="oefenexamen.html"><span class="when">Oefenen · examenstijl</span><h3>Mini-oefenexamen GH-600</h3><p>60 vragen in examenstijl over alle zes domeinen, met uitleg per optie en een exam readiness dashboard.</p></a>
+  <a class="lab-card" href="oud-examen.html"><span class="when">Examen</span><h3>Examenvoorbereiding</h3><p>De belangrijkste examenvallen per domein en waar je verder oefent.</p></a>
+  <a class="lab-card" href="../github-copilot/github-copilot-customization.html"><span class="when">Naslag · Engels · frontend (Angular)</span><h3>Instructies, prompts, skills of agents? →</h3><p>Wanneer je welk type maatwerk voor Copilot gebruikt, met een beslisboom, vergelijkingstabel en voorbeeldopzet voor een frontendproject.</p></a>
+  <a class="lab-card" href="../github-copilot/github-copilot-customization-backend.html"><span class="when">Naslag · Engels · backend (Java)</span><h3>Dezelfde naslag voor backend →</h3><p>Dezelfde keuzes, met voorbeelden voor een Java-backend: instructies per pad, skills en custom agents voor services.</p></a>
+</div>
+
+<h2>Hoe je dit lab gebruikt</h2>
+<ul class="card">
+  <li><strong>Basisroute en verdieping.</strong> Elke stap met een vinkje hoort bij de basisroute. Verdieping is voor wie al verder is. Je hoeft die niet te doen om het volgende lab te kunnen volgen.</li>
+  <li><strong>Laat Copilot het werk doen.</strong> Bij veel stappen staat een prompt die je aan Copilot geeft. Daarna controleer je het resultaat met de referentie. Dat is precies de vaardigheid die het examen toetst: kun je beoordelen wat een agent deed?</li>
+  <li><strong>Achter geraakt?</strong> De branch <code>oplossing</code> in de starter-repo bevat het complete eindproduct. Kopieer de map die je mist en ga verder.</li>
+  <li><strong>Voortgang</strong> wordt alleen in deze browser bewaard. <button type="button" class="reset" data-reset="">Voortgang wissen</button></li>
+</ul>
+
+<nav class="pager" aria-label="Volgende"></nav>
+</main>
+</div>
+</div>
+
+</body></html>

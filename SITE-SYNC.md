@@ -30,6 +30,57 @@ basis bij fouten. De run met die basis moet bewaard blijven voor de volgende
 driewegvergelijking. Een gedeeltelijke of mislukte integratie mag niet worden
 geaccepteerd. `.site-sync` en `node_modules` staan in `.gitignore`.
 
+## Vormgeving reproduceerbaar integreren
+
+De gepubliceerde site gebruikt uitsluitend deze drie CSS-bestanden in
+`lab-files/css/`: `fonts.css`, `styles.css` en `themes.css`.
+`styles.css` is een gegenereerde bundel met herkomstrecords en per-paginascopes.
+Overschrijf deze bundel nooit met de gehashte upstream-stylesheet. De
+oorspronkelijke bruine regels en klassen zijn bewaard; `:root`/`html` worden
+binnen een paginascope `:scope`, zodat rootvariabelen blijven werken.
+`themes.css` bevat de lokale stijlkeuzes bruin, blauw, bosgroen en aubergine.
+Bruin volgt de officiële vormgeving, inclusief licht/donker.
+
+Na selectieve integratie van nieuwe of gewijzigde HTML:
+
+```powershell
+npm run site:prepare
+npm run site:prepare:check
+npm run site:test
+npm run site:verify -- <run-id>
+```
+
+`site:prepare` haalt `<style>` en `style`-attributen uit de rootpagina's,
+normaliseert favicon en stylesheetlinks en voegt de gedeelde stijlkeuze toe.
+Het behoudt bestaande bronrecords, pagina-inhoud en lokale scripts.
+De controlevariant schrijft niets en faalt bij afwijkingen. Een tweede run
+moet nul wijzigingen geven. Nieuwe geneste pagina's vereisen eerst expliciete
+ondersteuning voor hun relatieve paden; deze site bevat alleen rootpagina's.
+
+Een gewijzigde externe bronstylesheet moet bewust worden bijgewerkt, niet
+stilzwijgend over een lokaal bestand worden gekopieerd. Beoordeel de bron en
+lokaliseer eerst de assetverwijzingen. Importeer daarna het goedgekeurde bestand
+uit de workspace met zijn bestaande logische bronpad, bijvoorbeeld:
+
+```powershell
+npm run site:prepare -- --source-css "labstijl.css=.site-sync/goedgekeurde-labstijl.css"
+```
+
+Dit werkt het herkomstrecord én alle bijbehorende paginafragmenten bij.
+Relatieve CSS-URLs worden geïnterpreteerd vanaf het logische bronpad en
+omgezet naar de CSS-map. Afwijkende fragmenten blokkeren de import en vereisen
+inhoudelijke beoordeling. Maak de bruine bronwijziging niet in `themes.css`;
+dat bestand blijft de afzonderlijke lokale laag. Bewaar ook
+`lab-files/js/presentation.js` en de lokale functies in `lab-files/js/app.js`.
+Zet verwijzingen naar gehashte upstream-assets om vóór normalisatie; heractiveer
+geen gegevenspoort of Tailwind-runtime.
+
+Test stijlkeuze en opslag, checkboxen, alles aanvinken/wissen, menuvoortgang,
+lab-4-beoordeling en de zelfstandige labgids en het oefenexamen. De examenvragen
+blijven na nakijken bewust vergrendeld. De fonts gebruiken nog Google Fonts;
+volledig offline gebruik is niet gegarandeerd. Presentatiecontroles heffen de
+bestaande syncblockers niet op.
+
 ## Grenzen
 
 Er worden alleen toegestane GH-600-pagina's, de twee naslagpagina's en hun

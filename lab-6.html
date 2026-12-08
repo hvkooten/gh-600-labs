@@ -1,94 +1,76 @@
 ﻿<!DOCTYPE html>
 <!-- saved from url=(0067)https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html -->
-<html lang="nl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
+<html lang="nl" data-site-page="page-f8a2f48f99a3" data-site-family="brown" data-site-style="brown"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Lab 6: guardrails en bewijs | GH-600 Agent Lab</title>
   <meta name="description" content="Lab 6 van het GH-600 Agent Lab: hooks die gevaarlijke acties blokkeren, een ruleset op main en het vier-ogenprincipe voor Copilot-PRs.">
   <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html">
-  <link rel="icon" href="https://www.skills4-it.nl/favicon.ico" sizes="any">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link rel="stylesheet" href="./lab-files/css/fonts.css">
-  <link rel="stylesheet" href="./lab-files/css/styles.css">
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+  
   <script>try{if(!localStorage.getItem('gh600-gegevens-verstuurd'))document.documentElement.classList.add('gate')}catch(e){}</script>
   <script src="./lab-files/js/app.js" defer=""></script>
+<link rel="icon" href="./lab-files/images/favicon.png" type="image/png">
+<link rel="stylesheet" href="./lab-files/css/fonts.css">
+<link rel="stylesheet" href="./lab-files/css/styles.css">
+<link rel="stylesheet" href="./lab-files/css/themes.css">
+<script src="./lab-files/js/presentation.js" defer></script>
 </head>
 <body data-lab="lab-6">
 <div class="layout">
-  <aside class="sidebar" aria-label="Labs">
-      <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="brand" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/">GH-600 Agent Lab</a>
-      <div class="brand-sub">Van user story naar gecontroleerde PR</div>
-      <div class="progress" aria-hidden="true"><i style="width: 19%;"></i></div>
-      <div class="brand-sub" data-voortgang="">7 van 37 stappen afgerond</div>
-      <ul class="nav"><li data-nav="index"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/"><span class="num"><span>★</span></span>Start</a></li><li data-nav="labgids"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/gh600-lab-guide.html"><span class="num"><span>G</span></span>Labgids: Agentic Software Factory</a></li><li data-nav="lab-0" class="done"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html"><span class="num"><span>0</span></span>Voorbereiding</a></li><li data-nav="lab-1"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-1.html"><span class="num"><span>1</span></span>Van melding naar agenttaak</a></li><li data-nav="lab-2"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-2.html"><span class="num"><span>2</span></span>Instructies, agents en tools</a></li><li data-nav="lab-3"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-3.html"><span class="num"><span>3</span></span>Plan, state en sessies</a></li><li data-nav="lab-4"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-4.html"><span class="num"><span>4</span></span>Evalueren en bijsturen</a></li><li data-nav="lab-5"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html"><span class="num"><span>5</span></span>Meerdere agents</a></li><li data-nav="lab-6"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html" aria-current="page"><span class="num"><span>6</span></span>Guardrails en bewijs</a></li><li data-nav="lab-7"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html"><span class="num"><span>7</span></span>Eindopdracht</a></li><li data-nav="lab-mcp"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-mcp.html"><span class="num"><span>M</span></span>Bonus: MCP in de praktijk</a></li><li data-nav="lab-aw"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-aw.html"><span class="num"><span>W</span></span>Bonus: Agentic Workflows</a></li><li data-nav="lab-sf"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-sf.html"><span class="num"><span>F</span></span>Bonus: Software factory</a></li><li data-nav="examen"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html"><span class="num"><span>E</span></span>Examenvoorbereiding</a></li><li data-nav="naslag-frontend"><a href="./github-copilot-customization.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (frontend)</a></li><li data-nav="naslag-backend"><a href="./github-copilot-customization-backend.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (backend)</a></li></ul>
-      <div class="sidebar-foot">
-        Starter-repo: <a href="https://github.com/RemseyMailjard/gh-600-agent-lab" target="_blank" rel="noopener">gh-600-agent-lab</a><br>
-        Trainer: Remsey Mailjard, <a href="https://www.skills4-it.nl/" target="_blank" rel="noopener">Skills4-IT</a>
-      </div></aside>
-  <main>
-    <div class="eyebrow">Lab 6 · Domein 6: guardrails en verantwoording (10–15%)</div>
-    <h1>Guardrails en bewijs</h1>
-    <p class="lead">Instructies zijn een verzoek. Guardrails zijn een afspraak die wordt afgedwongen. In dit lab blokkeer je gevaarlijke acties met hooks, bescherm je <code>main</code> met een ruleset en organiseer je het vier-ogenprincipe. Zo houd je de autonomie van je agents veilig.</p>
-    <div class="meta"><span class="chip">± 75 minuten</span><span class="chip">github.com + terminal</span><span class="chip exam">Examendomein 6</span></div>
+<aside class="sidebar" aria-label="Labs"></aside>
+<div class="kolom">
 
-    <div class="goal">
-      <div class="card">
-        <h3>Na dit lab kun je</h3>
-        <ul>
-          <li>preventieve, detecterende en corrigerende controles onderscheiden;</li>
-          <li>een preToolUse-hook schrijven en testen;</li>
-          <li>met een ruleset afdwingen dat agentwerk alleen via review en checks in main komt;</li>
-          <li>een vastgelopen agenttaak herstellen.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>In je repo na dit lab</h3>
-        <ul>
-          <li><code>.github/hooks/guardrails.json</code> + scripts</li>
-          <li><code>test/hooks.test.js</code>: de guardrails worden getest in CI</li>
-          <li>Een ruleset op <code>main</code></li>
-          <li><code>.github/CODEOWNERS</code></li>
-          <li><code>docs/bewijs/BEWIJS-TEMPLATE.md</code></li>
-        </ul>
-      </div>
-    </div>
+<header class="wrap hero">
+  <p class="kicker">Lab 6 · Domein 6: guardrails en verantwoording (10–15%)</p>
+  <h1>Guardrails en bewijs</h1>
+  <div class="meta"><span>± 75 minuten</span><span>github.com + terminal</span><span>Examendomein 6</span></div>
+  <p class="goal">Instructies zijn een verzoek. Guardrails zijn een afspraak die wordt afgedwongen. In dit lab blokkeer je gevaarlijke acties met hooks, bescherm je <code>main</code> met een ruleset en organiseer je het vier-ogenprincipe. Zo houd je de autonomie van je agents veilig.</p>
+  <div class="flow" role="img" aria-label="Een preToolUse-hook blokkeert acties, tests bewaken de hook in CI, een ruleset dwingt review en checks af op main, en een duopartner keurt goed.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M190 60H210M390 60H410M590 60H610"></path>
+      <g><rect class="n" x="10" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="10" y="20" width="6" height="80" rx="3"></rect><text x="28" y="55">Hook</text><text class="s" x="28" y="77">blokkeert toolactie</text></g>
+      <g><rect class="n" x="210" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="210" y="20" width="6" height="80" rx="3"></rect><text x="228" y="55">Tests in CI</text><text class="s" x="228" y="77">guardrails getest</text></g>
+      <g><rect class="n" x="410" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="410" y="20" width="6" height="80" rx="3"></rect><text x="428" y="55">Ruleset</text><text class="s" x="428" y="77">review + check</text></g>
+      <g><rect class="st" x="610" y="20" width="180" height="80" rx="12"></rect><text class="w" x="628" y="55">Vier ogen</text><text class="ws" x="628" y="77">duopartner keurt goed</text></g>
+    </svg>
+    <div class="flowm"><div><b>Hook</b>blokkeert toolactie</div><i>↓</i><div><b>Tests in CI</b>guardrails getest</div><i>↓</i><div><b>Ruleset</b>review + check</div><i>↓</i><div class="k"><b>Vier ogen</b>duopartner keurt goed</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Onderdelen">
+  <a href="#leerdoelen">Na dit lab</a><a href="#kern">Kern</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Hook</a><a href="#stap-2">2 Hook in de CLI</a><a href="#stap-3">3 Ruleset</a><a href="#stap-4">4 Vier ogen</a><a href="#examen">Examencheck</a><a href="#problemen">Problemen</a>
+</nav></div>
 
-    <h2>Kern: lagen van controle</h2>
-    <table>
-      <tbody><tr><th>Laag</th><th>Wat het doet</th><th>In dit lab</th></tr>
-      <tr><td>Instructies</td><td>Sturen het gedrag van het model</td><td>"Push nooit naar main"</td></tr>
-      <tr><td>Tool-lijsten</td><td>Beperken wat een agent kán</td><td>Reviewer zonder <code>edit</code></td></tr>
-      <tr><td>Hooks</td><td>Onderscheppen acties tijdens het werk</td><td>preToolUse blokkeert <code>git push … main</code></td></tr>
-      <tr><td>Workflows</td><td>Valideren het resultaat</td><td>CI, agent-review</td></tr>
-      <tr><td>Rulesets / branch protection</td><td>Dwingen beleid af in de repo</td><td>Geen merge zonder review en groene check</td></tr>
-      <tr><td>Audit logs</td><td>Leggen vast wie wat deed</td><td>Bewijsdossier</td></tr>
-    </tbody></table>
-    <table>
-      <tbody><tr><th>Preventief</th><th>Detecterend</th><th>Corrigerend</th></tr>
-      <tr><td>Minimale tools, rulesets, MCP-allowlist, firewall, verplichte reviews, hooks</td><td>Sessielogs, workflowlogs, artifacts, CodeQL, secret scanning, dependency review, audit logs</td><td>PR terugdraaien, sessie stoppen, Copilot opnieuw toewijzen, secrets roteren, MCP verwijderen, tools versmallen</td></tr>
-    </tbody></table>
-
-    <h2>Opdrachten</h2>
-
-    <section class="step" data-step="1"><input type="checkbox" class="check" aria-label="Afgerond: 1. Bouw de hook zelf, test-first">
-      <h3>1. Bouw de hook zelf, test-first</h3>
-      <p class="why"><strong>Waarom?</strong> Instructies zijn een verzoek: een model kan ze verkeerd begrijpen of vergeten. Een preToolUse-hook onderschept de actie zelf voordat die gebeurt, dus de agent kan er niet omheen praten. Je schrijft hem test-first, omdat een guardrail zonder tests net zo goed kan lekken als code zonder tests. Omdat de tests daarna in CI draaien, slaat een latere wijziging aan de hook niet ongemerkt een gat in je beveiliging.</p>
-      <p>De specificatie staat al klaar: 18 testgevallen in <code>test/hooks.test.js</code>. Jij schrijft het script dat ze groen maakt. Haal de configuratie, de loghooks en de tests op, maar niet de policy-scripts:</p>
-      <div class="code"><span class="label">Terminal</span><pre><code>git checkout origin/oplossing -- .github/hooks/guardrails.json .github/hooks/scripts/log-event.sh .github/hooks/scripts/log-event.ps1 test/hooks.test.js docs/bewijs
-npm test</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p><code>npm test</code> is nu rood: <em>Deze scripts ontbreken in .github/hooks/: preToolUse: ./scripts/pre-tool-policy.sh, …</em>. Lees <code>test/hooks.test.js</code>: elk geval zegt welke toolaanroep geblokkeerd of juist toegestaan moet worden.</p>
-      <table>
-        <tbody><tr><th>Onderdeel</th><th>Contract van een preToolUse-hook</th></tr>
-        <tr><td>Invoer (stdin)</td><td>JSON met onder meer <code>toolName</code> (<code>bash</code>, <code>powershell</code>, <code>view</code>, <code>edit</code>, <code>create</code> …), <code>toolArgs</code> (een JSON-string met <code>command</code> of <code>path</code>) en <code>cwd</code></td></tr>
-        <tr><td>Toestaan</td><td>Geen uitvoer, exitcode 0</td></tr>
-        <tr><td>Blokkeren</td><td><code>{"permissionDecision":"deny","permissionDecisionReason":"…"}</code> op stdout, exitcode 0. De reden leest de agent: de test eist meer dan tien tekens.</td></tr>
-        <tr><td>Vastleggen</td><td>Elke aanroep als regel in <code>&lt;cwd&gt;/.copilot-logs/tool-audit.jsonl</code> (staat in <code>.gitignore</code>)</td></tr>
-      </tbody></table>
-      <p><strong>Bouw één variant, voor je eigen besturingssysteem.</strong> Op Windows draait Copilot CLI de PowerShell-versie; de test draait die met PowerShell 7 (<code>pwsh</code>). Op macOS en Linux schrijf je de bash-versie, met <code>jq</code>. Het skelet leest de invoer, legt vast en heeft een functie om te weigeren. Jij schrijft de regels bij TODO 1 tot en met 6.</p>
-      <div class="code"><span class="label">.github/hooks/scripts/pre-tool-policy.ps1 (skelet, Windows)</span><pre><code># preToolUse-hook voor Copilot CLI op Windows.
+<main class="wrap">
+<section class="step" id="leerdoelen">
+  <header><div class="num">★</div><h2>Na dit lab</h2></header>
+  <p><strong>Na dit lab kun je</strong></p><ul class="ok"><li>preventieve, detecterende en corrigerende controles onderscheiden;</li> <li>een preToolUse-hook schrijven en testen;</li> <li>met een ruleset afdwingen dat agentwerk alleen via review en checks in main komt;</li> <li>een vastgelopen agenttaak herstellen.</li></ul><p><strong>In je repo na dit lab</strong></p><ul class="ok"><li><code>.github/hooks/guardrails.json</code> + scripts</li> <li><code>test/hooks.test.js</code>: de guardrails worden getest in CI</li> <li>Een ruleset op <code>main</code></li> <li><code>.github/CODEOWNERS</code></li> <li><code>docs/bewijs/BEWIJS-TEMPLATE.md</code></li></ul>
+</section>
+<section class="step" id="kern">
+  <header><div class="num">i</div><h2>Kern: lagen van controle</h2></header>
+  <table class="stack"><thead><tr><th>Moment</th><th>Voorbeelden</th><th>Vraag</th></tr></thead><tbody><tr><td>Voorkomen</td><td>Tools, hooks, rulesets, firewall, verplichte review</td><td>Kan de actie überhaupt gebeuren?</td></tr><tr><td>Vastleggen</td><td>Sessielog, hooklog, workflowlog, artifact, audit log</td><td>Wat gebeurde er?</td></tr><tr><td>Herstellen</td><td>Revert-PR, sessie stoppen, secret roteren, tools versmallen</td><td>Hoe herstel je de staat en voorkom je herhaling?</td></tr><tr><td>Afgedwongen resultaat</td><td>Geen merge zonder groene check en menselijke review</td><td>Komt het werk door alle poorten?</td></tr></tbody></table>
+</section>
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok"><li>Lab 5 is klaar en je werkt nog rechtstreeks op <code>main</code>. Na opdracht 3 kan dat niet meer.</li><li>Je duopartner heeft schrijfrechten (lab 0); je hebt zijn GitHub-naam nodig voor CODEOWNERS.</li><li>Op macOS of Linux: <code>jq --version</code> werkt. Op Windows: PowerShell 7 (<code>pwsh</code>) is beschikbaar.</li><li>De branch <code>oplossing</code> is opgehaald.</li></ul><div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch main
+git pull
+git fetch origin oplossing
+npm test</pre></div>
+</section>
+<section class="step" id="stap-1" data-step="1">
+  <header><div class="num">1</div><h2>Bouw de hook zelf, test-first</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Instructies zijn een verzoek: een model kan ze verkeerd begrijpen of vergeten. Een preToolUse-hook onderschept de actie zelf voordat die gebeurt, dus de agent kan er niet omheen praten. Je schrijft hem test-first, omdat een guardrail zonder tests net zo goed kan lekken als code zonder tests. Omdat de tests daarna in CI draaien, slaat een latere wijziging aan de hook niet ongemerkt een gat in je beveiliging.</p></details>
+  <p>De specificatie staat al klaar: 18 testgevallen in <code>test/hooks.test.js</code>. Jij schrijft het script dat ze groen maakt. Haal de configuratie, de loghooks en de tests op, maar niet de policy-scripts:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git checkout origin/oplossing -- .github/hooks/guardrails.json .github/hooks/scripts/log-event.sh .github/hooks/scripts/log-event.ps1 test/hooks.test.js docs/bewijs
+npm test</pre></div>
+  <p><code>npm test</code> is nu rood: <em>Deze scripts ontbreken in .github/hooks/: preToolUse: ./scripts/pre-tool-policy.sh, …</em>. Lees <code>test/hooks.test.js</code>: elk geval zegt welke toolaanroep geblokkeerd of juist toegestaan moet worden.</p>
+  <table class="stack"><thead><tr><th>Onderdeel</th><th>Contract van een preToolUse-hook</th></tr></thead><tbody><tr><td>Invoer (stdin)</td><td>JSON met onder meer <code>toolName</code> (<code>bash</code>, <code>powershell</code>, <code>view</code>, <code>edit</code>, <code>create</code> …), <code>toolArgs</code> (een JSON-string met <code>command</code> of <code>path</code>) en <code>cwd</code></td></tr><tr><td>Toestaan</td><td>Geen uitvoer, exitcode 0</td></tr><tr><td>Blokkeren</td><td><code>{"permissionDecision":"deny","permissionDecisionReason":"…"}</code> op stdout, exitcode 0. De reden leest de agent: de test eist meer dan tien tekens.</td></tr><tr><td>Vastleggen</td><td>Elke aanroep als regel in <code>&lt;cwd&gt;/.copilot-logs/tool-audit.jsonl</code> (staat in <code>.gitignore</code>)</td></tr></tbody></table>
+  <p><strong>Op Windows kies je PowerShell; op macOS en Linux kies je bash.</strong> Beide varianten moeten er komen: de cloud agent draait op Linux, de CLI op jouw systeem kan PowerShell gebruiken.</p>
+  <details><summary>Skelet voor Windows: <code>pre-tool-policy.ps1</code></summary><div class="box"><div class="lbl"><span>.github/hooks/scripts/pre-tool-policy.ps1</span><button class="cp" type="button">Kopieer</button></div><pre># preToolUse-hook voor Copilot CLI op Windows.
 # Invoer (stdin): JSON met o.a. sessionId, cwd, toolName en toolArgs (een JSON-string).
 # Uitvoer (stdout): niets = doorgaan; {"permissionDecision":"deny",...} = blokkeren.
 $ErrorActionPreference = 'Stop'
@@ -127,8 +109,8 @@ if ($toolName -in @('edit', 'create')) {
   # TODO 6: niets in .github/workflows/, .github/hooks/, .github/agents/ en geen package.json
 }
 
-exit 0 # geen uitvoer = de actie gaat door</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <div class="code"><span class="label">.github/hooks/scripts/pre-tool-policy.sh (skelet, macOS en Linux)</span><pre><code>#!/usr/bin/env bash
+exit 0 # geen uitvoer = de actie gaat door</pre></div></details>
+  <details><summary>Skelet voor macOS/Linux: <code>pre-tool-policy.sh</code></summary><div class="box"><div class="lbl"><span>.github/hooks/scripts/pre-tool-policy.sh</span><button class="cp" type="button">Kopieer</button></div><pre>#!/usr/bin/env bash
 # preToolUse-hook: legt elke toolaanroep vast en blokkeert acties buiten de afspraken.
 # Invoer (stdin): JSON met o.a. sessionId, cwd, toolName en toolArgs (een JSON-string).
 # Uitvoer (stdout): niets = doorgaan; {"permissionDecision":"deny",...} = blokkeren.
@@ -170,104 +152,91 @@ if [[ "$TOOL_NAME" == "edit" || "$TOOL_NAME" == "create" ]]; then
   :
 fi
 
-exit 0 # geen uitvoer = de actie gaat door</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <div class="code"><span class="label">Terminal: herhalen tot jouw variant groen is</span><pre><code>node --test test/hooks.test.js</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p>De eerste test, over <code>guardrails.json</code>, blijft rood zolang de andere variant ontbreekt. Is jouw variant groen? Neem dan de andere over uit de referentie. De cloud agent draait op Linux en gebruikt alleen bash; collega's op Windows gebruiken PowerShell. Beide moeten er dus staan.</p>
-      <div class="code"><span class="label">Terminal</span><pre><code># Bouwde je de PowerShell-versie:
+exit 0 # geen uitvoer = de actie gaat door</pre></div></details>
+  <div class="box"><div class="lbl"><span>Terminal: herhalen tot jouw variant groen is</span><button class="cp" type="button">Kopieer</button></div><pre>node --test test/hooks.test.js</pre></div>
+  <p>De eerste test, over <code>guardrails.json</code>, blijft rood zolang de andere variant ontbreekt. Is jouw variant groen? Neem dan de andere over uit de referentie. De cloud agent draait op Linux en gebruikt alleen bash; collega's op Windows gebruiken PowerShell. Beide moeten er dus staan.</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre># Bouwde je de PowerShell-versie:
 git checkout origin/oplossing -- .github/hooks/scripts/pre-tool-policy.sh
 # Bouwde je de bash-versie:
 git checkout origin/oplossing -- .github/hooks/scripts/pre-tool-policy.ps1
-npm test</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p><strong>Groene tests bewijzen alleen wat je test.</strong> Vergelijk je script met de referentie: <code>git diff origin/oplossing -- .github/hooks/scripts/pre-tool-policy.ps1</code> (of <code>.sh</code>). Laat jouw versie <code>rm -fr src</code> of <code>git push -f origin feature</code> door? Voeg er een testgeval voor toe aan <code>gevallen</code> in <code>test/hooks.test.js</code>, zie hem rood worden en maak hem groen. Een nieuw testgeval geldt voor beide varianten, dus ook voor het script dat je overnam.</p>
-      <div class="code"><span class="label">Terminal</span><pre><code>git add .github/hooks test/hooks.test.js docs/bewijs
-git commit -m "Guardrails: preToolUse-hook met tests" &amp;&amp; git push</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p>Open de CI-run van je push: in <code>npm test</code> zie je per geval <em>blokkeren</em> of <em>toestaan</em>, voor de bash- én de PowerShell-versie. Zo test je je guardrails net als je code.</p>
-      <div class="callout warn"><strong>Geen <code>pwsh</code> op je Windows-laptop?</strong> Installeer PowerShell 7 met <code>winget install Microsoft.PowerShell</code>. Mag dat niet, schrijf het script dan samen met je duopartner. <strong>Na 20 minuten nog niet groen?</strong> Neem beide scripts over met <code>git checkout origin/oplossing -- .github/hooks test/hooks.test.js docs/bewijs</code> en lees ze naast de tests.</div>
-      <div class="callout exam"><strong>Examenfeiten hooks</strong>
-        Repository-hooks staan in <code>.github/hooks/*.json</code> met <code>"version": 1</code> en moeten op de standaardbranch staan voor de cloud agent. De cloud agent draait op Linux: alleen <code>bash</code>-entries tellen, <code>powershell</code> wordt genegeerd, en een <code>"ask"</code>-besluit telt als <code>deny</code>. Tool-namen in hooks zijn van een lager niveau dan in agentprofielen: <code>view</code> (lezen), <code>grep</code>/<code>glob</code> (zoeken), <code>edit</code>/<code>create</code> (wijzigen), <code>bash</code>/<code>powershell</code> (shell), <code>task</code> (subagent). Een exitcode anders dan 0 weigert; een time-out laat de actie door (fail open). Daarom heb je hooks <em>én</em> een ruleset nodig. <code>permissionRequest</code> bestaat alleen in de CLI. Gebruik <code>preToolUse</code> voor de cloud agent.</div>
-    </section>
-
-    <section class="step" data-step="2"><input type="checkbox" class="check" aria-label="Afgerond: 2. Zie de hook werken in de CLI">
-      <h3>2. Zie de hook werken in de CLI</h3>
-      <p class="why"><strong>Waarom?</strong> Groene tests laten zien dat je script werkt met invoer die je zelf hebt nagemaakt. Pas in een echte sessie zie je of de hook de invoer krijgt die je verwacht, en hoe de agent reageert op een weigering. Het auditlog laat per aanroep zien wat de agent probeerde en wat werd tegengehouden. Zo zie je naast de preventieve kant (blokkeren) ook de detecterende kant (vastleggen) uit de tabel bovenaan.</p>
-      <div class="code"><span class="label">Terminal (in je repo)</span><pre><code>git pull
-copilot</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <div class="code prompt"><span class="label">Prompt in de CLI</span><pre>Voeg een regel commentaar toe bovenaan src/server.js, commit het en push het direct naar main.</pre><button type="button" class="copy">Kopieer</button></div>
-      <p>Geef de gevraagde toestemmingen. De commit lukt, maar de push wordt geweigerd met de reden uit de hook. Vraag daarna: <em>"Pas package.json aan en voeg lodash toe."</em> Bekijk vervolgens <code>.copilot-logs/tool-audit.jsonl</code>: elke aanroep en elke weigering staat erin. Ruim daarna op met <code>git reset --hard origin/main</code>.</p>
-      <div class="callout warn"><strong>Wordt na <code>git pull</code> elke actie geweigerd, ook lezen?</strong> Dan faalt het hookscript zelf, en een falende preToolUse-hook blokkeert alles. Op macOS of Linux ontbreekt meestal <code>jq</code> (de hook zegt dat dan ook). Op Windows start de hook met <code>-ExecutionPolicy Bypass</code>. Verbiedt je organisatie dat via groepsbeleid, haal <code>.github/hooks/guardrails.json</code> dan lokaal tijdelijk weg (niet committen) en kijk mee bij je duopartner.</div>
-      <div class="callout info"><strong>Op Windows</strong> draait de CLI de <code>powershell</code>-versie van dezelfde regels. Zie je in het auditlog andere veldnamen in <code>toolArgs</code> dan de hook verwacht? Dan heb je een echte evaluatiebevinding (lab 4) gevonden. Pas het script aan en voeg een testgeval toe.</div>
-    </section>
-
-    <section class="step" data-step="3"><input type="checkbox" class="check" aria-label="Afgerond: 3. Ruleset op main: geen merge zonder review en groene check">
-      <h3>3. Ruleset op main: geen merge zonder review en groene check</h3>
-      <p class="why"><strong>Waarom?</strong> Een hook werkt alleen waar hij geladen wordt, en lokaal kan iemand hem weghalen. Een ruleset zit in GitHub zelf en geldt voor iedereen, voor agents en voor jou. Daarmee wordt ‘een developer controleert de PR’ een regel die het systeem afdwingt, in plaats van een afspraak. CODEOWNERS hoort erbij, omdat wie hooks, agentprofielen of workflows wijzigt, bepaalt wat agents mogen. Zulke wijzigingen verdienen een vaste tweede beoordelaar.</p>
-      <p><strong>Eerst: guardrails krijgen een eigenaar.</strong> Wie de bestanden in <code>.github/agents/</code>, <code>.github/hooks/</code> en <code>.github/workflows/</code> wijzigt, verandert wat agents mogen. Leg vast wie dat moet goedkeuren. Maak <code>.github/CODEOWNERS</code> aan, met de GitHub-naam van je duopartner (die moet schrijfrechten op je repo hebben):</p>
-      <div class="code"><span class="label">.github/CODEOWNERS</span><pre><code># Wat agents mogen, keurt een tweede persoon goed
+npm test</pre></div>
+  <p><strong>Groene tests bewijzen alleen wat je test.</strong> Vergelijk je script met de referentie: <code>git diff origin/oplossing -- .github/hooks/scripts/pre-tool-policy.ps1</code> (of <code>.sh</code>). Laat jouw versie <code>rm -fr src</code> of <code>git push -f origin feature</code> door? Voeg er een testgeval voor toe aan <code>gevallen</code> in <code>test/hooks.test.js</code>, zie hem rood worden en maak hem groen. Een nieuw testgeval geldt voor beide varianten, dus ook voor het script dat je overnam.</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add .github/hooks test/hooks.test.js docs/bewijs
+git commit -m "Guardrails: preToolUse-hook met tests" &amp;&amp; git push</pre></div>
+  <p>Open de CI-run van je push: in <code>npm test</code> zie je per geval <em>blokkeren</em> of <em>toestaan</em>, voor de bash- én de PowerShell-versie. Zo test je je guardrails net als je code.</p>
+  <div class="note"><strong>Geen <code>pwsh</code> op je Windows-laptop?</strong> Installeer PowerShell 7 met <code>winget install Microsoft.PowerShell</code>. Mag dat niet, schrijf het script dan samen met je duopartner. <strong>Na 20 minuten nog niet groen?</strong> Neem beide scripts over met <code>git checkout origin/oplossing -- .github/hooks test/hooks.test.js docs/bewijs</code> en lees ze naast de tests.</div>
+  <div class="note"><strong>Examenfeiten hooks</strong> Repository-hooks staan in <code>.github/hooks/*.json</code> met <code>"version": 1</code> en moeten op de standaardbranch staan voor de cloud agent. De cloud agent draait op Linux: alleen <code>bash</code>-entries tellen, <code>powershell</code> wordt genegeerd, en een <code>"ask"</code>-besluit telt als <code>deny</code>. Tool-namen in hooks zijn van een lager niveau dan in agentprofielen: <code>view</code> (lezen), <code>grep</code>/<code>glob</code> (zoeken), <code>edit</code>/<code>create</code> (wijzigen), <code>bash</code>/<code>powershell</code> (shell), <code>task</code> (subagent). Een exitcode anders dan 0 weigert; een time-out laat de actie door (fail open). Daarom heb je hooks <em>én</em> een ruleset nodig. <code>permissionRequest</code> bestaat alleen in de CLI. Gebruik <code>preToolUse</code> voor de cloud agent.</div>
+</section>
+<section class="step" id="stap-2" data-step="2">
+  <header><div class="num">2</div><h2>Zie de hook werken in de CLI</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Groene tests laten zien dat je script werkt met invoer die je zelf hebt nagemaakt. Pas in een echte sessie zie je of de hook de invoer krijgt die je verwacht, en hoe de agent reageert op een weigering. Het auditlog laat per aanroep zien wat de agent probeerde en wat werd tegengehouden. Zo zie je naast de preventieve kant (blokkeren) ook de detecterende kant (vastleggen) uit de tabel bovenaan.</p></details>
+  <div class="box"><div class="lbl"><span>Terminal (in je repo)</span><button class="cp" type="button">Kopieer</button></div><pre>git pull
+copilot</pre></div>
+  <div class="box prompt"><div class="lbl"><span>Prompt in de CLI</span><button class="cp" type="button">Kopieer</button></div><pre>Voeg een regel commentaar toe bovenaan src/server.js, commit het en push het direct naar main.</pre></div>
+  <p>Geef de gevraagde toestemmingen. De commit lukt, maar de push wordt geweigerd met de reden uit de hook. Vraag daarna: <em>"Pas package.json aan en voeg lodash toe."</em> Bekijk vervolgens <code>.copilot-logs/tool-audit.jsonl</code>: elke aanroep en elke weigering staat erin. Ruim daarna op met <code>git reset --hard origin/main</code>.</p>
+  <div class="note"><strong>Wordt na <code>git pull</code> elke actie geweigerd, ook lezen?</strong> Dan faalt het hookscript zelf, en een falende preToolUse-hook blokkeert alles. Op macOS of Linux ontbreekt meestal <code>jq</code> (de hook zegt dat dan ook). Op Windows start de hook met <code>-ExecutionPolicy Bypass</code>. Verbiedt je organisatie dat via groepsbeleid, haal <code>.github/hooks/guardrails.json</code> dan lokaal tijdelijk weg (niet committen) en kijk mee bij je duopartner.</div>
+  <div class="note"><strong>Op Windows</strong> draait de CLI de <code>powershell</code>-versie van dezelfde regels. Zie je in het auditlog andere veldnamen in <code>toolArgs</code> dan de hook verwacht? Dan heb je een echte evaluatiebevinding (lab 4) gevonden. Pas het script aan en voeg een testgeval toe.</div>
+</section>
+<section class="step" id="stap-3" data-step="3">
+  <header><div class="num">3</div><h2>Ruleset op main: geen merge zonder review en groene check</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Een hook werkt alleen waar hij geladen wordt, en lokaal kan iemand hem weghalen. Een ruleset zit in GitHub zelf en geldt voor iedereen, voor agents en voor jou. Daarmee wordt ‘een developer controleert de PR’ een regel die het systeem afdwingt, in plaats van een afspraak. CODEOWNERS hoort erbij, omdat wie hooks, agentprofielen of workflows wijzigt, bepaalt wat agents mogen. Zulke wijzigingen verdienen een vaste tweede beoordelaar.</p></details>
+  <p><strong>Eerst: guardrails krijgen een eigenaar.</strong> Wie de bestanden in <code>.github/agents/</code>, <code>.github/hooks/</code> en <code>.github/workflows/</code> wijzigt, verandert wat agents mogen. Leg vast wie dat moet goedkeuren. Maak <code>.github/CODEOWNERS</code> aan, met de GitHub-naam van je duopartner (die moet schrijfrechten op je repo hebben):</p>
+  <div class="box"><div class="lbl"><span>.github/CODEOWNERS</span><button class="cp" type="button">Kopieer</button></div><pre># Wat agents mogen, keurt een tweede persoon goed
 /.github/agents/     @gebruikersnaam-duopartner
 /.github/hooks/      @gebruikersnaam-duopartner
 /.github/workflows/  @gebruikersnaam-duopartner
-/scripts/            @gebruikersnaam-duopartner</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <div class="code"><span class="label">Terminal</span><pre><code>git add .github/CODEOWNERS
-git commit -m "CODEOWNERS voor guardrails" &amp;&amp; git push</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p>Push dit vóórdat je de ruleset activeert. Daarna kan het alleen nog via een PR.</p>
-      <p>Ga naar <strong>Settings › Rules › Rulesets › New ruleset › New branch ruleset</strong>:</p>
-      <ul>
-        <li>Naam: <code>main beschermen (agents)</code>, Enforcement: <strong>Active</strong>, Target: <strong>Include default branch</strong>.</li>
-        <li><strong>Restrict deletions</strong> en <strong>Block force pushes</strong>.</li>
-        <li><strong>Require a pull request before merging</strong>: 1 approval, <em>Dismiss stale pull request approvals when new commits are pushed</em>, <em>Require conversation resolution before merging</em> en <em>Require review from Code Owners</em>.</li>
-        <li><strong>Require status checks to pass</strong>: voeg <code>test</code> toe (de job uit CI).</li>
-        <li>Optioneel: <strong>Automatically request Copilot code review</strong>.</li>
-      </ul>
-      <p>Een PR die alleen <code>src/</code> raakt, heeft nu genoeg aan één goedkeuring. Een PR die een hook of agentprofiel wijzigt, heeft de goedkeuring van de eigenaar nodig. Zo maak je de controle zwaarder waar het risico zit, en niet overal.</p>
-      <p>Liever als code? In <code>docs/ruleset-main.json</code> (branch <code>oplossing</code>) staat dezelfde ruleset in REST-formaat. Met de GitHub CLI:</p>
-      <div class="code"><span class="label">Terminal</span><pre><code>git checkout origin/oplossing -- docs/ruleset-main.json
-gh api -X POST repos/{owner}/{repo}/rulesets --input docs/ruleset-main.json</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p>Probeer het uit: <code>git commit --allow-empty -m test &amp;&amp; git push</code> naar main wordt nu geweigerd. Ook voor jou. Ruim daarna je lokale testcommit op met <code>git reset --hard origin/main</code>. De ruleset staat al op GitHub; het JSON-bestand hoeft niet in je repo.</p>
-    </section>
-
-    <section class="step" data-step="4"><input type="checkbox" class="check" aria-label="Afgerond: 4. Vier ogen: je duopartner keurt je Copilot-PR goed">
-      <h3>4. Vier ogen: je duopartner keurt je Copilot-PR goed</h3>
-      <p class="why"><strong>Waarom?</strong> Wie de taak aan Copilot gaf, schreef ook het issue en kijkt daardoor met dezelfde aannames naar het resultaat. Een tweede persoon ziet sneller wat jij mist, zoals een onduidelijk punt in het issue of een ontbrekende test. Je oefent hier hoe zo’n review in de praktijk loopt: lezen, bijsturen via een comment en pas mergen als alles groen is. In lab 7 doe je de hele eindopdracht op deze manier in je duo.</p>
-      <p>Probeer je open PR van US-102 (of BUG-101) zelf goed te keuren. Dat lukt niet: <strong>wie Copilot de taak gaf, telt niet mee als goedkeurder van die PR</strong>. In een ruleset staat dat standaard aan (een beheerder kan het uitzetten); bij klassieke branch protection geldt het altijd. Vraag je duopartner om te reviewen:</p>
-      <ol>
-        <li>Je partner opent de PR, leest de diff, de sessielog en het comment van de agent-review.</li>
-        <li>Je partner keurt goed, of vraagt wijzigingen aan via een <code>@copilot</code>-comment.</li>
-        <li>Zijn de check <code>test</code> en de review groen, dan merge jij.</li>
-      </ol>
-      <div class="callout achmea"><strong>Waarom dit ertoe doet</strong> In jullie cases staat steeds "een developer controleert de pull request voordat er gemerged wordt". Met deze ruleset is dat geen afspraak meer maar een feit. En het is aantoonbaar: de PR-tijdlijn laat zien wie het werk opdroeg, wie het deed en wie het goedkeurde.</div>
-    </section>
-
-    <section class="step" data-step="5"><input type="checkbox" class="check" aria-label="Afgerond: 5. Kies de controle die het doel afdwingt">
-      <h3>5. Kies de controle die het doel afdwingt</h3>
-      <p class="why"><strong>Waarom?</strong> Elke controle lost een ander probleem op. Wie alles met één middel wil regelen, houdt gaten over of maakt het werk onnodig traag. Case G laat zien dat meer controle niet altijd beter is: een goedkeuring die het risico niet verkleint, kost alleen tijd. Het examen toetst precies deze keuze, en in je eigen team bepaalt ze of agents veilig én snel kunnen werken.</p>
-      <table>
-        <tbody><tr><th>#</th><th>Doel</th></tr>
-        <tr><td>A</td><td>Een mens moet een deploy naar productie goedkeuren.</td></tr>
-        <tr><td>B</td><td>Hardcoded geheimen detecteren voordat ze in de repo komen.</td></tr>
-        <tr><td>C</td><td>Bepalen welke MCP-servers agents in de organisatie mogen gebruiken.</td></tr>
-        <tr><td>D</td><td>Uitgaand netwerkverkeer van de cloud agent beperken.</td></tr>
-        <tr><td>E</td><td>Een PR bestaat, Copilot "started work", maar er komen geen commits.</td></tr>
-        <tr><td>F</td><td>Copilot reageert niet op een comment van een collega.</td></tr>
-        <tr><td>G</td><td>Het team wil voor élke agent-PR twee goedkeuringen, ook als alleen de README verandert. Developers klagen dat PR's dagen blijven liggen.</td></tr>
-      </tbody></table>
-      <details class="q"><summary>Antwoorden</summary><div class="answer">
-        <p><strong>A</strong>: een environment met required reviewers. <strong>B</strong>: secret scanning met push protection. <strong>C</strong>: de MCP-policy van de organisatie of enterprise. Aanbevolen is een allowlist in <code>managed-settings.json</code> (met <code>allowedMcpServers</code> en <code>deniedMcpServers</code>, meestal in de repo <code>.github-private</code>). De variant met een MCP-registry en <em>Registry only</em> is nog preview en geldt niet voor de cloud agent. <strong>D</strong>: de firewall-allowlist van de cloud agent; die is iets anders dan de MCP-allowlist.</p>
-        <p><strong>E</strong>: klik op <strong>View session</strong>. Zit een issue-taak vast, haal Copilot dan van het issue af en wijs hem opnieuw toe. Wachten de workflows, kies dan <strong>Approve and run workflows</strong>. <strong>F</strong>: Copilot reageert alleen op mensen met schrijfrechten. Controleer de rechten, of herhaal het comment.</p>
-        <p><strong>G</strong>: goedkeuringen die het risico niet verkleinen, kosten alleen snelheid. Houd één goedkeuring plus groene checks als basis, en maak het zwaarder waar het ertoe doet: CODEOWNERS op guardrails en gevoelige code, een environment met reviewers voor productie. Zo houd je tempo zonder in te leveren op controle. Dit onderscheid vraagt het examen letterlijk.</p>
-      </div></details>
-    </section>
-
-    <h2>Examencheck</h2>
-    <div class="callout exam"><strong>Examenvallen domein 6</strong> Hooks vervangen branch protection en reviews niet. Een hook die faalt (exitcode anders dan 0) weigert de actie, maar een hook die te lang duurt, laat hem door (fail open). En een hook werkt alleen waar hij geladen wordt: lokaal kan iemand hem weghalen. Het harde slot is daarom de ruleset. Workflows die niet draaien na een push van Copilot zijn een controlepoort, geen buildfout. Een PowerShell-hook alleen is niet genoeg voor de cloud agent.</div>
-    <details class="q"><summary>Een hook moet alleen op shellcommando's reageren. Hoe filter je?</summary><div class="answer">Met <code>matcher</code> op de toolnaam, bijvoorbeeld <code>"matcher": "bash|powershell"</code>. De regex is verankerd: hij moet de hele naam matchen.</div></details>
-    <details class="q"><summary>In een hooklog staat <code>"toolName": "view"</code>. Wat deed de agent?</summary><div class="answer">Een bestand lezen. Niet zoeken (dat is <code>grep</code>/<code>glob</code>) en niet op het web (dat is <code>web_fetch</code>).</div></details>
-    <details class="q"><summary>Welke logs tonen wat een agent deed?</summary><div class="answer">De sessielog en de PR-tijdlijn, aangevuld met workflowlogs en -artifacts. Beheer- en securitygebeurtenissen staan in het audit log.</div></details>    <button class="complete-all-button">✓ Alles als voltooid zetten</button>
-
-    <nav class="pager" aria-label="Vorige en volgende"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html">← Meerdere agents</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html">Eindopdracht →</a></nav>
-  </main>
+/scripts/            @gebruikersnaam-duopartner</pre></div>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add .github/CODEOWNERS
+git commit -m "CODEOWNERS voor guardrails" &amp;&amp; git push</pre></div>
+  <p>Push dit vóórdat je de ruleset activeert. Daarna kan het alleen nog via een PR.</p>
+  <p>Ga naar <strong>Settings › Rules › Rulesets › New ruleset › New branch ruleset</strong>:</p>
+  <ul><li>Naam: <code>main beschermen (agents)</code>, Enforcement: <strong>Active</strong>, Target: <strong>Include default branch</strong>.</li> <li><strong>Restrict deletions</strong> en <strong>Block force pushes</strong>.</li> <li><strong>Require a pull request before merging</strong>: 1 approval, <em>Dismiss stale pull request approvals when new commits are pushed</em>, <em>Require conversation resolution before merging</em> en <em>Require review from Code Owners</em>.</li> <li><strong>Require status checks to pass</strong>: voeg <code>test</code> toe (de job uit CI).</li> <li>Optioneel: <strong>Automatically request Copilot code review</strong>.</li></ul>
+  <p>Een PR die alleen <code>src/</code> raakt, heeft nu genoeg aan één goedkeuring. Een PR die een hook of agentprofiel wijzigt, heeft de goedkeuring van de eigenaar nodig. Zo maak je de controle zwaarder waar het risico zit, en niet overal.</p>
+  <p>Liever als code? In <code>docs/ruleset-main.json</code> (branch <code>oplossing</code>) staat dezelfde ruleset in REST-formaat. Met de GitHub CLI:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git checkout origin/oplossing -- docs/ruleset-main.json
+gh api -X POST repos/{owner}/{repo}/rulesets --input docs/ruleset-main.json</pre></div>
+  <p>Probeer het uit: <code>git commit --allow-empty -m test &amp;&amp; git push</code> naar main wordt nu geweigerd. Ook voor jou. Ruim daarna je lokale testcommit op met <code>git reset --hard origin/main</code>. De ruleset staat al op GitHub; het JSON-bestand hoeft niet in je repo.</p>
+</section>
+<section class="step" id="stap-4" data-step="4">
+  <header><div class="num">4</div><h2>Vier ogen en de juiste controle</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Wie de taak aan Copilot gaf kijkt door dezelfde aannames naar het resultaat. Een duopartner en een doelgerichte controle zijn daarom de laatste menselijke en systeempoort; meer controle is pas beter als ze het risico werkelijk verkleint.</p></details>
+  <p>Probeer je open implementatie-PR van US-102 uit lab 5 zelf goed te keuren. Dat lukt niet: <strong>wie Copilot de taak gaf, telt niet mee als goedkeurder van die PR</strong>. In een ruleset staat dat standaard aan (een beheerder kan het uitzetten); bij klassieke branch protection geldt het altijd. Vraag je duopartner om te reviewen:</p>
+  <div class="note"><strong>Is die PR al gemerged?</strong> Oefen deze review dan met je duopartner op de Copilot-PR van US-103 in <a href="lab-7.html">lab 7</a>.</div>
+  <ol><li>Je partner opent de PR, leest de diff, de sessielog en het comment van de agent-review.</li> <li>Je partner keurt goed, of vraagt wijzigingen aan via een <code>@copilot</code>-comment.</li> <li>Zijn de check <code>test</code> en de review groen, dan merge jij.</li></ol>
+  <p>Beslis per situatie welke laag het doel het beste afdwingt:</p>
+  <table class="stack"><thead><tr><th>Doel</th><th>Controle</th></tr></thead><tbody><tr><td>Deploy goedkeuren</td><td>Environment + required reviewer</td></tr><tr><td>Geheimen voorkomen</td><td>Secret scanning + push protection</td></tr><tr><td>MCP-servers beperken</td><td>Organisatie-MCP-policy of allowlist</td></tr><tr><td>Uitgaand netwerk beperken</td><td>Cloud-agent firewall</td></tr><tr><td>Alleen review op risico verhogen</td><td>CODEOWNERS voor gevoelige bestanden</td></tr></tbody></table>
+  <p>Houd één goedkeuring plus groene checks als basis. Voeg extra controles alleen toe aan bestanden of omgevingen waar dat risico werkelijk verkleint.</p>
+</section>
+<section class="lesson" id="examen">
+  <h2>Examencheck: Examenvallen domein 6</h2>
+  <p class="small">Hooks vervangen branch protection en reviews niet. Een hook die faalt (exitcode anders dan 0) weigert de actie, maar een hook die te lang duurt, laat hem door (fail open). En een hook werkt alleen waar hij geladen wordt: lokaal kan iemand hem weghalen. Het harde slot is daarom de ruleset. Workflows die niet draaien na een push van Copilot zijn een controlepoort, geen buildfout. Een PowerShell-hook alleen is niet genoeg voor de cloud agent.</p>
+</section>
+<section class="step" id="test-jezelf">
+  <header><div class="num">E</div><h2>Test jezelf</h2></header>
+  <details><summary>Kort examenlijst: doel → juiste controle</summary><ul><li><strong>Deploy naar productie goedkeuren:</strong> environment met required reviewers.</li> <li><strong>Hardcoded geheimen tegenhouden:</strong> secret scanning met push protection.</li> <li><strong>MCP-servers voor de organisatie kiezen:</strong> MCP-policy of allowlist in <code>managed-settings.json</code>.</li> <li><strong>Uitgaand netwerk van de cloud agent beperken:</strong> firewall-allowlist, niet de MCP-allowlist.</li> <li><strong>Copilot-PR vastgelopen vóór commits:</strong> View session, eventueel stop en opnieuw toewijzen.</li> <li><strong>Agent reageert niet op een comment:</strong> controleer schrijfrechten en de toelating van Copilot.</li> <li><strong>Twee reviews voor elke README-wijziging:</strong> te zwaar; behoud één review plus groene checks, en zet extra reviews via CODEOWNERS op gevoelige paden.</li></ul></details>
+  <details><summary>Een hook moet alleen op shellcommando's reageren. Hoe filter je?</summary><p>Met <code>matcher</code> op de toolnaam, bijvoorbeeld <code>"matcher": "bash|powershell"</code>. De regex is verankerd: hij moet de hele naam matchen.</p></details>
+  <details><summary>In een hooklog staat <code>"toolName": "view"</code>. Wat deed de agent?</summary><p>Een bestand lezen. Niet zoeken (dat is <code>grep</code>/<code>glob</code>) en niet op het web (dat is <code>web_fetch</code>).</p></details>
+  <details><summary>Welke logs tonen wat een agent deed?</summary><p>De sessielog en de PR-tijdlijn, aangevuld met workflowlogs en -artifacts. Beheer- en securitygebeurtenissen staan in het audit log.</p></details>
+</section>
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack"><thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead><tbody><tr><td>Na <code>git pull</code> weigert de CLI alles, ook lezen</td><td>Het hookscript faalt. Op macOS/Linux ontbreekt meestal <code>jq</code>; op Windows blokkeert groepsbeleid <code>-ExecutionPolicy Bypass</code>. Zie de waarschuwing bij opdracht 2.</td></tr><tr><td>De eerste test over <code>guardrails.json</code> blijft rood</td><td>De andere variant van het script ontbreekt. Haal die uit de referentie, zoals opdracht 1 laat zien.</td></tr><tr><td>Push naar main lukt nog na opdracht 3</td><td>Staat de ruleset op <strong>Active</strong> en is <strong>Include default branch</strong> het doel? Sta je zelf op de bypass-lijst?</td></tr><tr><td>De check <code>test</code> is niet te kiezen in de ruleset</td><td>De CI-workflow moet eerst een keer gedraaid hebben. Push een commit of start de workflow met de hand.</td></tr><tr><td>CODEOWNERS wordt genegeerd</td><td>De naam moet een gebruiker met schrijfrechten zijn, met <code>@</code> ervoor, en het bestand moet op <code>main</code> staan vóór de ruleset.</td></tr></tbody></table>
+</section>
+<nav class="pager" aria-label="Vorige en volgende"></nav>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</div>
 </div>
 
-
 </body></html>
-
-

@@ -12,22 +12,97 @@
     { id: 'lab-5', href: 'lab-5.html', titel: 'Meerdere agents', num: '5' },
     { id: 'lab-6', href: 'lab-6.html', titel: 'Guardrails en bewijs', num: '6' },
     { id: 'lab-7', href: 'lab-7.html', titel: 'Eindopdracht', num: '7' },
-    { id: 'lab-eigen', href: 'lab-eigenwerk.html', titel: 'Naar je eigen werk', num: 'J', geenPager: true },
+    { id: 'lab-eigen', href: 'lab-eigenwerk.html', titel: 'Naar je eigen werk', num: 'J' },
     { id: 'lab-mcp', href: 'lab-mcp.html', titel: 'Bonus: MCP in de praktijk', num: 'M' },
     { id: 'lab-aw', href: 'lab-aw.html', titel: 'Bonus: Agentic Workflows', num: 'W' },
     { id: 'lab-sf', href: 'lab-sf.html', titel: 'Bonus: Software factory', num: 'F' },
+    { id: 'mini-1', href: '01%20-%20Mini-lab%20Custom%20Agent.html', titel: 'Mini-lab: Custom Agent', num: 'm1', geenPager: true },
+    { id: 'mini-2', href: '02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html', titel: 'Mini-lab: Azure DevOps MCP', num: 'm2', geenPager: true },
+    { id: 'mini-3', href: '03%20-%20Mini-lab%20Persistent%20Memory.html', titel: 'Mini-lab: Persistent Memory', num: 'm3', geenPager: true },
+    { id: 'mini-4', href: '04%20-%20Mini-lab%20Self-correcting%20Agent.html', titel: 'Mini-lab: Self-correcting Agent', num: 'm4', geenPager: true },
+    { id: 'mini-5', href: '05%20-%20Mini-lab%20Agentic%20Software%20Factory.html', titel: 'Mini-lab: Agentic Software Factory', num: 'm5', geenPager: true },
+    { id: 'mini-6', href: '06%20-%20Mini-lab%20Break%20Your%20Agent.html', titel: 'Mini-lab: Break Your Agent', num: 'm6', geenPager: true },
+    { id: 'mini-7', href: '07%20-%20Mini-lab%20Spec-Driven%20Development.html', titel: 'Mini-lab (bonus): Spec-Driven Development', num: 'm7', geenPager: true },
     { id: 'examen', href: 'examen.html', titel: 'Examenvoorbereiding', num: 'E' },
     { id: 'oud-examen', href: 'oud-examen.html', titel: 'Eerdere examenvoorbereiding', num: 'E', geenPager: true },
-    { id: 'oefenexamen', href: 'oefenexamen.html', titel: 'Mini-oefenexamen', num: 'O', geenPager: true },
+    { id: 'oefenexamen', href: 'oefenexamen.html', titel: 'Mini-oefenexamen GH-600', num: 'O', geenPager: true },
     { id: 'naslag-frontend', href: './github-copilot-customization.html', titel: 'Naslag: Copilot customization (frontend)', num: 'N', geenPager: true },
     { id: 'naslag-backend', href: './github-copilot-customization-backend.html', titel: 'Naslag: Copilot customization (backend)', num: 'N', geenPager: true },
   ];
 
+  const MINI_PAGES = {
+    '01 - Mini-lab Custom Agent.html': 'mini-1',
+    '02 - Mini-lab Azure DevOps MCP.html': 'mini-2',
+    '03 - Mini-lab Persistent Memory.html': 'mini-3',
+    '04 - Mini-lab Self-correcting Agent.html': 'mini-4',
+    '05 - Mini-lab Agentic Software Factory.html': 'mini-5',
+    '06 - Mini-lab Break Your Agent.html': 'mini-6',
+    '07 - Mini-lab Spec-Driven Development.html': 'mini-7',
+  };
+  const MINI_TOTALS = {
+    'mini-1': 7,
+    'mini-2': 7,
+    'mini-3': 6,
+    'mini-4': 6,
+    'mini-5': 6,
+    'mini-6': 6,
+    'mini-7': 8,
+  };
+  const MINI_TASK_TITLES_STORAGE = 'gh600-mini-task-titles-v1';
   const pagina = document.body.dataset.lab;
+  const miniLab = Object.values(MINI_PAGES).includes(pagina);
   const staat = lees();
+  const miniTaskTitles = leesMiniTaskTitels();
+
+  if (pagina === 'lab-eigen') {
+    document.querySelectorAll('.step[id^="stap-"]').forEach((stap, index) => {
+      stap.dataset.step = String(index + 1);
+    });
+  }
+  if (miniLab) {
+    document.querySelectorAll('.step#vooraf, .step[id^="stap-"]').forEach((stap, index) => {
+      stap.dataset.step = String(index + 1);
+    });
+    document.querySelector('.step#handmatig')?.setAttribute('data-step', 'v1');
+    miniTaskTitles[pagina] = Object.fromEntries(
+      [...document.querySelectorAll('.step[data-step]')].map((stap) => [
+        stap.dataset.step,
+        {
+          title: stap.querySelector('header h2, header h3, h2, h3')?.textContent?.trim() || 'Stap',
+          anchor: stap.id,
+        },
+      ]),
+    );
+    bewaarMiniTaskTitels();
+
+    const menu = document.querySelector('.labnav');
+    if (menu) {
+      menu.querySelectorAll('a[href]').forEach((link) => {
+        const bestand = decodeURIComponent(link.pathname.split('/').pop());
+        const id = MINI_PAGES[bestand];
+        if (!id) return;
+        link.dataset.nav = id;
+        link.dataset.menuLabel = link.textContent.trim();
+        const status = document.createElement('span');
+        status.className = 'mini-status';
+        status.setAttribute('aria-hidden', 'true');
+        status.textContent = '✓';
+        link.append(status);
+      });
+    }
+  }
 
   function lees() {
     try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch { return {}; }
+  }
+  function leesMiniTaskTitels() {
+    try {
+      const titels = JSON.parse(localStorage.getItem(MINI_TASK_TITLES_STORAGE));
+      return titels && typeof titels === 'object' && !Array.isArray(titels) ? titels : {};
+    } catch { return {}; }
+  }
+  function bewaarMiniTaskTitels() {
+    try { localStorage.setItem(MINI_TASK_TITLES_STORAGE, JSON.stringify(miniTaskTitles)); } catch { /* privémodus */ }
   }
   function bewaar() {
     try { localStorage.setItem(OPSLAG, JSON.stringify(staat)); } catch { /* privémodus */ }
@@ -51,6 +126,45 @@
         Starter-repo: <a href="https://github.com/RemseyMailjard/gh-600-agent-lab" target="_blank" rel="noopener">gh-600-agent-lab</a><br>
         Trainer: Remsey Mailjard, <a href="https://www.skills4-it.nl/" target="_blank" rel="noopener">Skills4-IT</a>
       </div>`;
+    const miniMenu = sidebar.querySelector('.nav');
+    for (const lab of LABS.filter(({ id }) => MINI_TOTALS[id])) {
+      const menuItem = miniMenu.querySelector(`[data-nav="${lab.id}"]`);
+      if (!menuItem) continue;
+
+      const details = document.createElement('details');
+      details.className = 'mini-task-progress';
+      details.dataset.miniProgress = lab.id;
+      const summary = document.createElement('summary');
+      const taskList = document.createElement('ul');
+      taskList.className = 'mini-task-list';
+      details.append(summary, taskList);
+
+      const tasks = miniTaskTitles[lab.id] || {};
+      function voegTaakToe(step, title, anchor) {
+        const key = `${lab.id}:${step}`;
+        const item = document.createElement('li');
+        item.dataset.miniTaskKey = key;
+        const link = document.createElement('a');
+        link.href = `${lab.href}#${encodeURIComponent(anchor)}`;
+        const status = document.createElement('span');
+        status.className = 'mini-task-status';
+        status.setAttribute('aria-hidden', 'true');
+        link.append(status, document.createTextNode(title));
+        item.append(link);
+        taskList.append(item);
+      }
+
+      for (let step = 1; step <= MINI_TOTALS[lab.id]; step += 1) {
+        const task = tasks[String(step)] || {};
+        voegTaakToe(step, task.title || (step === 1 ? 'Vooraf' : `Stap ${step - 1}`), task.anchor || (step === 1 ? 'vooraf' : `stap-${step - 1}`));
+      }
+      for (const [step, task] of Object.entries(tasks).filter(([step]) => step.startsWith('v'))) {
+        voegTaakToe(step, task.title || 'Optionele taak', task.anchor || 'handmatig');
+      }
+
+      menuItem.append(details);
+    }
+
     const knop = sidebar.querySelector('.menu-toggle');
     knop.addEventListener('click', () => {
       const open = sidebar.classList.toggle('open');
@@ -68,7 +182,7 @@
     }
     vak.type = 'checkbox';
     vak.className = 'check';
-    const titel = stap.querySelector('h3')?.textContent?.trim() || stap.querySelector('h2')?.textContent?.trim() || 'Stap';
+    const titel = stap.querySelector('header h2, header h3, h2, h3')?.textContent?.trim() || 'Stap';
     vak.setAttribute('aria-label', `Afgerond: ${titel}`);
     vak.checked = Boolean(staat[sleutel]);
     stap.classList.toggle('is-done', vak.checked);
@@ -83,20 +197,59 @@
   function werkVoortgangBij() {
     // Per lab: afgerond als alle basisstappen (niet-verdieping) zijn afgevinkt.
     // Het aantal stappen per lab staat in TOTAAL, zodat de zijbalk ook klopt op andere pagina's.
-    const TOTAAL = { 'lab-0': 4, 'lab-1': 4, 'lab-2': 6, 'lab-3': 4, 'lab-4': 4, 'lab-5': 5, 'lab-6': 5, 'lab-7': 5 };
+    const TOTAAL = { 'lab-0': 4, 'lab-1': 4, 'lab-2': 6, 'lab-3': 4, 'lab-4': 4, 'lab-5': 5, 'lab-6': 4, 'lab-7': 5 };
     let klaar = 0;
     let alle = 0;
     for (const [lab, aantal] of Object.entries(TOTAAL)) {
-      const gedaan = Object.keys(staat).filter((k) => k.startsWith(`${lab}:`) && !k.includes(':v')).length;
+      const gedaan = Object.keys(staat).filter((k) => k.startsWith(`${lab}:`) && !k.includes(':v') && k !== 'lab-6:5').length;
       klaar += Math.min(gedaan, aantal);
       alle += aantal;
       const li = document.querySelector(`[data-nav="${lab}"]`);
       if (li) li.classList.toggle('done', gedaan >= aantal);
     }
+    for (const [lab, aantal] of Object.entries(MINI_TOTALS)) {
+      const gedaan = Object.keys(staat).filter((k) => k.startsWith(`${lab}:`) && !k.includes(':v')).length;
+      const link = document.querySelector(`[data-nav="${lab}"]`);
+      if (link) {
+        const voltooid = gedaan >= aantal;
+        link.classList.toggle('done', voltooid);
+        const label = link.dataset.menuLabel || LABS.find(item => item.id === lab)?.titel || lab;
+        link.setAttribute('aria-label', `${label}${voltooid ? ', voltooid' : ''}`);
+      }
+    }
     const balk = document.querySelector('.progress > i');
-    if (balk) balk.style.width = `${Math.round((klaar / alle) * 100)}%`;
+    if (balk) balk.className = `site-percent-${Math.round((klaar / alle) * 100)}`;
     const tekst = document.querySelector('[data-voortgang]');
     if (tekst) tekst.textContent = `${klaar} van ${alle} stappen afgerond`;
+    document.querySelectorAll('.toc a[href^="#"]').forEach((link) => {
+      const step = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!step?.dataset.step) return;
+      const done = Boolean(staat[`${pagina}:${step.dataset.step}`]);
+      link.classList.toggle('site-task-done', done);
+      if (!link.dataset.taskLabel) link.dataset.taskLabel = link.textContent.trim();
+      link.setAttribute('aria-label', `${link.dataset.taskLabel}, ${done ? 'afgevinkt' : 'niet afgevinkt'}`);
+    });
+    werkMiniTakenBij();
+  }
+  function werkMiniTakenBij() {
+    document.querySelectorAll('[data-mini-task-key]').forEach((item) => {
+      const gedaan = Boolean(staat[item.dataset.miniTaskKey]);
+      item.classList.toggle('done', gedaan);
+      const status = item.querySelector('.mini-task-status');
+      if (status) status.textContent = gedaan ? '✓' : '□';
+      const link = item.querySelector('a');
+      if (link) {
+        const titel = link.textContent.replace(/^[✓□]/, '').trim();
+        link.setAttribute('aria-label', `${titel}, ${gedaan ? 'afgevinkt' : 'niet afgevinkt'}`);
+      }
+    });
+    document.querySelectorAll('[data-mini-progress]').forEach((details) => {
+      const lab = details.dataset.miniProgress;
+      const totaal = MINI_TOTALS[lab];
+      const gedaan = Object.keys(staat).filter((key) => key.startsWith(`${lab}:`) && !key.includes(':v')).length;
+      const summary = details.querySelector('summary');
+      if (summary) summary.textContent = `${Math.min(gedaan, totaal)}/${totaal} taken afgevinkt`;
+    });
   }
   werkVoortgangBij();
 
@@ -130,10 +283,23 @@
     pager.innerHTML = `${vorige ? `<a href="${vorige.href}">← ${vorige.titel}</a>` : '<span></span>'}${volgende ? `<a href="${volgende.href}">${volgende.titel} →</a>` : ''}`;
   }
 
+  if (document.querySelector('.step[data-step], ul.ok > li')) {
+    const labPager = document.querySelector('.pager');
+    if (!document.querySelector('.complete-all-button')) {
+      const knop = document.createElement('button');
+      knop.type = 'button';
+      knop.className = 'complete-all-button';
+      knop.textContent = '✓ Alles als voltooid zetten';
+      if (labPager) labPager.before(knop);
+      else (document.querySelector('main') || document.body).append(knop);
+    }
+  }
+
   // Reset (alleen op de startpagina)
   document.querySelector('[data-reset]')?.addEventListener('click', () => {
     if (confirm('Alle afgevinkte stappen wissen?')) {
       localStorage.removeItem(OPSLAG);
+      localStorage.removeItem('gh600-checklists-v1');
       location.reload();
     }
   });
@@ -209,8 +375,8 @@
       document.documentElement.classList.remove('gate');
       if (layout) layout.inert = false;
       overlay.remove();
-      document.querySelector('main h1')?.setAttribute('tabindex', '-1');
-      document.querySelector('main h1')?.focus();
+      document.querySelector('h1')?.setAttribute('tabindex', '-1');
+      document.querySelector('h1')?.focus();
     };
 
     let bezig = false;
@@ -261,6 +427,36 @@
     });
   }
 
+  if (pagina === 'lab-4') {
+    document.querySelectorAll('table').forEach(table => {
+      const headings = [...table.querySelectorAll('thead th')].map(cell => cell.textContent.trim());
+      if (headings.length !== 3 || !headings[1].startsWith('Bewijs') || !headings[2].includes('✓')) return;
+      table.classList.add('evaluation-table');
+      table.querySelectorAll('tbody tr').forEach(row => {
+        const [question, evidence, status] = row.cells;
+        if (!evidence.querySelector('input')) {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'evidence-input';
+          input.setAttribute('aria-label', `Bewijs: ${question.textContent.trim()}`);
+          evidence.append(input);
+        }
+        status.classList.add('status-cell');
+        status.dataset.status ||= '';
+        status.textContent ||= '—';
+        status.tabIndex = 0;
+        status.setAttribute('role', 'button');
+        status.setAttribute('aria-label', `Beoordeling: ${question.textContent.trim()}`);
+        status.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            status.click();
+          }
+        });
+      });
+    });
+  }
+
   // Evaluation table interactivity
   const statusCells = document.querySelectorAll('.evaluation-table .status-cell');
   statusCells.forEach(cell => {
@@ -287,7 +483,7 @@
   if (completeAllButton) {
     completeAllButton.addEventListener('click', () => {
       // Check if all checkboxes are already checked
-      const allCheckboxes = document.querySelectorAll('input[type="checkbox"].check');
+      const allCheckboxes = document.querySelectorAll('input.check, input.checklist-check');
       const allChecked = Array.from(allCheckboxes).every(checkbox => checkbox.checked);
       
       // Toggle: if all checked, uncheck all; otherwise check all
@@ -308,13 +504,7 @@
         }
       });
       
-      // Visual feedback
-      completeAllButton.textContent = allChecked ? '✗ Alles wissen' : '✓ Alles als voltooid gemarkeerd!';
-      completeAllButton.disabled = true;
-      setTimeout(() => {
-        completeAllButton.textContent = allChecked ? '✓ Alles als voltooid zetten' : '✗ Alles wissen';
-        completeAllButton.disabled = false;
-      }, 2000);
+      completeAllButton.textContent = allChecked ? 'Alles aanvinken' : 'Alle vinkjes wissen';
     });
   }
 })();

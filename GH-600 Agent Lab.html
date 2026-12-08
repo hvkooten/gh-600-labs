@@ -1,18 +1,22 @@
 ﻿<!DOCTYPE html>
 <!-- saved from url=(0057)https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/ -->
-<html lang="nl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="nl" data-site-page="page-087176b3baf1" data-site-family="blue" data-site-style="brown"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>GH-600 Agent Lab: van user story naar gecontroleerde PR | Skills4-IT</title>
   <meta name="description" content="Praktijklab GH-600: bouw stap voor stap een repository waarin GitHub Copilot-agents een user story oppakken, binnen afgedwongen grenzen.">
   <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/">
-  <link rel="icon" href="https://www.skills4-it.nl/favicon.ico" sizes="any">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link rel="stylesheet" href="./GH-600 Agent lab-files/css2">
-  <link rel="stylesheet" href="./GH-600 Agent lab-files/lab.css">
-  <script src="./GH-600 Agent lab-files/lab.js.downloaden" defer=""></script>
+
+<script src="./lab-files/js/app.js" defer></script>
+<link rel="icon" href="./lab-files/images/favicon.png" type="image/png">
+<link rel="stylesheet" href="./lab-files/css/fonts.css">
+<link rel="stylesheet" href="./lab-files/css/styles.css">
+<link rel="stylesheet" href="./lab-files/css/themes.css">
+<script src="./lab-files/js/presentation.js" defer></script>
 </head>
 <body data-lab="index">
 <div class="layout">
@@ -20,7 +24,7 @@
       <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/">GH-600 Agent Lab</a>
       <div class="brand-sub">Van user story naar gecontroleerde PR</div>
-      <div class="progress" aria-hidden="true"><i style="width: 19%;"></i></div>
+      <div class="progress" aria-hidden="true"><i class="site-inline-eb8d50849351"></i></div>
       <div class="brand-sub" data-voortgang="">7 van 37 stappen afgerond</div>
       <ul class="nav"><li data-nav="index"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/" aria-current="page"><span class="num"><span>★</span></span>Start</a></li><li data-nav="labgids"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/gh600-lab-guide.html"><span class="num"><span>G</span></span>Labgids: Agentic Software Factory</a></li><li data-nav="lab-0" class="done"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html"><span class="num"><span>0</span></span>Voorbereiding</a></li><li data-nav="lab-1"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-1.html"><span class="num"><span>1</span></span>Van melding naar agenttaak</a></li><li data-nav="lab-2"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-2.html"><span class="num"><span>2</span></span>Instructies, agents en tools</a></li><li data-nav="lab-3"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-3.html"><span class="num"><span>3</span></span>Plan, state en sessies</a></li><li data-nav="lab-4"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-4.html"><span class="num"><span>4</span></span>Evalueren en bijsturen</a></li><li data-nav="lab-5"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html"><span class="num"><span>5</span></span>Meerdere agents</a></li><li data-nav="lab-6"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html"><span class="num"><span>6</span></span>Guardrails en bewijs</a></li><li data-nav="lab-7"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html"><span class="num"><span>7</span></span>Eindopdracht</a></li><li data-nav="lab-mcp"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-mcp.html"><span class="num"><span>M</span></span>Bonus: MCP in de praktijk</a></li><li data-nav="lab-aw"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-aw.html"><span class="num"><span>W</span></span>Bonus: Agentic Workflows</a></li><li data-nav="lab-sf"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-sf.html"><span class="num"><span>F</span></span>Bonus: Software factory</a></li><li data-nav="examen"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html"><span class="num"><span>E</span></span>Examenvoorbereiding</a></li><li data-nav="naslag-frontend"><a href="./github-copilot-customization.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (frontend)</a></li><li data-nav="naslag-backend"><a href="./github-copilot-customization-backend.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (backend)</a></li></ul>
       <div class="sidebar-foot">
@@ -90,14 +94,12 @@ Bewijs: sessielog · PR-tijdlijn · workflow-artifacts · audit log</div>
       <li><strong>Basisroute en verdieping.</strong> Elke stap met een vinkje hoort bij de basisroute. Stappen met het label <em>Verdieping</em> zijn voor wie al verder is. Je hoeft ze niet te doen om de volgende lab te kunnen volgen.</li>
       <li><strong>Laat Copilot het werk doen.</strong> Bij veel stappen staat een <em>prompt</em> die je aan Copilot geeft. Daarna controleer je het resultaat met de referentie. Dat is precies de vaardigheid die het examen toetst: kun je beoordelen wat een agent deed?</li>
       <li><strong>Achter geraakt?</strong> De branch <code>oplossing</code> in de starter-repo bevat het complete eindproduct. Kopieer de map die je mist en ga verder.</li>
-      <li><strong>Voortgang</strong> wordt alleen in deze browser bewaard. <button type="button" data-reset="" style="font:inherit;color:var(--blue);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Voortgang wissen</button></li>
+      <li><strong>Voortgang</strong> wordt alleen in deze browser bewaard. <button type="button" data-reset="" class="site-inline-fab8037658ae">Voortgang wissen</button></li>
     </ul>
 
     <nav class="pager" aria-label="Volgende"><span></span><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html">Voorbereiding →</a></nav>
   </main>
 </div>
 
-
 </body></html>
-
 

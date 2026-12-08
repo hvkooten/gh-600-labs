@@ -9,7 +9,9 @@ description: Orkestreer een begrensde download-vergelijk-merge-controlelus voor 
    mislukt, als nieuwe toegang wordt geweigerd of als de gebruiker geen toegang
    heeft goedgekeurd. De eerder geweigerde drie docs zijn bewust uitgesloten.
 2. Geef run-id en vergelijking aan `site-integrator`. Vraag om selectieve
-   integratie en de lijst `SITE-LOCAL-CHANGES.md`. Bij een onbekende
+   integratie en de lijst `SITE-LOCAL-CHANGES.md`, inclusief het
+   presentatiecontract uit `SITE-SYNC.md`. Laat `site:prepare` en de
+   schrijfvrije `site:prepare:check` na integratie uitvoeren. Bij een onbekende
    basis is vergelijken van beide volledige versies nodig; neem niet aan dat
    verschillen automatisch bronwijzigingen zijn. Laat alle nieuwe
    upstream-doelbestanden standaard toevoegen nadat ze op inhoud, veiligheid

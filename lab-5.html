@@ -1,80 +1,73 @@
 ﻿<!DOCTYPE html>
 <!-- saved from url=(0067)https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html -->
-<html lang="nl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
+<html lang="nl" data-site-page="page-62f482c9a110" data-site-family="brown" data-site-style="brown"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Lab 5: meerdere agents | GH-600 Agent Lab</title>
   <meta name="description" content="Lab 5 van het GH-600 Agent Lab: een orchestrator-agent en een reviewpipeline in GitHub Actions met matrix, artifacts en concurrency.">
   <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html">
-  <link rel="icon" href="https://www.skills4-it.nl/favicon.ico" sizes="any">
+  
+<meta name="claude:search" content="Lab 5 van de GH-600-training: cursisten bouwen een orchestrator-agent en een security-auditor, een agent-reviewpipeline in GitHub Actions met matrix, artifacts en needs, maken een stille fout zichtbaar, regelen concurrency en bespreken vastlopers, conflicten en het uitfaseren van agents.">
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link rel="stylesheet" href="./lab-files/css/fonts.css">
-  <link rel="stylesheet" href="./lab-files/css/styles.css">
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+  
   <script>try{if(!localStorage.getItem('gh600-gegevens-verstuurd'))document.documentElement.classList.add('gate')}catch(e){}</script>
   <script src="./lab-files/js/app.js" defer=""></script>
+<link rel="icon" href="./lab-files/images/favicon.png" type="image/png">
+<link rel="stylesheet" href="./lab-files/css/fonts.css">
+<link rel="stylesheet" href="./lab-files/css/styles.css">
+<link rel="stylesheet" href="./lab-files/css/themes.css">
+<script src="./lab-files/js/presentation.js" defer></script>
 </head>
 <body data-lab="lab-5">
 <div class="layout">
-  <aside class="sidebar" aria-label="Labs">
-      <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="brand" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/">GH-600 Agent Lab</a>
-      <div class="brand-sub">Van user story naar gecontroleerde PR</div>
-      <div class="progress" aria-hidden="true"><i style="width: 19%;"></i></div>
-      <div class="brand-sub" data-voortgang="">7 van 37 stappen afgerond</div>
-      <ul class="nav"><li data-nav="index"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/"><span class="num"><span>★</span></span>Start</a></li><li data-nav="labgids"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/gh600-lab-guide.html"><span class="num"><span>G</span></span>Labgids: Agentic Software Factory</a></li><li data-nav="lab-0" class="done"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html"><span class="num"><span>0</span></span>Voorbereiding</a></li><li data-nav="lab-1"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-1.html"><span class="num"><span>1</span></span>Van melding naar agenttaak</a></li><li data-nav="lab-2"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-2.html"><span class="num"><span>2</span></span>Instructies, agents en tools</a></li><li data-nav="lab-3"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-3.html"><span class="num"><span>3</span></span>Plan, state en sessies</a></li><li data-nav="lab-4"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-4.html"><span class="num"><span>4</span></span>Evalueren en bijsturen</a></li><li data-nav="lab-5"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html" aria-current="page"><span class="num"><span>5</span></span>Meerdere agents</a></li><li data-nav="lab-6"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html"><span class="num"><span>6</span></span>Guardrails en bewijs</a></li><li data-nav="lab-7"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html"><span class="num"><span>7</span></span>Eindopdracht</a></li><li data-nav="lab-mcp"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-mcp.html"><span class="num"><span>M</span></span>Bonus: MCP in de praktijk</a></li><li data-nav="lab-aw"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-aw.html"><span class="num"><span>W</span></span>Bonus: Agentic Workflows</a></li><li data-nav="lab-sf"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-sf.html"><span class="num"><span>F</span></span>Bonus: Software factory</a></li><li data-nav="examen"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html"><span class="num"><span>E</span></span>Examenvoorbereiding</a></li><li data-nav="naslag-frontend"><a href="./github-copilot-customization.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (frontend)</a></li><li data-nav="naslag-backend"><a href="./github-copilot-customization-backend.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (backend)</a></li></ul>
-      <div class="sidebar-foot">
-        Starter-repo: <a href="https://github.com/RemseyMailjard/gh-600-agent-lab" target="_blank" rel="noopener">gh-600-agent-lab</a><br>
-        Trainer: Remsey Mailjard, <a href="https://www.skills4-it.nl/" target="_blank" rel="noopener">Skills4-IT</a>
-      </div></aside>
-  <main>
-    <div class="eyebrow">Lab 5 · Domein 5: multi-agentcoördinatie (15–20%)</div>
-    <h1>Meerdere agents laten samenwerken</h1>
-    <p class="lead">Jullie intakes noemen een analyse-, coding-, security- en evaluatieagent onder één regisseur. Dat bouw je hier op twee manieren: een orchestrator-agent die specialisten aanroept, en een pipeline in GitHub Actions waarin twee review-agents parallel werken en hun resultaat overdragen via artifacts.</p>
-    <div class="meta"><span class="chip">± 120 minuten</span><span class="chip">github.com + Actions</span><span class="chip exam">Examendomein 5</span></div>
+<aside class="sidebar" aria-label="Labs"></aside>
+<div class="kolom">
 
-    <div class="goal">
-      <div class="card">
-        <h3>Na dit lab kun je</h3>
-        <ul>
-          <li>bepalen wanneer meerdere agents zinvol zijn, en wanneer niet;</li>
-          <li>een orchestrator met de tool <code>agent</code> bouwen;</li>
-          <li>Copilot CLI aanroepen vanuit Actions, met matrix, <code>needs</code> en artifacts;</li>
-          <li>overlap tussen runs regelen met <code>concurrency</code>;</li>
-          <li>vastgelopen runs, conflicten tussen agents en het uitfaseren van een agent afhandelen.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>In je repo na dit lab</h3>
-        <ul>
-          <li><code>.github/agents/story-orchestrator.agent.md</code></li>
-          <li><code>.github/agents/security-auditor.agent.md</code></li>
-          <li><code>.github/workflows/agent-review.yml</code></li>
-          <li><code>concurrency</code> in <code>ci.yml</code></li>
-          <li>Secret <code>COPILOT_PAT</code></li>
-        </ul>
-      </div>
-    </div>
+<header class="wrap hero">
+  <p class="kicker">Lab 5 · Domein 5: multi-agentcoördinatie (15–20%)</p>
+  <h1>Meerdere agents laten samenwerken</h1>
+  <div class="meta"><span>± 120 minuten</span><span>github.com + Actions</span><span>Examendomein 5</span></div>
+  <p class="goal">Jullie intakes noemen een analyse-, coding-, security- en evaluatieagent onder één regisseur. Dat bouw je hier op twee manieren: een orchestrator-agent die specialisten aanroept, en een pipeline in GitHub Actions waarin twee review-agents parallel werken en hun resultaat overdragen via artifacts.</p>
+  <div class="flow" role="img" aria-label="Een orchestrator stuurt specialisten aan; in Actions draaien twee review-agents parallel in een matrix, bewaren hun review als artifact, en één job plaatst de samenvatting op de PR.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M190 60H210M390 60H410M590 60H610"></path>
+      <g><rect class="n" x="10" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="10" y="20" width="6" height="80" rx="3"></rect><text x="28" y="55">Orchestrator</text><text class="s" x="28" y="77">stuurt specialisten aan</text></g>
+      <g><rect class="n" x="210" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="210" y="20" width="6" height="80" rx="3"></rect><text x="228" y="55">Matrix</text><text class="s" x="228" y="77">twee review-agents</text></g>
+      <g><rect class="n" x="410" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="410" y="20" width="6" height="80" rx="3"></rect><text x="428" y="55">Artifacts</text><text class="s" x="428" y="77">review per agent</text></g>
+      <g><rect class="st" x="610" y="20" width="180" height="80" rx="12"></rect><text class="w" x="628" y="55">Consolidate</text><text class="ws" x="628" y="77">één comment op de PR</text></g>
+    </svg>
+    <div class="flowm"><div><b>Orchestrator</b>stuurt specialisten aan</div><i>↓</i><div><b>Matrix</b>twee review-agents</div><i>↓</i><div><b>Artifacts</b>review per agent</div><i>↓</i><div class="k"><b>Consolidate</b>één comment op de PR</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Onderdelen">
+  <a href="#leerdoelen">Na dit lab</a><a href="#kern">Kern</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Orchestrator</a><a href="#stap-2">2 Token</a><a href="#stap-3">3 Pipeline</a><a href="#stap-4">4 Stille fout</a><a href="#stap-5">5 Concurrency</a><a href="#stap-6">6 Als het misgaat</a><a href="#verdieping">Verdieping</a><a href="#examen">Examencheck</a><a href="#problemen">Problemen</a>
+</nav></div>
 
-    <h2>Kern: patronen en wanneer niet</h2>
-    <table>
-      <tbody><tr><th>Patroon</th><th>Gebruik</th></tr>
-      <tr><td>Coördinator / werkers</td><td>Eén agent plant en integreert, anderen doen afgebakende taken</td></tr>
-      <tr><td>Uitvoerder / controleur</td><td>De één bouwt, de ander controleert, zonder schrijfrechten</td></tr>
-      <tr><td>Pipeline</td><td>Plan → bouw → review → samenvoegen</td></tr>
-      <tr><td>Matrix</td><td>Dezelfde job voor meerdere agents of gebieden, parallel</td></tr>
-      <tr><td><code>/fleet</code> in de CLI</td><td>De CLI deelt werk op in parallelle subagents</td></tr>
-    </tbody></table>
-    <div class="callout warn"><strong>Niet doen</strong> als de taak inherent sequentieel is, als agents dezelfde bestanden moeten wijzigen, als de overdracht onduidelijk is, of als het samenvoegen en reviewen meer kost dan het oplevert.</div>
-
-    <h2>Opdrachten</h2>
-
-    <section class="step" data-step="1"><input type="checkbox" class="check" aria-label="Afgerond: 1. De orchestrator en de security-auditor">
-      <h3>1. De orchestrator en de security-auditor</h3>
-      <p class="why"><strong>Waarom?</strong> In lab 3 stuurde jij de agents zelf aan: eerst de planner, dan de implementer. Een orchestrator neemt dat regelwerk over, terwijl de specialisten blijven doen waar ze goed in zijn. Omdat hij zelf niets schrijft, blijft duidelijk wie welke wijziging maakte. De security-auditor voegt een controleur toe die alleen kan lezen, zodat zijn oordeel los staat van het bouwen. Zo maak je de rolverdeling uit jullie intakes concreet.</p>
-      <p>De orchestrator schrijft zelf niets. Hij heeft alleen <code>read</code>, <code>search</code> en <code>agent</code>, en laat specialisten het werk doen.</p>
-      <div class="code"><span class="label">.github/agents/story-orchestrator.agent.md</span><pre><code>---
+<main class="wrap">
+<section class="step" id="leerdoelen">
+  <header><div class="num">★</div><h2>Na dit lab</h2></header>
+  <p><strong>Na dit lab kun je</strong></p><ul class="ok"><li>bepalen wanneer meerdere agents zinvol zijn, en wanneer niet;</li> <li>een orchestrator met de tool <code>agent</code> bouwen;</li> <li>Copilot CLI aanroepen vanuit Actions, met matrix, <code>needs</code> en artifacts;</li> <li>overlap tussen runs regelen met <code>concurrency</code>;</li> <li>vastgelopen runs, conflicten tussen agents en het uitfaseren van een agent afhandelen.</li></ul><p><strong>In je repo na dit lab</strong></p><ul class="ok"><li><code>.github/agents/story-orchestrator.agent.md</code></li> <li><code>.github/agents/security-auditor.agent.md</code></li> <li><code>.github/workflows/agent-review.yml</code></li> <li><code>concurrency</code> in <code>ci.yml</code></li> <li>Secret <code>COPILOT_PAT</code></li></ul>
+</section>
+<section class="step" id="kern">
+  <header><div class="num">i</div><h2>Kern: patronen en wanneer niet</h2></header>
+  <table class="stack"><thead><tr><th>Patroon</th><th>Gebruik</th></tr></thead><tbody><tr><td>Coördinator / werkers</td><td>Eén agent plant en integreert, anderen doen afgebakende taken</td></tr><tr><td>Uitvoerder / controleur</td><td>De één bouwt, de ander controleert, zonder schrijfrechten</td></tr><tr><td>Pipeline</td><td>Plan → bouw → review → samenvoegen</td></tr><tr><td>Matrix</td><td>Dezelfde job voor meerdere agents of gebieden, parallel</td></tr><tr><td><code>/fleet</code> in de CLI</td><td>De CLI deelt werk op in parallelle subagents</td></tr></tbody></table>
+  <div class="note"><strong>Niet doen</strong> als de taak inherent sequentieel is, als agents dezelfde bestanden moeten wijzigen, als de overdracht onduidelijk is, of als het samenvoegen en reviewen meer kost dan het oplevert.</div>
+</section>
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok"><li>Lab 4 is klaar: de PR van BUG-101 is gemerged en de PR van US-102 staat open.</li><li>De agents planner, implementer en reviewer staan op <code>main</code> (lab 2).</li><li>Je mag op je Skills4-IT-account een fine-grained token maken (opdracht 2).</li><li>Je weet welke CI-workflow je repo heeft: <code>.github/workflows/ci.yml</code>.</li></ul><div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch main
+git pull
+git fetch origin oplossing
+npm test</pre></div>
+</section>
+<section class="step" id="stap-1" data-step="1">
+  <header><div class="num">1</div><h2>De orchestrator en de security-auditor</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>In lab 3 stuurde jij de agents zelf aan: eerst de planner, dan de implementer. Een orchestrator neemt dat regelwerk over, terwijl de specialisten blijven doen waar ze goed in zijn. Omdat hij zelf niets schrijft, blijft duidelijk wie welke wijziging maakte. De security-auditor voegt een controleur toe die alleen kan lezen, zodat zijn oordeel los staat van het bouwen. Zo maak je de rolverdeling uit jullie intakes concreet.</p></details>
+  <p>De orchestrator schrijft zelf niets. Hij heeft alleen <code>read</code>, <code>search</code> en <code>agent</code>, en laat specialisten het werk doen.</p>
+  <div class="box"><div class="lbl"><span>.github/agents/story-orchestrator.agent.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
 name: story-orchestrator
 description: Pakt een user story van begin tot eind op door de agents planner, implementer, reviewer en security-auditor aan te sturen. Schrijft zelf geen code.
 tools: ["read", "search", "agent"]
@@ -91,38 +84,35 @@ Je coördineert het werk aan één user story. Je schrijft zelf niets.
    Maximaal twee rondes; daarna stop je en vraag je in de PR om menselijke hulp.
 
 De PR-beschrijving bevat: samenvatting, welke agent wat deed, uitvoer van npm run check
-en de reviewbevindingen. Jij keurt nooit zelf goed en je merget nooit.</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p>Neem de security-auditor over uit de referentie: <code>git checkout origin/oplossing -- .github/agents/security-auditor.agent.md</code>. Lees hem: waarom heeft hij geen <code>edit</code>?</p>
-      <details class="q"><summary>Twee werkwijzen naast elkaar: wanneer welke?</summary><div class="answer">
-        <p><strong>Met poort</strong> (lab 3): eerst een plan-PR, die een mens goedkeurt, daarna de implementer. Meer controle, twee PR's. Kies dit bij hoge impact, securitywerk of grote refactors.</p>
-        <p><strong>Georkestreerd</strong> (deze lab): één sessie waarin de orchestrator plant, bouwt en laat reviewen. De mens beoordeelt alles in één PR. Sneller, maar de mens ziet het plan pas achteraf. Geschikt voor goed afgebakende stories met sterke checks.</p>
-        <p>De cloud agent werkt niet interactief: hij kan midden in een taak niet wachten op jouw goedkeuring. Een poort halverwege maak je dus met twee taken en een PR ertussen.</p>
-      </div></details>
-    </section>
-
-    <section class="step" data-step="2"><input type="checkbox" class="check" aria-label="Afgerond: 2. Een token voor Copilot CLI in Actions">
-      <h3>2. Een token voor Copilot CLI in Actions</h3>
-      <p class="why"><strong>Waarom?</strong> In een workflow zit niemand achter het toetsenbord om in te loggen, dus de CLI heeft een token nodig. Zonder dat token komt de pipeline van opdracht 3 niet verder dan de eerste aanroep. Je geeft het token zo weinig rechten en een zo korte geldigheid als het kan. Lekt het toch, dan is de schade beperkt. Als secret staat het bovendien niet in je code of in de logs.</p>
-      <p>In een workflow moet de CLI zich aanmelden. Dat gaat met een <strong>fine-grained</strong> personal access token. Een klassiek token (<code>ghp_…</code>) werkt niet.</p>
-      <ol>
-        <li>Ga op github.com naar <strong>Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token</strong>.</li>
-        <li>Geef hem een korte geldigheid (bijvoorbeeld 7 dagen) en voeg de permissie <strong>Copilot Requests</strong> toe. Meer is niet nodig.</li>
-        <li>Zet hem in je repo als <strong>Settings › Secrets and variables › Actions › New repository secret</strong>, met de naam <code>COPILOT_PAT</code>.</li>
-      </ol>
-      <div class="callout achmea"><strong>Mag je geen PAT maken op je werkaccount?</strong> Volg deze stap dan mee bij de trainer. Binnen een organisatie kan het ook zonder PAT, via <code>GITHUB_TOKEN</code> met <code>permissions: copilot-requests: write</code>. Dan moet de organisatie wel de policy aanzetten waarmee het gebruik van Copilot CLI op de organisatie wordt gefactureerd. In Skills4-IT staat die policy (<em>Allow use of Copilot CLI billed to the organization</em>) aan, dus daar werkt de route zonder PAT ook. De PAT-route hierboven blijft de basisroute. In je eigen organisatie is het een vraag voor je beheerders.</div>
-    </section>
-
-    <section class="step" data-step="3"><input type="checkbox" class="check" aria-label="Afgerond: 3. Bouw de agent-reviewpipeline: matrix, artifacts en needs">
-      <h3>3. Bouw de agent-reviewpipeline: matrix, artifacts en needs</h3>
-      <p class="why"><strong>Waarom?</strong> Een review die je met de hand start, vergeet je op een drukke dag. In een workflow gebeurt hij elke keer op dezelfde manier, en de uitkomst blijft bewaard als artifact. Je bouwt de orkestratie zelf, omdat <code>matrix</code>, <code>needs</code> en artifacts de bouwstenen zijn waarmee agents in Actions samenwerken en hun werk overdragen. Je ziet ook least privilege per job: de agents lezen alleen, en alleen een job zonder AI mag op de PR schrijven. Deze onderdelen komen op het examen in domein 5 steeds terug.</p>
-      <p>Je bouwt de workflow zelf, vanuit een skelet. De aanroep van Copilot CLI staat er al in; jij regelt de orkestratie. De eisen:</p>
-      <ol>
-        <li>Hij start als een PR het label <code>agent-review</code> krijgt (en bij nieuwe pushes zolang het label erop staat), of met de hand met een PR-nummer.</li>
-        <li>Twee parallelle jobs, één per agent. Faalt de ene, dan loopt de andere door.</li>
-        <li>Elke job bewaart zijn review als artifact <code>review-&lt;agent&gt;</code>. Ontbreekt het bestand, dan faalt de job.</li>
-        <li>Eén job wacht op beide, ook als er één faalde, haalt alle reviews op en plaatst één comment. Alleen die job mag op de PR schrijven.</li>
-      </ol>
-      <div class="code"><span class="label">.github/workflows/agent-review.yml (skelet)</span><pre><code># Twee agents beoordelen een pull request parallel: reviewer en security-auditor.
+en de reviewbevindingen. Jij keurt nooit zelf goed en je merget nooit.</pre></div>
+  <p>Neem de security-auditor over uit de referentie: <code>git checkout origin/oplossing -- .github/agents/security-auditor.agent.md</code>. Lees hem: waarom heeft hij geen <code>edit</code>?</p>
+  <p>Commit en push beide agentbestanden naar <code>main</code>, zodat ze beschikbaar zijn voor de cloud agent op github.com:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add .github/agents/story-orchestrator.agent.md .github/agents/security-auditor.agent.md
+git commit -m "Orchestrator en security-auditor" &amp;&amp; git push</pre></div>
+  <div class="note"><strong>Wanneer roept hij de planner aan?</strong> Telkens als iemand de orchestrator op een user story start, en dan altijd als eerste stap. Een tweede keer alleen als het plan niet alle acceptatiecriteria dekt (stap 2 van zijn instructies). Daarna gaan reviewrondes naar de implementer en de reviewer, niet meer naar de planner. Hij start nooit vanzelf: hij heeft geen trigger, zoals een workflow die wel heeft. In dit lab bouw je hem alleen. In <a href="lab-7.html">lab 7</a> wijs je US-103 toe aan Copilot met de agent <strong>story-orchestrator</strong>, en daar zie je de hele keten draaien.</div>
+  <details><summary>Hoe start de orchestrator en hoe roept hij agents aan?</summary><p>Lokaal start je hem met <code>copilot --agent story-orchestrator</code>. Op github.com kies je hem bij het toewijzen van een issue (lab 7). Zijn instructies beschrijven de volgorde; de tool <code>agent</code> maakt het aanroepen van specialisten mogelijk. Controleer in de sessielog wat daadwerkelijk gebeurt.</p><p>Volgens de instructies begint hij met de planner en vraagt hij om aanvulling als het plan criteria mist. Daarna roept hij de implementer en reviewer aan. De security-auditor doet mee bij het label <code>security</code> <em>of</em> wijzigingen in <code>src/declaraties/</code> of <code>src/server.js</code>.</p></details>
+  <details><summary>Optioneel: controleer in twee minuten of hij de volgorde begrijpt (wijzigt niets)</summary><p>Haal de agents op in je repomap en start de orchestrator lokaal in de CLI:</p><div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git pull
+copilot --agent story-orchestrator</pre></div><div class="box prompt"><div class="lbl"><span>Prompt in de CLI</span><button class="cp" type="button">Kopieer</button></div><pre>Je krijgt US-103 (dubbele declaraties weigeren, geen IBAN in logs, label security).
+Roep nog geen agents aan en wijzig niets. Beschrijf welke agents je in welke
+volgorde zou aanroepen, wanneer je de planner een tweede keer inschakelt,
+of de security-auditor meedoet en waarom, en wanneer je stopt.</pre></div><p>Verwacht: planner, controle van het plan, implementer, dan reviewer <em>en</em> security-auditor (door het label <code>security</code>), en maximaal twee reviewrondes voordat hij om menselijke hulp vraagt. Noemt hij een andere volgorde of vergeet hij de security-auditor? Dan zit het probleem in zijn instructies, en dat los je nu op, niet pas in lab 7. Start hij toch een subagent, stop de CLI dan met <kbd>Esc</kbd>.</p></details>
+  <details><summary>Twee werkwijzen naast elkaar: wanneer welke?</summary><p><strong>Met poort</strong> (lab 3): eerst een plan-PR, die een mens goedkeurt, daarna de implementer. Meer controle, twee PR's. Kies dit bij hoge impact, securitywerk of grote refactors.</p><p><strong>Georkestreerd</strong> (deze lab): één sessie waarin de orchestrator plant, bouwt en laat reviewen. De mens beoordeelt alles in één PR. Sneller, maar de mens ziet het plan pas achteraf. Geschikt voor goed afgebakende stories met sterke checks.</p><p>De cloud agent werkt niet interactief: hij kan midden in een taak niet wachten op jouw goedkeuring. Een poort halverwege maak je dus met twee taken en een PR ertussen.</p><p>Let op: de implementer uit lab 2 vraagt om een goedgekeurd plan. Een plancontrole door de orchestrator is geen menselijke goedkeuring. Stopt de implementer daarom, gebruik dan de plan-PR en menselijke goedkeuring uit lab 3 voordat je de implementatie laat starten. Laat de agent geen goedkeuring verzinnen.</p></details>
+</section>
+<section class="step" id="stap-2" data-step="2">
+  <header><div class="num">2</div><h2>Een token voor Copilot CLI in Actions</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>In een workflow zit niemand achter het toetsenbord om in te loggen, dus de CLI heeft een token nodig. Zonder dat token komt de pipeline van opdracht 3 niet verder dan de eerste aanroep. Je geeft het token zo weinig rechten en een zo korte geldigheid als het kan. Lekt het toch, dan is de schade beperkt. Als secret staat het bovendien niet in je code of in de logs.</p></details>
+  <p>In een workflow moet de CLI zich aanmelden. Dat gaat met een <strong>fine-grained</strong> personal access token. Een klassiek token (<code>ghp_…</code>) werkt niet.</p>
+  <ol><li>Ga op github.com naar <strong>Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token</strong>.</li> <li>Geef hem een korte geldigheid (bijvoorbeeld 7 dagen) en voeg de permissie <strong>Copilot Requests</strong> toe. Meer is niet nodig.</li> <li>Zet hem in je repo als <strong>Settings › Secrets and variables › Actions › New repository secret</strong>, met de naam <code>COPILOT_PAT</code>.</li></ol>
+  <div class="note"><strong>Mag je geen PAT maken op je werkaccount?</strong> Volg deze stap dan mee bij de trainer. Binnen een organisatie kan het ook zonder PAT, via <code>GITHUB_TOKEN</code> met <code>permissions: copilot-requests: write</code>. Dan moet de organisatie wel de policy aanzetten waarmee het gebruik van Copilot CLI op de organisatie wordt gefactureerd. In Skills4-IT staat die policy (<em>Allow use of Copilot CLI billed to the organization</em>) aan, dus daar werkt de route zonder PAT ook. De PAT-route hierboven blijft de basisroute. In je eigen organisatie is het een vraag voor je beheerders.</div>
+  <details><summary>Waarom een secret en geen token in de workflow?</summary><p>De CLI meldt zich in Actions zonder interactieve login aan. De workflow leest <code>COPILOT_PAT</code> uit repository-secrets. Zet de tokenwaarde nooit in de workflow, een commit of een log. De organisatieroute vraagt naast beleid en permissie ook dat de workflow het juiste token aan de CLI doorgeeft.</p></details>
+</section>
+<section class="step" id="stap-3" data-step="3">
+  <header><div class="num">3</div><h2>Bouw de agent-reviewpipeline: matrix, artifacts en needs</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Een review die je met de hand start, vergeet je op een drukke dag. In een workflow gebeurt hij elke keer op dezelfde manier, en de uitkomst blijft bewaard als artifact. Je bouwt de orkestratie zelf, omdat <code>matrix</code>, <code>needs</code> en artifacts de bouwstenen zijn waarmee agents in Actions samenwerken en hun werk overdragen. Je ziet ook least privilege per job: de agents lezen alleen, en alleen een job zonder AI mag op de PR schrijven. Deze onderdelen komen op het examen in domein 5 steeds terug.</p></details>
+  <p>Je bouwt de workflow zelf, vanuit een skelet. De aanroep van Copilot CLI staat er al in; jij regelt de orkestratie. De eisen:</p>
+  <ol><li>Hij start als een PR het label <code>agent-review</code> krijgt (en bij nieuwe pushes zolang het label erop staat), of met de hand met een PR-nummer.</li> <li>Twee parallelle jobs, één per agent. Faalt de ene, dan loopt de andere door.</li> <li>Elke job bewaart zijn review als artifact <code>review-&lt;agent&gt;</code>. Ontbreekt het bestand, dan faalt de job.</li> <li>Eén job wacht op beide, ook als er één faalde, haalt alle reviews op en plaatst één comment. Alleen die job mag op de PR schrijven.</li></ol>
+  <details><summary>Wat is het verschil met de orchestrator?</summary><p>De orchestrator coördineert de uitvoering van een user story. Deze aparte Actions-workflow beoordeelt een bestaande PR en start de reviewer en security-auditor ieder in een eigen job. De pipeline start niet de orchestrator.</p></details>
+  <div class="box"><div class="lbl"><span>.github/workflows/agent-review.yml (skelet)</span><button class="cp" type="button">Kopieer</button></div><pre># Twee agents beoordelen een pull request parallel: reviewer en security-auditor.
 # Start: zet het label "agent-review" op een PR, of start hem handmatig met een PR-nummer.
 name: Agent review
 
@@ -202,103 +192,85 @@ jobs:
             cat security-auditor.md 2&gt;/dev/null || echo "_security-auditor: geen uitvoer, zie de run._"
           } &gt; samenvatting.md
           cat samenvatting.md &gt;&gt; "$GITHUB_STEP_SUMMARY"
-          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file samenvatting.md</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <details class="q"><summary>Vastgelopen? Sleutelwoorden per TODO</summary><div class="answer">A: <code>github.event_name</code> en <code>contains(github.event.pull_request.labels.*.name, 'agent-review')</code>. B: <code>strategy</code> met <code>fail-fast</code> en <code>matrix</code>. C: <code>${{ matrix.agent }}</code>. D: <code>actions/upload-artifact@v4</code> met <code>name</code>, <code>path</code> en <code>if-no-files-found</code>. E: <code>needs</code>, en een <code>if</code> met <code>!cancelled()</code> en <code>needs.review.result</code>. F: <code>permissions</code> op jobniveau: <code>contents: read</code> en <code>pull-requests: write</code>. G: <code>actions/download-artifact@v4</code> met <code>pattern</code> en <code>merge-multiple</code>.</div></details>
-      <div class="code"><span class="label">Terminal</span><pre><code>git add .github/workflows/agent-review.yml
-git commit -m "Agent-reviewpipeline" &amp;&amp; git push</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p>Test hem op je open PR van US-102: maak het label <code>agent-review</code> aan en zet het op de PR. Volg de run onder Actions: zie je twee review-jobs parallel, dan <code>consolidate</code>, twee artifacts en een comment op de PR? Meldt GitHub <em>Invalid workflow file</em>, open dan de run: daar staan de regel en de fout.</p>
-      <p>Werkt hij? Vergelijk hem met de referentie: <code>git diff origin/oplossing -- .github/workflows/agent-review.yml</code>.</p>
-      <details class="q"><summary>Wat heeft de referentie dat jouw versie mist, en waarom?</summary><div class="answer"><code>concurrency</code> per PR: een nieuwe push breekt een lopende review af (zie stap 5). De stap <em>Token controleren</em>: een duidelijke fout als <code>COPILOT_PAT</code> ontbreekt, in plaats van een cryptische melding van de CLI. <code>retention-days</code> op de artifacts. <code>continue-on-error</code> bij het downloaden, zodat de samenvatting ook komt als er geen enkele review is. En de stap <em>Onvolledige review laten falen</em>: die bouw je in stap 4.</div></details>
-      <p>Let op de stap <em>Diff klaarzetten</em>. <code>reviewer</code> en <code>security-auditor</code> hebben alleen <code>read</code> en <code>search</code>. Ze kunnen zelf geen <code>git diff</code> draaien, en <code>--allow-tool</code> verandert dat niet: een tool die niet in het agentprofiel staat, bestaat voor die agent niet. Daarom levert de workflow de diff aan als bestand.</p>
-      <details class="q"><summary>Waarom staan <code>--deny-tool='write'</code> en <code>pull-requests: write</code> op verschillende plekken?</summary><div class="answer">De agents beoordelen alleen en krijgen dus geen schrijftools. Het token van de workflow is standaard <code>contents: read</code>. Alleen de deterministische job <code>consolidate</code>, zonder AI, krijgt het recht om een comment te plaatsen. Least privilege per job, niet per workflow. En deny-regels winnen altijd van allow-regels in de CLI.</div></details>
-      <div class="callout warn"><strong>Na 20 minuten nog niet groen?</strong> Neem de referentie over met <code>git checkout origin/oplossing -- .github/workflows/agent-review.yml</code>, lees hem naast je eigen versie en ga door met stap 4.</div>
-    </section>
-
-    <section class="step" data-step="4"><input type="checkbox" class="check" aria-label="Afgerond: 4. Breek de pipeline en maak een stille fout zichtbaar">
-      <h3>4. Breek de pipeline en maak een stille fout zichtbaar</h3>
-      <p class="why"><strong>Waarom?</strong> Een pipeline die werkt als alles goed gaat, is nog geen betrouwbare pipeline. Het gevaar zit in een review die half mislukt maar er compleet uitziet, met een groene check erbij. Een reviewer vertrouwt dan op een security-review die nooit heeft plaatsgevonden. Door de fout zelf te veroorzaken, zie je waar hij verdwijnt en zorg je dat hij voortaan rood wordt.</p>
-      <p>Een multi-agentpipeline faalt zelden met een duidelijke melding. Breek hem één keer bewust. Verander in de uploadstap het pad in <code>review.md</code>, een bestand dat niet bestaat. Commit en push. Start de workflow daarna met de hand: <strong>Actions › Agent review › Run workflow</strong>, met het nummer van je US-102-PR.</p>
-      <p>Wat zie je?</p>
-      <ul>
-        <li>Beide review-jobs zijn rood: <em>No files were found with the provided path: review.md</em>. Dat doet <code>if-no-files-found: error</code>.</li>
-        <li><code>consolidate</code> draait toch (dat regelt <code>!cancelled()</code>) en plaatst een comment met twee keer "geen uitvoer".</li>
-        <li><code>consolidate</code> zelf is groen.</li>
-      </ul>
-      <p>Dat laatste is het probleem. Faalt alleen de security-auditor, dan ziet het comment eruit als een gewone review, en de groene check suggereert dat alles in orde is. Pas <code>consolidate</code> aan:</p>
-      <ol>
-        <li>Is <code>needs.review.result</code> niet <code>success</code>, dan begint het comment met een duidelijke waarschuwing dat de review onvolledig is.</li>
-        <li>Daarna faalt de job, zodat de check rood wordt.</li>
-      </ol>
-      <details class="q"><summary>Hint</summary><div class="answer"><code>needs.review.result</code> is <code>success</code>, <code>failure</code>, <code>cancelled</code> of <code>skipped</code>. Geef hem als env-variabele mee aan de samenvattingsstap en zet de waarschuwing erin met een <code>if</code> in bash. Voeg als laatste een stap toe met <code>if: needs.review.result != 'success'</code> die <code>exit 1</code> doet. Referentie: <code>git show origin/oplossing:.github/workflows/agent-review.yml</code>.</div></details>
-      <p>Draai de kapotte versie opnieuw. Staat de waarschuwing in het comment en is <code>consolidate</code> rood? Zet het pad dan terug, push, en draai nog één keer: alles groen.</p>
-      <p>Zijn de bevindingen van de reviews verwerkt en is alles groen? Laat je duopartner goedkeuren en merge de PR van US-102.</p>
-      <div class="callout info"><strong>Dit is situatie D uit stap 6, maar dan echt.</strong> Een stille, gedeeltelijke uitslag is gevaarlijker dan een rode check. Elke run kost premium requests (twee agents per run), dus draai hem niet vaker dan nodig.</div>
-    </section>
-
-    <section class="step" data-step="5"><input type="checkbox" class="check" aria-label="Afgerond: 5. Concurrency: alleen de laatste run telt">
-      <h3>5. Concurrency: alleen de laatste run telt</h3>
-      <p class="why"><strong>Waarom?</strong> Agents pushen sneller en vaker dan mensen, en elke push start een nieuwe CI-run. Zonder regel draaien er dan runs op code die al verouderd is. Dat kost tijd en runnerminuten, en een oude uitslag kan je op het verkeerde been zetten. Met <code>concurrency</code> bepaal je zelf of een nieuwe run de oude afbreekt of achter hem aansluit.</p>
-      <p>Agents pushen vaak meerdere commits snel achter elkaar naar dezelfde PR-branch. Elke push start CI, en alleen de laatste uitslag doet ertoe. Zet dit bovenaan <code>.github/workflows/ci.yml</code>:</p>
-      <div class="code"><span class="label">.github/workflows/ci.yml</span><pre><code>concurrency:
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file samenvatting.md</pre></div>
+  <details><summary>Vastgelopen? Sleutelwoorden per TODO</summary><p>A: <code>github.event_name</code> en <code>contains(github.event.pull_request.labels.*.name, 'agent-review')</code>. B: <code>strategy</code> met <code>fail-fast</code> en <code>matrix</code>. C: <code>${{ matrix.agent }}</code>. D: <code>actions/upload-artifact@v4</code> met <code>name</code>, <code>path</code> en <code>if-no-files-found</code>. E: <code>needs</code>, en een <code>if</code> met <code>!cancelled()</code> en <code>needs.review.result</code>. F: <code>permissions</code> op jobniveau: <code>contents: read</code> en <code>pull-requests: write</code>. G: <code>actions/download-artifact@v4</code> met <code>pattern</code> en <code>merge-multiple</code>.</p></details>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add .github/workflows/agent-review.yml
+git commit -m "Agent-reviewpipeline" &amp;&amp; git push</pre></div>
+  <p>Test hem op je open implementatie-PR van US-102 uit lab 3 en 4. Het PR-nummer staat bovenaan de PR. Werk eerst de PR-branch bij met <code>main</code>, zodat de nieuwe workflow en agents ook in de PR staan. Maak dan het label <code>agent-review</code> aan en zet het op de PR. Volg de run onder Actions: zie je twee review-jobs parallel, dan <code>consolidate</code>, twee artifacts en een comment op de PR? Meldt GitHub <em>Invalid workflow file</em>, open dan de run: daar staan de regel en de fout.</p>
+  <details><summary>Hoe start ik de review en waar staat het resultaat?</summary><p>Het label start de workflow. Een nieuwe push naar de PR kan hem opnieuw starten zolang het label erop staat. Je kunt hem ook met de hand starten via <strong>Actions › Agent review › Run workflow</strong> met het PR-nummer. Onder de run vind je de jobs en artifacts. <code>consolidate</code> plaatst ook een samenvattend comment op de PR.</p></details>
+  <p>Werkt hij? Vergelijk hem met de referentie: <code>git diff origin/oplossing -- .github/workflows/agent-review.yml</code>.</p>
+  <details><summary>Wat heeft de referentie dat jouw versie mist, en waarom?</summary><p><code>concurrency</code> per PR: een nieuwe push breekt een lopende review af (zie stap 5). De stap <em>Token controleren</em>: een duidelijke fout als <code>COPILOT_PAT</code> ontbreekt, in plaats van een cryptische melding van de CLI. <code>retention-days</code> op de artifacts. <code>continue-on-error</code> bij het downloaden, zodat de samenvatting ook komt als er geen enkele review is. En de stap <em>Onvolledige review laten falen</em>: die bouw je in stap 4.</p></details>
+  <p>Let op de stap <em>Diff klaarzetten</em>. <code>reviewer</code> en <code>security-auditor</code> hebben alleen <code>read</code> en <code>search</code>. Ze kunnen zelf geen <code>git diff</code> draaien, en <code>--allow-tool</code> verandert dat niet: een tool die niet in het agentprofiel staat, bestaat voor die agent niet. Daarom levert de workflow de diff aan als bestand.</p>
+  <details><summary>Waarom staan <code>--deny-tool='write'</code> en <code>pull-requests: write</code> op verschillende plekken?</summary><p>De agents beoordelen alleen en krijgen dus geen schrijftools. Het token van de workflow is standaard <code>contents: read</code>. Alleen de deterministische job <code>consolidate</code>, zonder AI, krijgt het recht om een comment te plaatsen. Least privilege per job, niet per workflow. En deny-regels winnen altijd van allow-regels in de CLI.</p></details>
+  <div class="note"><strong>Na 20 minuten nog niet groen?</strong> Neem de referentie over met <code>git checkout origin/oplossing -- .github/workflows/agent-review.yml</code>, lees hem naast je eigen versie en ga door met stap 4.</div>
+</section>
+<section class="step" id="stap-4" data-step="4">
+  <header><div class="num">4</div><h2>Breek de pipeline en maak een stille fout zichtbaar</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Een pipeline die werkt als alles goed gaat, is nog geen betrouwbare pipeline. Het gevaar zit in een review die half mislukt maar er compleet uitziet, met een groene check erbij. Een reviewer vertrouwt dan op een security-review die nooit heeft plaatsgevonden. Door de fout zelf te veroorzaken, zie je waar hij verdwijnt en zorg je dat hij voortaan rood wordt.</p></details>
+  <p>Een multi-agentpipeline faalt zelden met een duidelijke melding. Breek hem één keer bewust. Verander in de uploadstap het pad in <code>review.md</code>, een bestand dat niet bestaat. Commit en push. Start de workflow daarna met de hand: <strong>Actions › Agent review › Run workflow</strong>, met het nummer van je US-102-PR.</p>
+  <p>Wat zie je?</p>
+  <ul><li>Beide review-jobs zijn rood: <em>No files were found with the provided path: review.md</em>. Dat doet <code>if-no-files-found: error</code>.</li> <li><code>consolidate</code> draait toch (dat regelt <code>!cancelled()</code>) en plaatst een comment met twee keer "geen uitvoer".</li> <li><code>consolidate</code> zelf is groen.</li></ul>
+  <p>Dat laatste is het probleem. Faalt alleen de security-auditor, dan ziet het comment eruit als een gewone review, en de groene check suggereert dat alles in orde is. Pas <code>consolidate</code> aan:</p>
+  <ol><li>Is <code>needs.review.result</code> niet <code>success</code>, dan begint het comment met een duidelijke waarschuwing dat de review onvolledig is.</li> <li>Daarna faalt de job, zodat de check rood wordt.</li></ol>
+  <details><summary>Hint</summary><p><code>needs.review.result</code> is <code>success</code>, <code>failure</code>, <code>cancelled</code> of <code>skipped</code>. Geef hem als env-variabele mee aan de samenvattingsstap en zet de waarschuwing erin met een <code>if</code> in bash. Voeg als laatste een stap toe met <code>if: needs.review.result != 'success'</code> die <code>exit 1</code> doet. Referentie: <code>git show origin/oplossing:.github/workflows/agent-review.yml</code>.</p></details>
+  <p>Draai de kapotte versie opnieuw. Staat de waarschuwing in het comment en is <code>consolidate</code> rood? Zet het pad dan terug, push, en draai nog één keer: alles groen.</p>
+  <p>Zijn de bevindingen van de reviews verwerkt en is alles groen? Laat de PR van US-102 dan nog open. In <a href="lab-6.html">lab 6</a> activeer je eerst de ruleset. Daarna laat je je duopartner de PR beoordelen en goedkeuren, en pas dan merge je hem.</p>
+  <div class="note"><strong>Dit is situatie D uit stap 6, maar dan echt.</strong> Een stille, gedeeltelijke uitslag is gevaarlijker dan een rode check. Elke run kost premium requests (twee agents per run), dus draai hem niet vaker dan nodig.</div>
+</section>
+<section class="step" id="stap-5" data-step="5">
+  <header><div class="num">5</div><h2>Concurrency: alleen de laatste run telt</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Agents pushen sneller en vaker dan mensen, en elke push start een nieuwe CI-run. Zonder regel draaien er dan runs op code die al verouderd is. Dat kost tijd en runnerminuten, en een oude uitslag kan je op het verkeerde been zetten. Met <code>concurrency</code> bepaal je zelf of een nieuwe run de oude afbreekt of achter hem aansluit.</p></details>
+  <p>Agents pushen vaak meerdere commits snel achter elkaar naar dezelfde PR-branch. Elke push start CI, en alleen de laatste uitslag doet ertoe. Zet dit bovenaan <code>.github/workflows/ci.yml</code>:</p>
+  <div class="box"><div class="lbl"><span>.github/workflows/ci.yml</span><button class="cp" type="button">Kopieer</button></div><pre>concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
-  cancel-in-progress: true</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <details class="q"><summary>Lees de regel: wat betekent elk deel?</summary><div class="answer">
-        <p><code>github.workflow</code> zorgt dat je alleen runs van dezelfde workflow afbreekt, niet die van een andere. <code>github.head_ref</code> is de bronbranch van de PR, dus één groep per PR. <code>github.run_id</code> is de terugvaloptie als er geen <code>head_ref</code> is (bij een push naar main), zodat die runs elkaar niet afbreken. <code>cancel-in-progress: true</code> breekt een lopende run af als er een nieuwe in dezelfde groep start.</p>
-        <p>Moet élke run uitgevoerd worden, op volgorde? Gebruik dan <code>queue: max</code> (tot 100 wachtende runs) in plaats van afbreken. De combinatie <code>queue: max</code> + <code>cancel-in-progress: true</code> geeft een validatiefout.</p>
-      </div></details>
-    </section>
-
-    <section class="step" data-step="6"><input type="checkbox" class="check" aria-label="Afgerond: 6. Als het misgaat: vastlopers, conflicten en oude agents">
-      <h3>6. Als het misgaat: vastlopers, conflicten en oude agents</h3>
-      <p class="why"><strong>Waarom?</strong> Met meer agents krijg je ook nieuwe soorten problemen: sessies die vastlopen, dubbel werk en agents die je wilt vervangen. In de praktijk moet je dan snel kiezen wat je doet, en de verkeerde reactie maakt het vaak erger. Door de situaties vooraf te bespreken, heb je een aanpak klaar voordat het echt gebeurt. Het examen toetst dit ook met scenario's in deze vorm.</p>
-      <p>Een multi-agentsysteem faalt zelden met een duidelijke foutmelding. Vaker loopt een sessie vast, levert een agent half werk, of zitten twee agents in dezelfde bestanden. Bespreek in je duo per situatie: wat zie je, en wat doe je? Een kwartier is genoeg.</p>
-      <table>
-        <tbody><tr><th>#</th><th>Situatie</th></tr>
-        <tr><td>A</td><td>De PR van US-103 meldt "Copilot started work", maar na veertig minuten zijn er nog geen commits.</td></tr>
-        <tr><td>B</td><td>De orchestrator stopt na twee reviewrondes en vraagt in de PR om menselijke hulp. De security-auditor vindt nog steeds een IBAN in een logregel.</td></tr>
-        <tr><td>C</td><td>Jij en je duopartner lieten allebei een agent aan <code>parseBedrag</code> werken. Twee PR's, overlappende wijzigingen, en de tweede PR heeft nu een mergeconflict.</td></tr>
-        <tr><td>D</td><td>In de pipeline van stap 3 faalt de job <code>security-auditor</code>. <code>consolidate</code> draait wel en plaatst een comment met alleen de bevindingen van de reviewer.</td></tr>
-        <tr><td>E</td><td>Een gemergede agent-PR blijkt de afrondingsregel voor bedragen te hebben veranderd. Productie is nog niet geraakt.</td></tr>
-        <tr><td>F</td><td>Het team wil <code>reviewer</code> vervangen door een strengere versie en de oude over een maand helemaal weghalen. Een auditor moet daarna nog kunnen zien welke agent een PR van vorige week reviewde.</td></tr>
-      </tbody></table>
-      <details class="q"><summary>Antwoorden</summary><div class="answer">
-        <p><strong>A: vastgelopen.</strong> Open <strong>View session</strong> en kijk waar hij staat. Soms herstelt de agent zichzelf. Een sessie in GitHub Actions die vast blijft zitten, stopt na een uur. Kom je niet verder: <strong>Stop session</strong> (wat al gepusht is, blijft staan), haal Copilot van het issue af en wijs hem opnieuw toe. Hing hij op een PR-comment, plaats het comment dan opnieuw.</p>
-        <p><strong>B: halve run, en een escalatie die werkt.</strong> Dit is precies wat de regel "maximaal twee rondes" in de orchestrator moet doen: stoppen in plaats van eindeloos doorgaan. Een mens kijkt nu naar de oorzaak (lab 4): mist de implementer een instructie over logging, of is de bevinding onterecht? Stuur bij met een <code>@copilot</code>-comment of een betere padinstructie, niet met een derde ronde op goed geluk.</p>
-        <p><strong>C: conflict tussen agents.</strong> Elke taak van de cloud agent krijgt een eigen <code>copilot/</code>-branch en een eigen PR. Dat isoleert het werk, maar voorkomt geen dubbel werk. Kies één PR, sluit de andere, en laat de overgebleven PR bijwerken met de knop <strong>Fix with Copilot</strong> of het comment <em>"@copilot resolve the merge conflicts"</em>. Voorkomen is beter: één issue per stuk werk, toegewezen aan één agent, en geen twee agents tegelijk in hetzelfde bestand. Lokaal isoleer je parallel werk met <code>copilot --worktree</code>. Een worktree scheidt bestanden, maar is geen beveiligingsgrens.</p>
-        <p><strong>D: verslechterd gedrag dat er normaal uitziet.</strong> <code>fail-fast: false</code> en <code>!cancelled()</code> zorgen dat de reviewer doorloopt: dat is bedoeld. Maar een comment zonder security-review ziet er net zo uit als een complete review. Laat <code>consolidate</code> daarom vermelden welke agents ontbreken, of laat de job falen als een verplichte review ontbreekt. Een stille gedeeltelijke uitslag is gevaarlijker dan een rode check. In stap 4 heb je precies dat gebouwd.</p>
-        <p><strong>E: terugdraaien.</strong> Klik in de gemergede PR op <strong>Revert</strong>. GitHub maakt dan een nieuwe PR die de wijziging ongedaan maakt, en die gaat door dezelfde review en checks. Pas daarna zoek je de oorzaak uit en voeg je een test toe die deze afronding vastlegt. Herschrijf nooit de geschiedenis van <code>main</code>: de ruleset uit lab 6 blokkeert dat ook.</p>
-        <p><strong>F: levenscyclus.</strong> Een custom agent is een bestand in Git, dus ook zijn versie is een commit. Een PR blijft de agentversie gebruiken waarmee hij begon. Daarom: voeg <code>reviewer-strikt</code> toe via een PR, zet hem in de matrix naast de oude, vergelijk een paar runs, en haal pas daarna <code>reviewer</code> weg, weer via een PR. De Git-geschiedenis, de PR-beschrijving (die noemt de gebruikte custom agent), de sessielogs en de artifacts blijven bewaard. Gebruik de oude naam niet opnieuw voor een agent die iets anders doet: dan klopt je audit trail niet meer. Voor agents op organisatieniveau test je eerst in <code>.github-private</code> onder <code>.github/agents/</code> en verplaats je het bestand daarna naar <code>agents/</code>. In het audit log zoek je met <code>actor:Copilot</code>.</p>
-      </div></details>
-    </section>
-
-    <section class="step stretch" data-step="v1"><input type="checkbox" class="check" aria-label="Afgerond: Verdieping: /fleet en een derde specialist">
-      <h3>Verdieping: <code>/fleet</code> en een derde specialist</h3>
-      <p class="why"><strong>Waarom?</strong> Je hebt nu twee vormen van samenwerking gezien: een orchestrator en een pipeline in Actions. Met <code>/fleet</code> zie je een derde vorm, lokaal in de CLI, zodat je de opties naast elkaar kunt zetten. Een derde specialist toevoegen laat zien hoe goed je pipeline meegroeit. Je merkt dan ook welke plekken nog uitgaan van precies twee agents.</p>
-      <ul>
-        <li>Start de CLI en probeer: <code>/fleet Review src/vergoeding, src/declaraties en de tests. Splits per gebied en vat de bevindingen samen.</code> Wat doet hij parallel, en hoe voegt hij het samen?</li>
-        <li>Voeg een agent <code>test-adviseur</code> toe (alleen <code>read</code>, <code>search</code>) die ontbrekende testgevallen noemt, en zet hem in de matrix. Wat moet er nog meer veranderen in <code>consolidate</code>?</li>
-      </ul>
-      <table>
-        <tbody><tr><th>Functie</th><th>Waar het werk gebeurt</th><th>Doel</th></tr>
-        <tr><td><code>/fleet</code></td><td>Lokaal, in de CLI</td><td>Werk opsplitsen in parallelle subagents</td></tr>
-        <tr><td><code>/delegate</code> of <code>&amp; prompt</code></td><td>Cloud agent</td><td>Een taak overdragen; je krijgt een PR</td></tr>
-        <tr><td><code>--autopilot</code></td><td>Lokaal</td><td>Zelfstandig doorwerken zonder tussenvragen</td></tr>
-      </tbody></table>
-      <p>Nog een manier om een agent vanuit Actions te laten werken, met de schrijfrechten automatisch afgeschermd: de <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-aw.html">bonuslab GitHub Agentic Workflows</a>.</p>
-    </section>
-
-    <h2>Examencheck</h2>
-    <div class="callout exam"><strong>Examenvallen domein 5</strong> <code>needs</code> bepaalt de volgorde van jobs. Artifacts geven bestanden door tussen jobs, <code>$GITHUB_OUTPUT</code> geeft waarden door. <code>fail-fast: false</code> laat andere matrix-jobs doorlopen. Een matrix maakt maximaal 256 jobs per run. Overdracht "in de chat" is zwak; overdracht via een artifact of PR is sterk. Eén taak = één <code>copilot/</code>-branch = één PR: dat isoleert, maar voorkomt geen dubbel werk. Terugdraaien gaat met een revert-PR, niet door de geschiedenis te herschrijven.</div>
-    <details class="q"><summary>Wat doet <code>matrix.agent: [reviewer, auditor]</code>?</summary><div class="answer">Het start twee parallelle jobs, één per agentnaam. In de job is de waarde beschikbaar als <code>${{ matrix.agent }}</code>.</div></details>
-    <details class="q"><summary>Job C moet wachten tot A en B klaar zijn. Welke sleutel?</summary><div class="answer"><code>needs: [a, b]</code> op job C.</div></details>
-    <details class="q"><summary>Waarom <code>--no-ask-user</code> in een workflow?</summary><div class="answer">Zonder die vlag kan de CLI een vraag aan de gebruiker stellen en blijven wachten. In CI is er niemand om te antwoorden, dus hangt de job tot de timeout.</div></details>
-    <details class="q"><summary>Is een workflow die <code>copilot -p</code> draait hetzelfde als <code>copilot-setup-steps.yml</code>?</summary><div class="answer">Nee. Setup steps bereiden de omgeving van de cloud agent voor. Een workflow met <code>copilot -p</code> is je eigen CI-automatisering die de CLI gebruikt.</div></details>    <button class="complete-all-button">✓ Alles als voltooid zetten</button>
-
-    <nav class="pager" aria-label="Vorige en volgende"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-4.html">← Evalueren en bijsturen</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html">Guardrails en bewijs →</a></nav>
-  </main>
+  cancel-in-progress: true</pre></div>
+  <details><summary>Lees de regel: wat betekent elk deel?</summary><p><code>github.workflow</code> zorgt dat je alleen runs van dezelfde workflow afbreekt, niet die van een andere. <code>github.head_ref</code> is de bronbranch van de PR, dus één groep per PR. <code>github.run_id</code> is de terugvaloptie als er geen <code>head_ref</code> is (bij een push naar main), zodat die runs elkaar niet afbreken. <code>cancel-in-progress: true</code> breekt een lopende run af als er een nieuwe in dezelfde groep start.</p><p>Moet élke run uitgevoerd worden, op volgorde? Gebruik dan <code>queue: max</code> (tot 100 wachtende runs) in plaats van afbreken. De combinatie <code>queue: max</code> + <code>cancel-in-progress: true</code> geeft een validatiefout.</p></details>
+  <p>Commit en push de wijziging in <code>ci.yml</code> naar <code>main</code>, zodat de volgende runs de concurrencyregel gebruiken.</p>
+</section>
+<section class="step" id="stap-6" data-step="6">
+  <header><div class="num">6</div><h2>Als het misgaat: vastlopers, conflicten en oude agents</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Met meer agents krijg je ook nieuwe soorten problemen: sessies die vastlopen, dubbel werk en agents die je wilt vervangen. In de praktijk moet je dan snel kiezen wat je doet, en de verkeerde reactie maakt het vaak erger. Door de situaties vooraf te bespreken, heb je een aanpak klaar voordat het echt gebeurt. Het examen toetst dit ook met scenario's in deze vorm.</p></details>
+  <p>Een multi-agentsysteem faalt zelden met een duidelijke foutmelding. Vaker loopt een sessie vast, levert een agent half werk, of zitten twee agents in dezelfde bestanden. Bespreek in je duo per situatie: wat zie je, en wat doe je? Een kwartier is genoeg.</p>
+  <table class="stack"><thead><tr><th>#</th><th>Situatie</th></tr></thead><tbody><tr><td>A</td><td>De PR van US-103 meldt "Copilot started work", maar na veertig minuten zijn er nog geen commits.</td></tr><tr><td>B</td><td>De orchestrator stopt na twee reviewrondes en vraagt in de PR om menselijke hulp. De security-auditor vindt nog steeds een IBAN in een logregel.</td></tr><tr><td>C</td><td>Jij en je duopartner lieten allebei een agent aan <code>parseBedrag</code> werken. Twee PR's, overlappende wijzigingen, en de tweede PR heeft nu een mergeconflict.</td></tr><tr><td>D</td><td>In de pipeline van stap 3 faalt de job <code>security-auditor</code>. <code>consolidate</code> draait wel en plaatst een comment met alleen de bevindingen van de reviewer.</td></tr><tr><td>E</td><td>Een gemergede agent-PR blijkt de afrondingsregel voor bedragen te hebben veranderd. Productie is nog niet geraakt.</td></tr><tr><td>F</td><td>Het team wil <code>reviewer</code> vervangen door een strengere versie en de oude over een maand helemaal weghalen. Een auditor moet daarna nog kunnen zien welke agent een PR van vorige week reviewde.</td></tr></tbody></table>
+  <details><summary>Antwoorden</summary><p><strong>A: vastgelopen.</strong> Open <strong>View session</strong> en kijk waar hij staat. Soms herstelt de agent zichzelf. Een sessie in GitHub Actions die vast blijft zitten, stopt na een uur. Kom je niet verder: <strong>Stop session</strong> (wat al gepusht is, blijft staan), haal Copilot van het issue af en wijs hem opnieuw toe. Hing hij op een PR-comment, plaats het comment dan opnieuw.</p><p><strong>B: halve run, en een escalatie die werkt.</strong> Dit is precies wat de regel "maximaal twee rondes" in de orchestrator moet doen: stoppen in plaats van eindeloos doorgaan. Een mens kijkt nu naar de oorzaak (lab 4): mist de implementer een instructie over logging, of is de bevinding onterecht? Stuur bij met een <code>@copilot</code>-comment of een betere padinstructie, niet met een derde ronde op goed geluk.</p><p><strong>C: conflict tussen agents.</strong> Elke taak van de cloud agent krijgt een eigen <code>copilot/</code>-branch en een eigen PR. Dat isoleert het werk, maar voorkomt geen dubbel werk. Kies één PR, sluit de andere, en laat de overgebleven PR bijwerken met de knop <strong>Fix with Copilot</strong> of het comment <em>"@copilot resolve the merge conflicts"</em>. Voorkomen is beter: één issue per stuk werk, toegewezen aan één agent, en geen twee agents tegelijk in hetzelfde bestand. Lokaal isoleer je parallel werk met <code>copilot --worktree</code>. Een worktree scheidt bestanden, maar is geen beveiligingsgrens.</p><p><strong>D: verslechterd gedrag dat er normaal uitziet.</strong> <code>fail-fast: false</code> en <code>!cancelled()</code> zorgen dat de reviewer doorloopt: dat is bedoeld. Maar een comment zonder security-review ziet er net zo uit als een complete review. Laat <code>consolidate</code> daarom vermelden welke agents ontbreken, of laat de job falen als een verplichte review ontbreekt. Een stille gedeeltelijke uitslag is gevaarlijker dan een rode check. In stap 4 heb je precies dat gebouwd.</p><p><strong>E: terugdraaien.</strong> Klik in de gemergede PR op <strong>Revert</strong>. GitHub maakt dan een nieuwe PR die de wijziging ongedaan maakt, en die gaat door dezelfde review en checks. Pas daarna zoek je de oorzaak uit en voeg je een test toe die deze afronding vastlegt. Herschrijf nooit de geschiedenis van <code>main</code>: de ruleset uit lab 6 blokkeert dat ook.</p><p><strong>F: levenscyclus.</strong> Een custom agent is een bestand in Git, dus ook zijn versie is een commit. Een PR blijft de agentversie gebruiken waarmee hij begon. Daarom: voeg <code>reviewer-strikt</code> toe via een PR, zet hem in de matrix naast de oude, vergelijk een paar runs, en haal pas daarna <code>reviewer</code> weg, weer via een PR. De Git-geschiedenis, de PR-beschrijving (die noemt de gebruikte custom agent), de sessielogs en de artifacts blijven bewaard. Gebruik de oude naam niet opnieuw voor een agent die iets anders doet: dan klopt je audit trail niet meer. Voor agents op organisatieniveau test je eerst in <code>.github-private</code> onder <code>.github/agents/</code> en verplaats je het bestand daarna naar <code>agents/</code>. In het audit log zoek je met <code>actor:Copilot</code>.</p></details>
+</section>
+<section class="step" id="verdieping" data-step="v1">
+  <header><div class="num">V</div><h2>Verdieping: /fleet en een derde specialist</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Je hebt nu twee vormen van samenwerking gezien: een orchestrator en een pipeline in Actions. Met <code>/fleet</code> zie je een derde vorm, lokaal in de CLI, zodat je de opties naast elkaar kunt zetten. Een derde specialist toevoegen laat zien hoe goed je pipeline meegroeit. Je merkt dan ook welke plekken nog uitgaan van precies twee agents.</p></details>
+  <ul><li>Start de CLI en probeer: <code>/fleet Review src/vergoeding, src/declaraties en de tests. Splits per gebied en vat de bevindingen samen.</code> Wat doet hij parallel, en hoe voegt hij het samen?</li> <li>Voeg een agent <code>test-adviseur</code> toe (alleen <code>read</code>, <code>search</code>) die ontbrekende testgevallen noemt, en zet hem in de matrix. Wat moet er nog meer veranderen in <code>consolidate</code>?</li></ul>
+  <table class="stack"><thead><tr><th>Functie</th><th>Waar het werk gebeurt</th><th>Doel</th></tr></thead><tbody><tr><td><code>/fleet</code></td><td>Lokaal, in de CLI</td><td>Werk opsplitsen in parallelle subagents</td></tr><tr><td><code>/delegate</code> of <code>&amp; prompt</code></td><td>Cloud agent</td><td>Een taak overdragen; je krijgt een PR</td></tr><tr><td><code>--autopilot</code></td><td>Lokaal</td><td>Zelfstandig doorwerken zonder tussenvragen</td></tr></tbody></table>
+  <p>Nog een manier om een agent vanuit Actions te laten werken, met de schrijfrechten automatisch afgeschermd: de <a href="lab-aw.html">bonuslab GitHub Agentic Workflows</a>.</p>
+</section>
+<section class="lesson" id="examen">
+  <h2>Examencheck: Examenvallen domein 5</h2>
+  <p class="small"><code>needs</code> bepaalt de volgorde van jobs. Artifacts geven bestanden door tussen jobs, <code>$GITHUB_OUTPUT</code> geeft waarden door. <code>fail-fast: false</code> laat andere matrix-jobs doorlopen. Een matrix maakt maximaal 256 jobs per run. Overdracht "in de chat" is zwak; overdracht via een artifact of PR is sterk. Eén taak = één <code>copilot/</code>-branch = één PR: dat isoleert, maar voorkomt geen dubbel werk. Terugdraaien gaat met een revert-PR, niet door de geschiedenis te herschrijven.</p>
+</section>
+<section class="step" id="test-jezelf">
+  <header><div class="num">E</div><h2>Test jezelf</h2></header>
+  <details><summary>Wat doet <code>matrix.agent: [reviewer, auditor]</code>?</summary><p>Het start twee parallelle jobs, één per agentnaam. In de job is de waarde beschikbaar als <code>${{ matrix.agent }}</code>.</p></details>
+  <details><summary>Job C moet wachten tot A en B klaar zijn. Welke sleutel?</summary><p><code>needs: [a, b]</code> op job C.</p></details>
+  <details><summary>Waarom <code>--no-ask-user</code> in een workflow?</summary><p>Zonder die vlag kan de CLI een vraag aan de gebruiker stellen en blijven wachten. In CI is er niemand om te antwoorden, dus hangt de job tot de timeout.</p></details>
+  <details><summary>Is een workflow die <code>copilot -p</code> draait hetzelfde als <code>copilot-setup-steps.yml</code>?</summary><p>Nee. Setup steps bereiden de omgeving van de cloud agent voor. Een workflow met <code>copilot -p</code> is je eigen CI-automatisering die de CLI gebruikt.</p></details>
+</section>
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack"><thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead><tbody><tr><td><em>Invalid workflow file</em></td><td>Open de run: daar staan de regel en de fout. Meestal inspringing of een <code>if</code> die nog <code>TODO</code> bevat.</td></tr><tr><td>De CLI meldt een authenticatiefout in Actions</td><td>Het secret <code>COPILOT_PAT</code> ontbreekt, is een klassiek token (<code>ghp_…</code>) of mist de permissie Copilot Requests.</td></tr><tr><td>De review-jobs worden overgeslagen</td><td>Het label <code>agent-review</code> staat niet op de PR, of de <code>if</code> van TODO A klopt niet. Start hem anders met de hand met het PR-nummer.</td></tr><tr><td><code>consolidate</code> plaatst geen comment</td><td>De job mist <code>pull-requests: write</code> op jobniveau (TODO F).</td></tr><tr><td>Geen diff in <code>pr.diff</code></td><td><code>fetch-depth: 0</code> ontbreekt bij de checkout, of de basisbranch klopt niet.</td></tr><tr><td>Runs breken elkaar af op <code>main</code></td><td>Gebruik <code>github.head_ref || github.run_id</code> in de groep, zodat pushes naar main elk een eigen groep krijgen.</td></tr></tbody></table>
+</section>
+<nav class="pager" aria-label="Vorige en volgende"></nav>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</div>
 </div>
 
-
 </body></html>
-
-

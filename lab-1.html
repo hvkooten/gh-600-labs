@@ -1,103 +1,137 @@
 ﻿<!DOCTYPE html>
 <!-- saved from url=(0067)https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-1.html -->
-<html lang="nl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
+<html lang="nl" data-site-page="page-7c593660a237" data-site-family="brown" data-site-style="brown"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Lab 1: van melding naar agenttaak | GH-600 Agent Lab</title>
   <meta name="description" content="Lab 1 van het GH-600 Agent Lab: een vage bugmelding omzetten naar een agenttaak met input, output, succescriteria en autonomieniveau.">
   <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-1.html">
-  <link rel="icon" href="https://www.skills4-it.nl/favicon.ico" sizes="any">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link rel="stylesheet" href="./lab-files/css/fonts.css">
-  <link rel="stylesheet" href="./lab-files/css/styles.css">
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+  
   <script>try{if(!localStorage.getItem('gh600-gegevens-verstuurd'))document.documentElement.classList.add('gate')}catch(e){}</script>
   <script src="./lab-files/js/app.js" defer=""></script>
+<link rel="icon" href="./lab-files/images/favicon.png" type="image/png">
+<link rel="stylesheet" href="./lab-files/css/fonts.css">
+<link rel="stylesheet" href="./lab-files/css/styles.css">
+<link rel="stylesheet" href="./lab-files/css/themes.css">
+<script src="./lab-files/js/presentation.js" defer></script>
 </head>
 <body data-lab="lab-1">
 <div class="layout">
-  <aside class="sidebar" aria-label="Labs">
-      <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="brand" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/">GH-600 Agent Lab</a>
-      <div class="brand-sub">Van user story naar gecontroleerde PR</div>
-      <div class="progress" aria-hidden="true"><i style="width: 19%;"></i></div>
-      <div class="brand-sub" data-voortgang="">7 van 37 stappen afgerond</div>
-      <ul class="nav"><li data-nav="index"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/"><span class="num"><span>★</span></span>Start</a></li><li data-nav="labgids"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/gh600-lab-guide.html"><span class="num"><span>G</span></span>Labgids: Agentic Software Factory</a></li><li data-nav="lab-0" class="done"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html"><span class="num"><span>0</span></span>Voorbereiding</a></li><li data-nav="lab-1"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-1.html" aria-current="page"><span class="num"><span>1</span></span>Van melding naar agenttaak</a></li><li data-nav="lab-2"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-2.html"><span class="num"><span>2</span></span>Instructies, agents en tools</a></li><li data-nav="lab-3"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-3.html"><span class="num"><span>3</span></span>Plan, state en sessies</a></li><li data-nav="lab-4"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-4.html"><span class="num"><span>4</span></span>Evalueren en bijsturen</a></li><li data-nav="lab-5"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html"><span class="num"><span>5</span></span>Meerdere agents</a></li><li data-nav="lab-6"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html"><span class="num"><span>6</span></span>Guardrails en bewijs</a></li><li data-nav="lab-7"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html"><span class="num"><span>7</span></span>Eindopdracht</a></li><li data-nav="lab-mcp"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-mcp.html"><span class="num"><span>M</span></span>Bonus: MCP in de praktijk</a></li><li data-nav="lab-aw"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-aw.html"><span class="num"><span>W</span></span>Bonus: Agentic Workflows</a></li><li data-nav="lab-sf"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-sf.html"><span class="num"><span>F</span></span>Bonus: Software factory</a></li><li data-nav="examen"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html"><span class="num"><span>E</span></span>Examenvoorbereiding</a></li><li data-nav="naslag-frontend"><a href="./github-copilot-customization.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (frontend)</a></li><li data-nav="naslag-backend"><a href="./github-copilot-customization-backend.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (backend)</a></li></ul>
-      <div class="sidebar-foot">
-        Starter-repo: <a href="https://github.com/RemseyMailjard/gh-600-agent-lab" target="_blank" rel="noopener">gh-600-agent-lab</a><br>
-        Trainer: Remsey Mailjard, <a href="https://www.skills4-it.nl/" target="_blank" rel="noopener">Skills4-IT</a>
-      </div></aside>
-  <main>
-    <div class="eyebrow">Lab 1 · Domein 1: agentarchitectuur en SDLC-processen (15–20%)</div>
-    <h1>Van melding naar agenttaak</h1>
-    <p class="lead">Een agent is zo goed als de taak die je hem geeft. In dit lab maak je van een vage bugmelding een taak met heldere input, output, succescriteria en grenzen. En je legt die vorm vast, zodat iedereen in je team voortaan zo werkt.</p>
-    <div class="meta"><span class="chip">± 45 minuten</span><span class="chip">VS Code + github.com</span><span class="chip exam">Examendomein 1</span></div>
+<aside class="sidebar" aria-label="Labs"></aside>
+<div class="kolom">
 
-    <div class="goal">
-      <div class="card">
-        <h3>Na dit lab kun je</h3>
-        <ul>
-          <li>bepalen of een taak geschikt is voor een agent;</li>
-          <li>input, output, succescriteria en controles vastleggen;</li>
-          <li>een autonomieniveau kiezen met passende controles;</li>
-          <li>plannen en uitvoeren van elkaar scheiden.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>In je repo na dit lab</h3>
-        <ul>
-          <li><code>.github/ISSUE_TEMPLATE/agent-taak.yml</code></li>
-          <li>Een agent-klare versie van BUG-101</li>
-        </ul>
-      </div>
-    </div>
+<header class="wrap hero">
+  <p class="kicker">Lab 1 · Domein 1: Agentarchitectuur en SDLC-processen (15–20%)</p>
+  <h1>Van melding naar agenttaak</h1>
+  <div class="meta"><span>± 45 minuten</span><span>VS Code</span><span>github.com</span><span>Examendomein 1</span></div>
+  <p class="goal"><strong>Doel:</strong> een agent is zo goed als de taak die je hem geeft. In dit lab maak je van een vage bugmelding een taak met heldere input, output, succescriteria en grenzen. En je legt die vorm vast, zodat iedereen in je team voortaan zo werkt.</p>
+  <div class="flow" role="img" aria-label="Van een vage melding BUG-101, via een analyse met Copilot Chat en een issueformulier, naar een agentklare taak.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M180 60H220M380 60H420M580 60H620"></path>
+      <g><rect class="n" x="10" y="20" width="170" height="80" rx="12"></rect><rect class="a" x="10" y="20" width="6" height="80" rx="3"></rect><text x="30" y="55">BUG-101</text><text class="s" x="30" y="77">vage melding</text></g>
+      <g><rect class="n" x="220" y="20" width="160" height="80" rx="12"></rect><rect class="a" x="220" y="20" width="6" height="80" rx="3"></rect><text x="240" y="55">Analyse</text><text class="s" x="240" y="77">wat moet hij raden?</text></g>
+      <g><rect class="n" x="420" y="20" width="160" height="80" rx="12"></rect><rect class="a" x="420" y="20" width="6" height="80" rx="3"></rect><text x="440" y="55">Formulier</text><text class="s" x="440" y="77">agent-taak.yml</text></g>
+      <g><rect class="st" x="620" y="20" width="170" height="80" rx="12"></rect><text class="w" x="640" y="55">Agenttaak</text><text class="ws" x="640" y="77">toetsbaar, begrensd</text></g>
+    </svg>
+    <div class="flowm"><div><b>BUG-101</b>vage melding</div><i>↓</i><div><b>Analyse</b>wat moet de agent raden?</div><i>↓</i><div><b>Formulier</b>agent-taak.yml</div><i>↓</i><div class="k"><b>Agenttaak</b>toetsbaar, begrensd</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Onderdelen">
+  <a href="#leerdoelen">Na dit lab</a><a href="#kern">Kern</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Wat ontbreekt?</a><a href="#stap-2">2 Formulier</a><a href="#stap-3">3 Herschrijf</a><a href="#stap-4">4 Autonomie</a><a href="#verdieping">Verdieping</a><a href="#examen">Examencheck</a><a href="#problemen">Problemen</a>
+</nav></div>
 
-    <h2>Kern: wanneer een agent, en hoeveel ruimte?</h2>
-    <table>
-      <tbody><tr><th>Geschikt voor een agent</th><th>Niet alleen aan een agent overlaten</th></tr>
-      <tr>
-        <td>Input en gewenste output zijn duidelijk.<br>Het werk past binnen een repo, branch, issue of PR.<br>Het resultaat is te controleren via een diff, test, check of log.<br>Het kan met beperkte tools en rechten.</td>
-        <td>Succescriteria zijn onduidelijk.<br>De actie is onomkeerbaar of raakt productie.<br>De agent zou brede geheimen of schrijfrechten buiten de repo nodig hebben.<br>De agent zou zijn eigen werk goedkeuren.<br>Er is een beleids-, juridische of securitybeslissing nodig.</td>
-      </tr>
-    </tbody></table>
+<main class="wrap">
 
-    <h3>Autonomieniveaus</h3>
-    <table>
-      <tbody><tr><th>Niveau</th><th>Agent mag</th><th>Tools</th><th>Controles</th></tr>
+<section class="step" id="leerdoelen">
+  <header><div class="num">★</div><h2>Na dit lab</h2></header>
+  <p><strong>Kun je:</strong></p>
+  <ul class="ok">
+    <li>bepalen of een taak geschikt is voor een agent;</li>
+    <li>input, output, succescriteria en controles vastleggen;</li>
+    <li>een autonomieniveau kiezen met passende controles;</li>
+    <li>plannen en uitvoeren van elkaar scheiden.</li>
+  </ul>
+  <p><strong>Staat in je repo:</strong> <code>.github/ISSUE_TEMPLATE/agent-taak.yml</code> en een agentklare versie van BUG-101.</p>
+</section>
+
+<section class="step" id="kern">
+  <header><div class="num">i</div><h2>Kern: wanneer een agent, en hoeveel ruimte?</h2></header>
+  <div class="two">
+    <div class="y"><h3>Geschikt voor een agent</h3><ul>
+      <li>Input en gewenste output zijn duidelijk.</li>
+      <li>Het werk past binnen een repo, branch, issue of PR.</li>
+      <li>Het resultaat is te controleren via een diff, test, check of log.</li>
+      <li>Het kan met beperkte tools en rechten.</li></ul></div>
+    <div class="n"><h3>Niet alleen aan een agent overlaten</h3><ul>
+      <li>Succescriteria zijn onduidelijk.</li>
+      <li>De actie is onomkeerbaar of raakt productie.</li>
+      <li>De agent zou brede geheimen of schrijfrechten buiten de repo nodig hebben.</li>
+      <li>De agent zou zijn eigen werk goedkeuren.</li>
+      <li>Er is een beleids-, juridische of securitybeslissing nodig.</li></ul></div>
+  </div>
+  <h3>Autonomieniveaus</h3>
+  <table class="stack">
+    <thead><tr><th>Niveau</th><th>Agent mag</th><th>Tools</th><th>Controles</th></tr></thead>
+    <tbody>
       <tr><td>Laag</td><td>lezen, zoeken, samenvatten, plannen</td><td><code>read</code>, <code>search</code></td><td>geen schrijf- of shellrechten</td></tr>
       <tr><td>Middel</td><td>bestanden wijzigen, tests draaien, PR openen</td><td>+ <code>edit</code>, <code>execute</code></td><td>verplichte checks, menselijke review</td></tr>
       <tr><td>Hoog</td><td>externe tools (MCP), workflows wijzigen, andere agents aansturen</td><td>+ <code>agent</code>, MCP-tools</td><td>smalle tools, hooks, goedkeuringen, audit</td></tr>
-    </tbody></table>
+    </tbody>
+  </table>
+  <div class="note"><strong>Plannen is beoordeelbare intentie, uitvoeren verandert iets.</strong> Bij grote refactors, securitywerk, workflowwijzigingen en multi-agentwerk laat je de agent eerst een plan maken. Een plan bewijst niets over de implementatie. Het wordt pas waardevol als het ergens staat waar een mens het kan goedkeuren: in een issue, PR-comment of bestand.</div>
+</section>
 
-    <div class="callout info">
-      <strong>Plannen is beoordeelbare intentie, uitvoeren verandert iets.</strong>
-      Bij grote refactors, securitywerk, workflowwijzigingen en multi-agentwerk laat je de agent eerst een plan maken. Een plan bewijst niets over de implementatie. Het wordt pas waardevol als het ergens staat waar een mens het kan goedkeuren: in een issue, PR-comment of bestand.
-    </div>
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok">
+    <li>Lab 0 is klaar: je eigen repo <code>gh-600-agent-lab-NN</code> staat lokaal en <code>npm test</code> is groen.</li>
+    <li>Issue BUG-101 staat in je repo.</li>
+    <li>VS Code is ingelogd met je <code>cursistNN-…</code>-account. Je gebruikt Copilot Chat in de modus <strong>Ask</strong> (opdracht 1) en <strong>Agent</strong> (opdracht 2).</li>
+    <li>Je werkt op <code>main</code>, zoals afgesproken voor lab 1 tot en met 5:</li>
+  </ul>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch main
+git pull
+git status</pre></div>
+</section>
 
-    <h2>Opdrachten</h2>
-
-    <section class="step is-done" data-step="1"><input type="checkbox" class="check" aria-label="Afgerond: 1. Wat ontbreekt er aan BUG-101?">
-      <h3>1. Wat ontbreekt er aan BUG-101?</h3>
-      <p class="why"><strong>Waarom?</strong> Een agent vraagt niet door zoals een collega dat doet. Wat in een melding ontbreekt, vult hij zelf in, en dat zie je pas terug in de pull request. Door eerst op te schrijven wat de agent zou moeten raden, ontdek je welke informatie een taak <em>altijd</em> nodig heeft. Die lijst wordt in opdracht 2 het formulier.</p>
-      <p>Open in je repo het issue <strong>BUG-101: medewerker krijgt te weinig kilometervergoeding</strong>. Stel dat je dit zo aan de cloud agent geeft. Noteer voor jezelf drie dingen die de agent dan moet raden.</p>
-      <p>Laat daarna Copilot Chat (in VS Code, modus <em>Ask</em>) meedenken:</p>
-      <div class="code prompt"><span class="label">Prompt in Copilot Chat</span><pre>Hier is een bugmelding van de servicedesk: "Een collega declareert elke week zijn ritten, maar krijgt steeds net iets minder terug dan hij zelf uitrekent."
+<section class="step" id="stap-1" data-step="1">
+  <header><div class="num">1</div><h2>Wat ontbreekt er aan BUG-101?</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>Een agent vraagt niet door zoals een collega dat doet. Wat in een melding ontbreekt, vult hij zelf in, en dat zie je pas terug in de pull request. Door eerst op te schrijven wat de agent zou moeten raden, ontdek je welke informatie een taak altijd nodig heeft. Die lijst wordt in opdracht 2 het formulier.</p>
+  </details>
+  <p>Open in je repo het issue <strong>BUG-101: medewerker krijgt te weinig kilometervergoeding</strong>. Stel dat je dit zo aan de cloud agent geeft. Noteer voor jezelf <strong>drie dingen die de agent dan moet raden</strong>.</p>
+  <p>Laat daarna Copilot Chat (in VS Code, modus <strong>Ask</strong>) meedenken:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt in Copilot Chat</span><button class="cp" type="button">Kopieer</button></div><pre>Hier is een bugmelding van de servicedesk: "Een collega declareert elke week zijn ritten, maar krijgt steeds net iets minder terug dan hij zelf uitrekent."
 Bekijk #file:src/vergoeding/bereken.js en #file:src/vergoeding/tarieven.js.
 Wijzig nog niets. Geef:
 1. de waarschijnlijke oorzaak, met regelnummer;
 2. welke vragen je aan de melder zou stellen;
-3. hoe je de bug reproduceert met een test.</pre><button type="button" class="copy">Kopieer</button></div>
-      <details class="q"><summary>Wat had de agent moeten raden?</summary><div class="answer">
-        <p>Om welke ritten het gaat, wat de verwachte vergoeding is (het beleid staat in <code>tarieven.js</code>: € 0,23 per kilometer, maximaal 150 km per declaratie), of een fix gewenst is of alleen een analyse, welke bestanden hij mag aanraken en hoe "klaar" eruitziet. De oorzaak: <code>vergoedeKilometers</code> trekt er een kilometer af (<code>kilometers - 1</code>). Bij 10 km krijg je € 2,07 in plaats van € 2,30. De bestaande tests testen alleen 0 en 200 km, waar de fout niet opvalt.</p>
-      </div></details>
-    </section>
+3. hoe je de bug reproduceert met een test.</pre></div>
+  <p>Kijk mee:</p>
+  <ul>
+    <li>Komt de oorzaak van Copilot overeen met wat jij in de code ziet?</li>
+    <li>Welke van zijn vragen aan de melder had jij ook bedacht, en welke niet?</li>
+    <li>Wijzigt Copilot echt niets? In de modus Ask kan dat ook niet.</li>
+  </ul>
+  <details><summary>Wat had de agent moeten raden?</summary>
+    <p>Om welke ritten het gaat, wat de verwachte vergoeding is (het beleid staat in <code>tarieven.js</code>: € 0,23 per kilometer, maximaal 150 km per declaratie), of een fix gewenst is of alleen een analyse, welke bestanden hij mag aanraken en hoe "klaar" eruitziet.</p>
+    <p>De oorzaak: <code>vergoedeKilometers</code> trekt er een kilometer af (<code>kilometers - 1</code>). Bij 10 km krijg je € 2,07 in plaats van € 2,30. De bestaande tests testen alleen 0 en 200 km, waar de fout niet opvalt.</p>
+  </details>
+</section>
 
-    <section class="step is-done" data-step="2"><input type="checkbox" class="check" aria-label="Afgerond: 2. Leg de vorm van een agenttaak vast in een issue-template">
-      <h3>2. Leg de vorm van een agenttaak vast in een issue-template</h3>
-      <p class="why"><strong>Waarom?</strong> In opdracht 1 zag je dat een losse melding te weinig zegt. Je kunt dat per issue rechtzetten, maar dan hangt de kwaliteit af van wie het issue schrijft en hoeveel haast die heeft. Een issue-formulier legt de vorm één keer vast voor het hele team: wie een agenttaak aanmaakt, móet doel, input, succescriteria, output, autonomieniveau, buiten scope en menselijke controle invullen. Dat levert drie dingen op. De agent krijgt bij elke taak dezelfde, complete informatie, want de ingevulde velden worden de tekst van het issue. De reviewer weet vooraf waaraan hij de PR toetst. En het label <code>agent-taak</code> laat zien welke issues voor een agent bedoeld zijn. Let op: het formulier helpt mensen een goede taak te schrijven, maar dwingt bij de agent niets af. Dat doen rechten, rulesets en reviews; zie de examencheck onderaan.</p>
-      <p>Een goede agenttaak heeft altijd dezelfde onderdelen. Maak een issue-formulier, zodat niemand ze vergeet. Laat Copilot het maken in agent mode, of maak het bestand zelf.</p>
-      <div class="code"><span class="label">.github/ISSUE_TEMPLATE/agent-taak.yml</span><pre><code>name: Agenttaak
+<section class="step" id="stap-2" data-step="2">
+  <header><div class="num">2</div><h2>Leg de vorm van een agenttaak vast in een issue-template</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>In opdracht 1 zag je dat een losse melding te weinig zegt. Je kunt dat per issue rechtzetten, maar dan hangt de kwaliteit af van wie het issue schrijft en hoeveel haast die heeft. Een issue-formulier legt de vorm één keer vast voor het hele team: wie een agenttaak aanmaakt, móet doel, input, succescriteria, output, autonomieniveau, buiten scope en menselijke controle invullen.</p>
+    <p>Dat levert drie dingen op. De agent krijgt bij elke taak dezelfde, complete informatie, want de ingevulde velden worden de tekst van het issue. De reviewer weet vooraf waaraan hij de PR toetst. En het label <code>agent-taak</code> laat zien welke issues voor een agent bedoeld zijn.</p>
+  </details>
+  <p>Een goede agenttaak heeft altijd dezelfde onderdelen. Maak een issue-formulier, zodat niemand ze vergeet. Laat Copilot het maken in agent mode, of maak het bestand zelf.</p>
+  <div class="box"><div class="lbl"><span>.github/ISSUE_TEMPLATE/agent-taak.yml</span><button class="cp" type="button">Kopieer</button></div><pre>name: Agenttaak
 description: Een taak die een Copilot-agent kan uitvoeren, met grenzen en succescriteria.
 title: "[agent] "
 labels: ["agent-taak"]
@@ -157,66 +191,119 @@ body:
       label: Menselijke controle
       description: Waar keurt een mens goed? Plan, PR, deploy?
     validations:
-      required: true</code></pre><button type="button" class="copy">Kopieer</button></div>
-      <p>Commit en push naar <code>main</code> en controleer op github.com via <strong>Issues › New issue</strong> dat het formulier verschijnt.</p>
-    </section>
+      required: true</pre></div>
+  <div class="note"><strong>Afspraak, geen grens.</strong> Het formulier helpt mensen een goede taak te schrijven, maar dwingt bij de agent niets af. Dat doen rechten, rulesets en reviews; zie de examencheck onderaan.</div>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add .github/ISSUE_TEMPLATE/agent-taak.yml
+git commit -m "Issueformulier voor agenttaken"
+git push</pre></div>
+  <p><strong>Verwacht resultaat:</strong> op github.com zie je via <strong>Issues › New issue</strong> het formulier <strong>Agenttaak</strong> met zeven velden.</p>
+</section>
 
-    <section class="step is-done" data-step="3"><input type="checkbox" class="check" aria-label="Afgerond: 3. Herschrijf BUG-101 als agenttaak">
-      <h3>3. Herschrijf BUG-101 als agenttaak</h3>
-      <p class="why"><strong>Waarom?</strong> Nu gebruik je het formulier voor een echte melding. Het lastigste veld is meestal <em>Succescriteria</em>. ‘De bug is opgelost’ kan een agent niet toetsen. ‘Een test voor 1, 10, 150 en 151 km faalt vóór de fix en slaagt erna’ wel. Aan zulke criteria ziet de agent wanneer hij klaar is, en jij waaraan je de PR beoordeelt. Je wijst het issue nog niet toe aan Copilot, omdat de agents met de juiste tools pas in lab 2 bestaan.</p>
-      <p>Maak met het nieuwe formulier een issue <strong>[agent] BUG-101 kilometervergoeding één kilometer te laag</strong>. Gebruik wat je in stap 1 hebt gevonden. Wijs het nog niet toe aan Copilot: dat doe je in lab 2, nadat de agents er zijn.</p>
-      <details class="q"><summary>Referentie: zo kan het eruitzien</summary><div class="answer">
-        <p><strong>Doel</strong>: de kilometervergoeding is één kilometer te laag. Bij N kilometer horen N vergoede kilometers × € 0,23, maximaal 150 km per declaratie.</p>
-        <p><strong>Input</strong>: <code>src/vergoeding/bereken.js</code> (<code>vergoedeKilometers</code>), <code>src/vergoeding/tarieven.js</code>, <code>test/vergoeding.test.js</code>.</p>
-        <p><strong>Succescriteria</strong>: eerst een falende test voor 1, 10, 150 en 151 km (1, 10, 150 en 150 vergoede kilometers). Na de fix is <code>npm run check</code> groen. Bestaande tests blijven ongewijzigd.</p>
-        <p><strong>Output</strong>: draft-PR met test en fix. In de beschrijving staan de oorzaak en de testuitvoer.</p>
-        <p><strong>Autonomie</strong>: middel. <strong>Buiten scope</strong>: tarieven, workflows, <code>package.json</code>. <strong>Controle</strong>: review van de PR door een developer.</p>
-      </div></details>
-    </section>
+<section class="step" id="stap-3" data-step="3">
+  <header><div class="num">3</div><h2>Herschrijf BUG-101 als agenttaak</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>Nu gebruik je het formulier voor een echte melding. Het lastigste veld is meestal <strong>Succescriteria</strong>. "De bug is opgelost" kan een agent niet toetsen. "Een test voor 1, 10, 150 en 151 km faalt vóór de fix en slaagt erna" wel. Aan zulke criteria ziet de agent wanneer hij klaar is, en jij waaraan je de PR beoordeelt.</p>
+  </details>
+  <p>Maak met het nieuwe formulier een issue <strong>[agent] BUG-101 kilometervergoeding één kilometer te laag</strong>. Gebruik wat je in opdracht 1 hebt gevonden.</p>
+  <div class="note"><strong>Wijs het nog niet toe aan Copilot.</strong> Dat doe je in lab 2, nadat de agents er zijn met de juiste tools.</div>
+  <p><strong>Verwacht resultaat:</strong> een issue met label <code>agent-taak</code>, waarin elk veld is ingevuld en de succescriteria toetsbaar zijn.</p>
+  <details><summary>Referentie: zo kan het eruitzien</summary>
+    <table class="stack"><thead><tr><th>Veld</th><th>Invulling</th></tr></thead><tbody>
+      <tr><td>Doel</td><td>De kilometervergoeding is één kilometer te laag. Bij N kilometer horen N vergoede kilometers × € 0,23, maximaal 150 km per declaratie.</td></tr>
+      <tr><td>Input</td><td><code>src/vergoeding/bereken.js</code> (<code>vergoedeKilometers</code>), <code>src/vergoeding/tarieven.js</code>, <code>test/vergoeding.test.js</code>.</td></tr>
+      <tr><td>Succescriteria</td><td>Eerst een falende test voor 1, 10, 150 en 151 km (1, 10, 150 en 150 vergoede kilometers). Na de fix is <code>npm run check</code> groen. Bestaande tests blijven ongewijzigd.</td></tr>
+      <tr><td>Output</td><td>Draft-PR met test en fix. In de beschrijving staan de oorzaak en de testuitvoer.</td></tr>
+      <tr><td>Autonomie</td><td>Middel.</td></tr>
+      <tr><td>Buiten scope</td><td>Tarieven, workflows, <code>package.json</code>.</td></tr>
+      <tr><td>Controle</td><td>Review van de PR door een developer.</td></tr>
+    </tbody></table>
+  </details>
+</section>
 
-    <section class="step" data-step="4"><input type="checkbox" class="check" aria-label="Afgerond: 4. Kies het autonomieniveau: cases uit jullie intakes">
-      <h3>4. Kies het autonomieniveau: cases uit jullie intakes</h3>
-      <p class="why"><strong>Waarom?</strong> Niet elke taak verdient dezelfde ruimte. Hoe meer een agent mag, zoals schrijven, mergen of externe systemen gebruiken, hoe zwaarder de controles moeten zijn. Het examen toetst dit met scenario’s zoals deze. Het goede antwoord is niet het niveau dat het snelst werkt, maar het laagste niveau waarmee de taak lukt, met een controle die je kunt afdwingen. Je oefent hier met cases uit de intakes van jullie eigen teams, zodat je de keuze straks ook in je eigen werk kunt maken.</p>
-      <p>Bepaal per taak het niveau en de belangrijkste controle. Bespreek het met je buurman of buurvrouw en klap dan de toelichting open.</p>
-      <table>
-        <tbody><tr><th>#</th><th>Taak</th></tr>
-        <tr><td>A</td><td>Een incident onderzoeken en een rapport als bijlage bij het incident zetten.</td></tr>
-        <tr><td>B</td><td>Na een geslaagde deploy de feature branch en de DEV-branch automatisch mergen.</td></tr>
-        <tr><td>C</td><td>Een Word-document met specificaties van SharePoint ophalen en een implementatieplan maken.</td></tr>
-        <tr><td>D</td><td>Een featurewijziging doorvoeren in een tool en een PR naar de dev-branch openen, inclusief offline lint en unit tests.</td></tr>
-        <tr><td>E</td><td>Een bug reproduceren en een oplossing voorstellen, zonder die door te voeren.</td></tr>
-      </tbody></table>
-      <details class="q"><summary>Toelichting</summary><div class="answer">
-        <p><strong>A: laag</strong> (lezen, zoeken) plus één smal schrijfpad: alleen het rapport. Controle: review van het rapport in een PR voordat het naar het incidentenbord gaat. Dat is US-104 in dit lab.</p>
-        <p><strong>B: hoge controle, lage autonomie.</strong> Mergen na een deploy verandert de staat van gedeelde branches. Laat de agent hooguit de merge-PR voorbereiden. Een ruleset met required checks en review doet de rest. "De agent keurt zijn eigen werk goed" is hier het risico.</p>
-        <p><strong>C: laag tot middel, met een smalle MCP-tool</strong> (alleen dat ene document lezen) en een plan dat een mens goedkeurt. Let op het beleid voor MCP in je organisatie: zie lab 2.</p>
-        <p><strong>D: middel.</strong> Wijzigingen in code en tests en een PR openen, met <code>edit</code> en <code>execute</code>. Controles: required checks en review vóór de merge naar dev, en goedkeuring van het ontwerp vooraf (plan-eerst).</p>
-        <p><strong>E: laag tot middel.</strong> Reproduceren vraagt <code>execute</code> (tests draaien), maar geen <code>edit</code> buiten een testbestand. Output: rapport of een PR met alleen een falende test.</p>
-      </div></details>
-    </section>
+<section class="step" id="stap-4" data-step="4">
+  <header><div class="num">4</div><h2>Kies het autonomieniveau: cases uit jullie intakes</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>Niet elke taak verdient dezelfde ruimte. Hoe meer een agent mag, zoals schrijven, mergen of externe systemen gebruiken, hoe zwaarder de controles moeten zijn. Het examen toetst dit met scenario's zoals deze. Het goede antwoord is niet het niveau dat het snelst werkt, maar het <strong>laagste niveau waarmee de taak lukt</strong>, met een controle die je kunt afdwingen. Je oefent met cases uit de intakes van jullie eigen teams, zodat je de keuze straks ook in je eigen werk kunt maken.</p>
+  </details>
+  <p>Bepaal per taak het niveau en de belangrijkste controle. Bespreek het met je buurman of buurvrouw en klap dan de toelichting open.</p>
+  <table class="stack">
+    <thead><tr><th>#</th><th>Taak</th><th>Niveau</th><th>Belangrijkste controle</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Een incident onderzoeken en een rapport als bijlage bij het incident zetten.</td><td></td><td></td></tr>
+      <tr><td>B</td><td>Na een geslaagde deploy de feature branch en de DEV-branch automatisch mergen.</td><td></td><td></td></tr>
+      <tr><td>C</td><td>Een Word-document met specificaties van SharePoint ophalen en een implementatieplan maken.</td><td></td><td></td></tr>
+      <tr><td>D</td><td>Een featurewijziging doorvoeren in een tool en een PR naar de dev-branch openen, inclusief offline lint en unit tests.</td><td></td><td></td></tr>
+      <tr><td>E</td><td>Een bug reproduceren en een oplossing voorstellen, zonder die door te voeren.</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <details><summary>Toelichting</summary>
+    <table class="stack"><thead><tr><th>#</th><th>Toelichting</th></tr></thead><tbody>
+      <tr><td>A</td><td>Laag (lezen, zoeken) plus één smal schrijfpad: alleen het rapport. Controle: review van het rapport in een PR voordat het naar het incidentenbord gaat. Dat is US-104 in dit lab.</td></tr>
+      <tr><td>B</td><td>Hoge controle, lage autonomie. Mergen na een deploy verandert de staat van gedeelde branches. Laat de agent hooguit de merge-PR voorbereiden. Een ruleset met required checks en review doet de rest. "De agent keurt zijn eigen werk goed" is hier het risico.</td></tr>
+      <tr><td>C</td><td>Laag tot middel, met een smalle MCP-tool (alleen dat ene document lezen) en een plan dat een mens goedkeurt. Let op het beleid voor MCP in je organisatie: zie lab 2.</td></tr>
+      <tr><td>D</td><td>Middel. Wijzigingen in code en tests en een PR openen, met <code>edit</code> en <code>execute</code>. Controles: required checks en review vóór de merge naar dev, en goedkeuring van het ontwerp vooraf (plan-eerst).</td></tr>
+      <tr><td>E</td><td>Laag tot middel. Reproduceren vraagt <code>execute</code> (tests draaien), maar geen <code>edit</code> buiten een testbestand. Output: rapport of een PR met alleen een falende test.</td></tr>
+    </tbody></table>
+  </details>
+</section>
 
-    <section class="step stretch" data-step="v1"><input type="checkbox" class="check" aria-label="Afgerond: Verdieping: jouw eigen case als taakkaart">
-      <h3>Verdieping: jouw eigen case als taakkaart</h3>
-      <p class="why"><strong>Waarom?</strong> Een formulier bewijst zich pas als het past bij je eigen werk. Als je je eigen case invult, merk je welke velden voor jouw team lastig zijn, bijvoorbeeld wat je buiten scope zet of waar een mens moet goedkeuren. Bovendien ligt er dan in lab 7 een taak klaar die je met de hele keten uitvoert.</p>
-      <p>Neem de case die je in de intake beschreef en vul het formulier <em>Agenttaak</em> in voor de eerste stap ervan. Bepaal ook waar het plan wordt opgeslagen (issue, PR-comment, bestand) en welk bewijs een reviewer straks ziet. Je gebruikt deze kaart in lab 7.</p>
-    </section>
+<section class="step" id="verdieping" data-step="v1">
+  <header><div class="num">V</div><h2>Verdieping: jouw eigen case als taakkaart</h2></header>
+  <details class="why"><summary>Waarom?</summary>
+    <p>Een formulier bewijst zich pas als het past bij je eigen werk. Als je je eigen case invult, merk je welke velden voor jouw team lastig zijn, bijvoorbeeld wat je buiten scope zet of waar een mens moet goedkeuren. Bovendien ligt er dan in lab 7 een taak klaar die je met de hele keten uitvoert.</p>
+  </details>
+  <p>Neem de case die je in de intake beschreef en vul het formulier <strong>Agenttaak</strong> in voor de eerste stap ervan. Bepaal ook waar het plan wordt opgeslagen (issue, PR-comment, bestand) en welk bewijs een reviewer straks ziet. Je gebruikt deze kaart in lab 7.</p>
+  <div class="note"><strong>Tip voor SAP/ABAP.</strong> Hetzelfde formulier werkt voor ABAP-repositories (bijvoorbeeld met abapGit). Neem bij succescriteria de offline controles op die een agent zelf kan draaien, zoals abaplint en unit tests. Zet handmatige tests op het SAP-systeem expliciet onder menselijke controle. Laat de agent daar een testplan voor schrijven.</div>
+</section>
 
-    <div class="callout achmea">
-      <strong>Tip voor SAP/ABAP</strong>
-      Hetzelfde formulier werkt voor ABAP-repositories (bijvoorbeeld met abapGit). Neem bij <em>succescriteria</em> de offline controles op die een agent zelf kan draaien, zoals abaplint en unit tests. Zet handmatige tests op het SAP-systeem expliciet onder <em>menselijke controle</em>. Laat de agent daar een testplan voor schrijven.
-    </div>
+<section class="lesson" id="examen">
+  <h2>Examencheck: examenvallen domein 1</h2>
+  <p>"Zeg tegen de agent dat hij voorzichtig moet zijn" is geen controle.</p>
+  <p class="small">Een plan van een agent bewijst niet dat de implementatie veilig is. Hoge autonomie vraagt om afdwingbare controles: rechten, reviews, scans, rulesets, hooks en logs.</p>
+</section>
+<section class="step">
+  <header><div class="num">E</div><h2>Test jezelf</h2></header>
+  <details><summary>Welke GitHub-instelling voorkomt dat agentwerk zonder review in main komt?</summary>
+    <p>Branch protection of een ruleset met <strong>Require a pull request before merging</strong>, minimaal één goedkeuring en verplichte status checks. Instructies aan de agent dwingen niets af.</p>
+  </details>
+  <details><summary>Een agent heeft een plan gemaakt voor een refactor van 40 bestanden. Wat is de beste volgende stap?</summary>
+    <p>Het plan laten vastleggen op een plek waar een mens het goedkeurt (issue, PR-comment of plan-bestand in een draft-PR) en pas na goedkeuring laten uitvoeren. Het plan zelf is geen validatie.</p>
+  </details>
+  <details><summary>Wat is het verschil tussen begeleiding en afdwingbaar beleid?</summary>
+    <p>Instructies (<code>copilot-instructions.md</code>, prompts) sturen het gedrag van het model. Tool-lijsten beperken wat het kán. Hooks onderscheppen acties. Rulesets en branch protection dwingen af wat er in de repository mag. Audit logs leggen vast wie wat deed.</p>
+  </details>
+</section>
 
-    <h2>Examencheck</h2>
-    <div class="callout exam"><strong>Examenvallen domein 1</strong>"Zeg tegen de agent dat hij voorzichtig moet zijn" is geen controle. Een plan van een agent bewijst niet dat de implementatie veilig is. Hoge autonomie vraagt om afdwingbare controles: rechten, reviews, scans, rulesets, hooks en logs.</div>
-    <details class="q"><summary>Welke GitHub-instelling voorkomt dat agentwerk zonder review in main komt?</summary><div class="answer">Branch protection of een ruleset met <em>Require a pull request before merging</em>, minimaal één goedkeuring en verplichte status checks. Instructies aan de agent dwingen niets af.</div></details>
-    <details class="q"><summary>Een agent heeft een plan gemaakt voor een refactor van 40 bestanden. Wat is de beste volgende stap?</summary><div class="answer">Het plan laten vastleggen op een plek waar een mens het goedkeurt (issue, PR-comment of plan-bestand in een draft-PR) en pas na goedkeuring laten uitvoeren. Het plan zelf is geen validatie.</div></details>
-    <details class="q"><summary>Wat is het verschil tussen begeleiding en afdwingbaar beleid?</summary><div class="answer">Instructies (<code>copilot-instructions.md</code>, prompts) sturen het gedrag van het model. Tool-lijsten beperken wat het kán. Hooks onderscheppen acties. Rulesets en branch protection dwingen af wat er in de repository mag. Audit logs leggen vast wie wat deed.</div></details>    <button class="complete-all-button">✓ Alles als voltooid zetten</button>
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Formulier verschijnt niet bij New issue</td><td>Staat het bestand precies in <code>.github/ISSUE_TEMPLATE/</code> en is het gepusht naar <code>main</code>? Ververs de pagina.</td></tr>
+      <tr><td>GitHub meldt een fout in het formulier</td><td>Meestal inspringing. Gebruik spaties, geen tabs, en kopieer het bestand opnieuw met de Kopieer-knop.</td></tr>
+      <tr><td>Label <code>agent-taak</code> staat niet op het issue</td><td>Maak het label aan onder <strong>Issues › Labels</strong> en voeg het toe aan je issue.</td></tr>
+      <tr><td><code>#file:</code> werkt niet in Copilot Chat</td><td>Open de repomap als workspace in VS Code. Typ <code>#</code> en kies het bestand uit de lijst.</td></tr>
+      <tr><td>Copilot wijzigt toch bestanden in opdracht 1</td><td>Je zit in de modus Agent of Edit. Kies <strong>Ask</strong> en draai wijzigingen terug met <code>git restore .</code></td></tr>
+    </tbody>
+  </table>
+</section>
 
-    <nav class="pager" aria-label="Vorige en volgende"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html">← Voorbereiding</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-2.html">Instructies, agents en tools →</a></nav>
-  </main>
+<nav class="pager" aria-label="Vorige en volgende"></nav>
+</main>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</div>
 </div>
 
-
 </body></html>
-
-

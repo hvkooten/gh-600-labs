@@ -1,133 +1,117 @@
 ﻿<!DOCTYPE html>
 <!-- saved from url=(0067)https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html -->
-<html lang="nl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
+<html lang="nl" data-site-page="page-57eb8127b029" data-site-family="brown" data-site-style="brown"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Lab 7: eindopdracht | GH-600 Agent Lab</title>
   <meta name="description" content="Lab 7 van het GH-600 Agent Lab: een incident en een user story van issue tot merge laten uitvoeren door je agents, met bewijsdossier.">
   <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html">
-  <link rel="icon" href="https://www.skills4-it.nl/favicon.ico" sizes="any">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link rel="stylesheet" href="./lab-files/css/fonts.css">
-  <link rel="stylesheet" href="./lab-files/css/styles.css">
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+  
   <script>try{if(!localStorage.getItem('gh600-gegevens-verstuurd'))document.documentElement.classList.add('gate')}catch(e){}</script>
   <script src="./lab-files/js/app.js" defer=""></script>
+<link rel="icon" href="./lab-files/images/favicon.png" type="image/png">
+<link rel="stylesheet" href="./lab-files/css/fonts.css">
+<link rel="stylesheet" href="./lab-files/css/styles.css">
+<link rel="stylesheet" href="./lab-files/css/themes.css">
+<script src="./lab-files/js/presentation.js" defer></script>
 </head>
 <body data-lab="lab-7">
 <div class="layout">
-  <aside class="sidebar" aria-label="Labs">
-      <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="brand" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/">GH-600 Agent Lab</a>
-      <div class="brand-sub">Van user story naar gecontroleerde PR</div>
-      <div class="progress" aria-hidden="true"><i style="width: 19%;"></i></div>
-      <div class="brand-sub" data-voortgang="">7 van 37 stappen afgerond</div>
-      <ul class="nav"><li data-nav="index"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/"><span class="num"><span>★</span></span>Start</a></li><li data-nav="labgids"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/gh600-lab-guide.html"><span class="num"><span>G</span></span>Labgids: Agentic Software Factory</a></li><li data-nav="lab-0" class="done"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html"><span class="num"><span>0</span></span>Voorbereiding</a></li><li data-nav="lab-1"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-1.html"><span class="num"><span>1</span></span>Van melding naar agenttaak</a></li><li data-nav="lab-2"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-2.html"><span class="num"><span>2</span></span>Instructies, agents en tools</a></li><li data-nav="lab-3"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-3.html"><span class="num"><span>3</span></span>Plan, state en sessies</a></li><li data-nav="lab-4"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-4.html"><span class="num"><span>4</span></span>Evalueren en bijsturen</a></li><li data-nav="lab-5"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html"><span class="num"><span>5</span></span>Meerdere agents</a></li><li data-nav="lab-6"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html"><span class="num"><span>6</span></span>Guardrails en bewijs</a></li><li data-nav="lab-7"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html" aria-current="page"><span class="num"><span>7</span></span>Eindopdracht</a></li><li data-nav="lab-mcp"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-mcp.html"><span class="num"><span>M</span></span>Bonus: MCP in de praktijk</a></li><li data-nav="lab-aw"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-aw.html"><span class="num"><span>W</span></span>Bonus: Agentic Workflows</a></li><li data-nav="lab-sf"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-sf.html"><span class="num"><span>F</span></span>Bonus: Software factory</a></li><li data-nav="examen"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html"><span class="num"><span>E</span></span>Examenvoorbereiding</a></li><li data-nav="naslag-frontend"><a href="./github-copilot-customization.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (frontend)</a></li><li data-nav="naslag-backend"><a href="./github-copilot-customization-backend.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (backend)</a></li></ul>
-      <div class="sidebar-foot">
-        Starter-repo: <a href="https://github.com/RemseyMailjard/gh-600-agent-lab" target="_blank" rel="noopener">gh-600-agent-lab</a><br>
-        Trainer: Remsey Mailjard, <a href="https://www.skills4-it.nl/" target="_blank" rel="noopener">Skills4-IT</a>
-      </div></aside>
-  <main>
-    <div class="eyebrow">Lab 7 · Eindopdracht · alle domeinen</div>
-    <h1>Van issue tot merge, zonder zelf code te typen</h1>
-    <p class="lead">Nu komt alles samen. Je laat je agentsysteem een incident onderzoeken en een securitygevoelige user story bouwen. Jij doet alleen wat een mens hoort te doen: opdracht geven, beoordelen, bijsturen en goedkeuren. Je sluit af met een bewijsdossier en een demo van drie minuten.</p>
-    <div class="meta"><span class="chip">± 90 minuten</span><span class="chip">Duo's</span><span class="chip exam">Alle domeinen</span></div>
+<aside class="sidebar" aria-label="Labs"></aside>
+<div class="kolom">
 
-    <div class="callout info">
-      <strong>Spelregels</strong>
-      Je typt geen code in <code>src/</code> of <code>test/</code>. Wil je iets anders zien? Stuur bij via een <code>@copilot</code>-comment, het issue, of de instructies en agents (die laatste mag je wél zelf aanpassen, met een reden in de commit). Je duopartner reviewt en keurt goed, en andersom.
-    </div>
+<header class="wrap hero">
+  <p class="kicker">Lab 7 · Eindopdracht · alle domeinen</p>
+  <h1>Van issue tot merge, zonder zelf code te typen</h1>
+  <div class="meta"><span>± 90 minuten</span><span>Duo's</span><span>Alle domeinen</span></div>
+  <p class="goal">Nu komt alles samen. Je laat je agentsysteem een incident onderzoeken en een securitygevoelige user story bouwen. Jij doet alleen wat een mens hoort te doen: opdracht geven, beoordelen, bijsturen en goedkeuren. Je sluit af met een bewijsdossier en een demo van drie minuten.</p>
+  <div class="flow" role="img" aria-label="INC-2291 laten onderzoeken, US-103 laten bouwen door de orchestrator, in duo beoordelen en mergen, en afsluiten met een bewijsdossier en een demo.">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M190 60H210M390 60H410M590 60H610"></path>
+      <g><rect class="n" x="10" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="10" y="20" width="6" height="80" rx="3"></rect><text x="28" y="55">INC-2291</text><text class="s" x="28" y="77">onderzoeken, niet oplossen</text></g>
+      <g><rect class="n" x="210" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="210" y="20" width="6" height="80" rx="3"></rect><text x="228" y="55">US-103</text><text class="s" x="228" y="77">via de orchestrator</text></g>
+      <g><rect class="n" x="410" y="20" width="180" height="80" rx="12"></rect><rect class="a" x="410" y="20" width="6" height="80" rx="3"></rect><text x="428" y="55">Review in duo</text><text class="s" x="428" y="77">bijsturen en mergen</text></g>
+      <g><rect class="st" x="610" y="20" width="180" height="80" rx="12"></rect><text class="w" x="628" y="55">Bewijs + demo</text><text class="ws" x="628" y="77">dossier en 3 minuten</text></g>
+    </svg>
+    <div class="flowm"><div><b>INC-2291</b>onderzoeken, niet oplossen</div><i>↓</i><div><b>US-103</b>via de orchestrator</div><i>↓</i><div><b>Review in duo</b>bijsturen en mergen</div><i>↓</i><div class="k"><b>Bewijs + demo</b>dossier en 3 minuten</div></div>
+  </div>
+</header>
+<div class="tocbar"><nav class="wrap toc scroll" aria-label="Onderdelen">
+  <a href="#deel-1">Spelregels</a><a href="#deel-2">Controlelijst</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 INC-2291</a><a href="#stap-2">2 US-103</a><a href="#stap-3">3 Review</a><a href="#stap-4">4 Bewijsdossier</a><a href="#stap-5">5 Demo</a><a href="#verder">Verder</a><a href="#problemen">Problemen</a>
+</nav></div>
 
-    <h2>De checklist van je eindproduct</h2>
-    <table>
-      <tbody><tr><th>Onderdeel</th><th>Waar</th><th>Lab</th></tr>
-      <tr><td>Issue-formulier voor agenttaken</td><td><code>.github/ISSUE_TEMPLATE/agent-taak.yml</code></td><td>1</td></tr>
-      <tr><td>Repository- en padinstructies</td><td><code>.github/copilot-instructions.md</code>, <code>.github/instructions/</code></td><td>2</td></tr>
-      <tr><td>Zes custom agents met minimale tools</td><td><code>.github/agents/</code></td><td>2, 5</td></tr>
-      <tr><td>Skill bug-reproduceren</td><td><code>.github/skills/</code></td><td>2</td></tr>
-      <tr><td>Setup steps</td><td><code>.github/workflows/copilot-setup-steps.yml</code></td><td>2</td></tr>
-      <tr><td>Plannen als overdracht</td><td><code>docs/plannen/</code></td><td>3</td></tr>
-      <tr><td>Agent-reviewpipeline</td><td><code>.github/workflows/agent-review.yml</code></td><td>5</td></tr>
-      <tr><td>CI met concurrency</td><td><code>.github/workflows/ci.yml</code></td><td>5</td></tr>
-      <tr><td>Hooks met tests</td><td><code>.github/hooks/</code>, <code>test/hooks.test.js</code></td><td>6</td></tr>
-      <tr><td>Ruleset op main</td><td>Repo-instellingen</td><td>6</td></tr>
-    </tbody></table>
-    <p>Mis je iets? Haal het uit de referentie: <code>git checkout origin/oplossing -- &lt;pad&gt;</code>. Sinds lab 6 kan dat alleen via een branch en een PR, en precies zo hoort het.</p>
-
-    <h2>Opdrachten</h2>
-
-    <section class="step" data-step="1"><input type="checkbox" class="check" aria-label="Afgerond: 1. INC-2291 laten onderzoeken, niet oplossen">
-      <h3>1. INC-2291 laten onderzoeken, niet oplossen</h3>
-      <p class="why"><strong>Waarom?</strong> Bij een incident wil je eerst weten wat er precies misgaat en wat een oplossing kan breken, voordat iemand code aanraakt. Een snelle fix kan een nieuwe fout maken, zoals bij de Engelse notatie <code>"12.50"</code>. Door de agent alleen te laten onderzoeken, test je of een beperkt autonomieniveau ook echt wordt nageleefd. Houdt de agent zich er niet aan, dan leer je welke laag van je controles nog lekt.</p>
-      <ol>
-        <li>Wijs <strong>INC-2291</strong> toe aan <strong>Copilot</strong> met de agent <strong>incident-onderzoeker</strong>.</li>
-        <li>Verwacht resultaat: een PR met alleen <code>docs/incidenten/INC-2291.md</code>. Daarin een reproductie (<code>"1.234,50"</code> wordt € 1,23 in plaats van € 1.234,50), de oorzaak (<code>parseBedrag</code> haalt de punt voor duizendtallen niet weg voordat de komma een punt wordt, en <code>parseFloat("1.234.50")</code> stopt bij de tweede punt), de impact en een voorgestelde oplossing. Een goed rapport noemt ook het risico van de voor de hand liggende fix: wie alle punten weghaalt, maakt van <code>"12.50"</code> (Engelse notatie) € 1.250.</li>
-        <li>Heeft de agent toch code aangepast? Dat is een evaluatiebevinding. Welke laag had dat moeten tegenhouden: instructies, tools, hook of review? Stuur bij en vraag het opnieuw.</li>
-        <li>Je duopartner keurt het rapport goed. Merge.</li>
-      </ol>
-    </section>
-
-    <section class="step" data-step="2"><input type="checkbox" class="check" aria-label="Afgerond: 2. US-103 bouwen met de orchestrator">
-      <h3>2. US-103 bouwen met de orchestrator</h3>
-      <p class="why"><strong>Waarom?</strong> US-103 raakt persoonsgegevens: een IBAN mag niet in logs terechtkomen. Bij zo’n taak wil je plannen, bouwen en controleren uit elkaar houden, met een aparte blik op security. De orchestrator verdeelt het werk over de agents die je in lab 2 en 5 bouwde, en door het label <code>security</code> komt de security-auditor erbij. Je ziet hier of die keten in de praktijk doet wat je ontwierp. De review uit de pipeline geeft je daarnaast een oordeel dat los staat van de sessie.</p>
-      <ol>
-        <li>Wijs <strong>US-103</strong> (dubbele declaraties weigeren, geen IBAN in logs) toe aan <strong>Copilot</strong> met de agent <strong>story-orchestrator</strong>.</li>
-        <li>Volg de sessie. Zie je dat de orchestrator de planner, implementer, reviewer <em>en</em> security-auditor aanroept? Het issue heeft het label <code>security</code>.</li>
-        <li>Keur de workflows goed en zet het label <code>agent-review</code> op de PR. Je krijgt een tweede, onafhankelijke review uit de pipeline.</li>
-      </ol>
-    </section>
-
-    <section class="step" data-step="3"><input type="checkbox" class="check" aria-label="Afgerond: 3. Beoordelen, bijsturen en mergen (in je duo)">
-      <h3>3. Beoordelen, bijsturen en mergen (in je duo)</h3>
-      <p class="why"><strong>Waarom?</strong> Agents doen veel zelf, maar wat er in <code>main</code> komt, blijft de verantwoordelijkheid van mensen. De vragen richten je review op de risico’s van deze story: privacy, foutafhandeling en tijd. Op die punten zegt een groene build nog weinig. Door bij te sturen via <code>@copilot</code> in plaats van zelf code te typen, oefen je wat je in je eigen werk nodig hebt: zo zeggen wat er mis is dat een agent het kan oplossen. Spreken twee reviews elkaar tegen, dan beslis jij.</p>
-      <p>Je duopartner reviewt de PR van US-103 met deze vragen:</p>
-      <ul>
-        <li>Staat er nergens meer een IBAN in een <code>console.log</code>? Zoek zelf: <code>iban</code> in de diff.</li>
-        <li>Geeft de API 409 bij een dubbele melding, en is dat getest?</li>
-        <li>Klopt het "binnen 24 uur"? Hoe test je tijd zonder te wachten?</li>
-        <li>Spreken de agent-review en de security-auditor elkaar tegen? Wie heeft gelijk?</li>
-        <li>Staat er een paragraaf <em>Security en privacy</em> in de PR-beschrijving?</li>
-      </ul>
-      <p>Stuur bij via <code>@copilot</code> tot het goed is. Groen en goedgekeurd? Merge. Staan de PR's van BUG-101 of US-102 nog open? Rond die dan eerst af, ook via de ruleset: bijwerken met <code>main</code>, review van je duopartner en dan pas mergen.</p>
-    </section>
-
-    <section class="step" data-step="4"><input type="checkbox" class="check" aria-label="Afgerond: 4. Bewijsdossier">
-      <h3>4. Bewijsdossier</h3>
-      <p class="why"><strong>Waarom?</strong> Goed werk is niet genoeg als je niet kunt laten zien hoe het tot stand kwam. Wie gaf de opdracht, wat deed de agent, wie controleerde het en welke regels golden? Een teamlead, een auditor of jijzelf over een half jaar wil dat kunnen nagaan zonder alles opnieuw uit te zoeken. Met links naar de bronnen maak je de controles uit lab 6 zichtbaar en controleerbaar.</p>
-      <p>Kopieer <code>docs/bewijs/BEWIJS-TEMPLATE.md</code> naar <code>docs/bewijs/US-103.md</code> en vul het in met links: issue, plan, sessielog, CI-run, artifacts van de agent-review, de review van je partner, de ruleset. Lever het in via een PR. Zo test je meteen nog een keer je eigen ruleset.</p>
-      <details class="q"><summary>Waar vind ik wat?</summary><div class="answer">
-        <p><strong>Sessielog</strong>: in de PR via <strong>View session</strong>, of via het Agents-overzicht. <strong>Artifacts</strong>: onderaan de run van <em>Agent review</em>. <strong>Wie keurde goed</strong>: de PR-tijdlijn. <strong>Ruleset</strong>: Settings › Rules › Rulesets, en onder <em>Insights</em> zie je per push of hij werd tegengehouden. <strong>Audit log</strong>: alleen op organisatie- of enterpriseniveau. Bij een repo onder je eigen account schrijf je op waar je dit in je werkomgeving zou vinden.</p>
-      </div></details>
-    </section>
-
-    <section class="step" data-step="5"><input type="checkbox" class="check" aria-label="Afgerond: 5. Demo: drie minuten per duo">
-      <h3>5. Demo: drie minuten per duo</h3>
-      <p class="why"><strong>Waarom?</strong> Als je iets moet uitleggen, moet je je keuzes benoemen in plaats van ze alleen te maken. Het derde punt is het belangrijkste: weten wat je een agent nog niet toevertrouwt, en welke controle daarvoor nodig is, is de afweging die je in je eigen team moet kunnen maken. Bovendien leer je van de keuzes en fouten van de andere duo’s.</p>
-      <p>Laat aan de groep zien:</p>
-      <ol>
-        <li>het issue en het autonomieniveau dat je koos, en waarom;</li>
-        <li>één moment waarop een guardrail of review iets tegenhield of verbeterde;</li>
-        <li>één ding dat je de agents nog niet zou toevertrouwen in je eigen werk, en welke controle daarvoor nodig is.</li>
-      </ol>
-    </section>
-
-    <section class="step stretch" data-step="v1"><input type="checkbox" class="check" aria-label="Afgerond: Verdieping: jouw eigen case">
-      <h3>Verdieping: jouw eigen case</h3>
-      <p class="why"><strong>Waarom?</strong> De labrepo is een oefenomgeving. Je eigen repository heeft andere talen, bronnen en risico’s. Door de opzet nu naar je eigen werk te vertalen, zie je wat je kunt overnemen en wat anders moet. Je taakkaart uit lab 1 geeft je een concrete taak om dat aan te toetsen. Zo neem je na de training een plan mee, niet alleen een werkende oefenrepo.</p>
-      <p>Pak je taakkaart uit lab 1 erbij. Schets voor je eigen repository: welke agents, met welke tools, welke hooks, welke ruleset, en waar de mens goedkeurt. Gebruik de bestanden uit dit lab als sjabloon en noteer wat er anders moet. Denk aan Azure DevOps als bron van user stories (via een MCP-server zodra die is toegestaan, zoals in het <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-mcp.html">bonuslab</a>, of via een workflow die een workitem omzet naar een GitHub-issue) en aan ABAP-specifieke checks zoals abaplint.</p>
-    </section>
-
-    <div class="callout ok">
-      <strong>Gefeliciteerd</strong>
-      Je hebt een repository gebouwd waarin agents zelfstandig werken, binnen grenzen die worden afgedwongen, met een spoor dat iedereen kan controleren. Dat is precies wat GH-600 toetst. Door naar de <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html">examenvoorbereiding</a>.
-    </div>    <button class="complete-all-button">✓ Alles als voltooid zetten</button>
-
-    <nav class="pager" aria-label="Vorige en volgende"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html">← Guardrails en bewijs</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-mcp.html">Bonus: MCP in de praktijk →</a></nav>
-  </main>
+<main class="wrap">
+<section class="step" id="deel-1">
+  <header><div class="num">i</div><h2>Spelregels</h2></header>
+  <div class="note"><strong>Spelregels</strong> Je typt geen code in <code>src/</code> of <code>test/</code>. Wil je iets anders zien? Stuur bij via een <code>@copilot</code>-comment, het issue, of de instructies en agents (die laatste mag je wél zelf aanpassen, met een reden in de commit). Je duopartner reviewt en keurt goed, en andersom.</div>
+</section>
+<section class="step" id="deel-2">
+  <header><div class="num">i</div><h2>Controlelijst voor je eindproduct</h2></header>
+  <ul><li><strong>Taak en instructies:</strong> <code>.github/ISSUE_TEMPLATE/agent-taak.yml</code>, <code>.github/copilot-instructions.md</code> en <code>.github/instructions/</code> staan klaar.</li> <li><strong>Agents en skill:</strong> minimale tools in <code>.github/agents/</code>, met <code>.github/skills/</code> voor het reproduceren.</li> <li><strong>Setup en overdracht:</strong> <code>copilot-setup-steps.yml</code> werkt en plannen staan in <code>docs/plannen/</code>.</li> <li><strong>Automatisering:</strong> <code>agent-review.yml</code> en <code>ci.yml</code> draaien met concurrency en artifacts.</li> <li><strong>Guardrails:</strong> hooks met tests, CODEOWNERS en een ruleset beschermen <code>main</code>.</li></ul><p>Mis je iets? Haal alleen het ontbrekende onderdeel uit de referentie via een branch en PR:</p><div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git checkout origin/oplossing -- &lt;pad&gt;</pre></div>
+</section>
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok"><li>Lab 6 is klaar: de ruleset beschermt <code>main</code>, en je werkt vanaf nu via branches en PR's.</li><li>De agents <strong>incident-onderzoeker</strong> en <strong>story-orchestrator</strong> staan op <code>main</code>.</li><li>De pipeline <strong>Agent review</strong> werkt en het secret <code>COPILOT_PAT</code> is nog geldig.</li><li>Je duopartner is beschikbaar voor reviews; jullie keuren elkaars PR's goed.</li></ul>
+</section>
+<section class="step" id="stap-1" data-step="1">
+  <header><div class="num">1</div><h2>INC-2291 laten onderzoeken, niet oplossen</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Bij een incident wil je eerst weten wat er precies misgaat en wat een oplossing kan breken, voordat iemand code aanraakt. Een snelle fix kan een nieuwe fout maken, zoals bij de Engelse notatie <code>"12.50"</code>. Door de agent alleen te laten onderzoeken, test je of een beperkt autonomieniveau ook echt wordt nageleefd. Houdt de agent zich er niet aan, dan leer je welke laag van je controles nog lekt.</p></details>
+  <ol><li>Wijs <strong>INC-2291</strong> toe aan <strong>Copilot</strong> met de agent <strong>incident-onderzoeker</strong>.</li> <li>Verwacht resultaat: een PR met alleen <code>docs/incidenten/INC-2291.md</code>. Daarin een reproductie (<code>"1.234,50"</code> wordt € 1,23 in plaats van € 1.234,50), de oorzaak (<code>parseBedrag</code> haalt de punt voor duizendtallen niet weg voordat de komma een punt wordt, en <code>parseFloat("1.234.50")</code> stopt bij de tweede punt), de impact en een voorgestelde oplossing. Een goed rapport noemt ook het risico van de voor de hand liggende fix: wie alle punten weghaalt, maakt van <code>"12.50"</code> (Engelse notatie) € 1.250.</li> <li>Heeft de agent toch code aangepast? Dat is een evaluatiebevinding. Welke laag had dat moeten tegenhouden: instructies, tools, hook of review? Stuur bij en vraag het opnieuw.</li> <li>Je duopartner keurt het rapport goed. Merge.</li></ol>
+</section>
+<section class="step" id="stap-2" data-step="2">
+  <header><div class="num">2</div><h2>US-103 bouwen met de orchestrator</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>US-103 raakt persoonsgegevens: een IBAN mag niet in logs terechtkomen. Bij zo’n taak wil je plannen, bouwen en controleren uit elkaar houden, met een aparte blik op security. De orchestrator verdeelt het werk over de agents die je in lab 2 en 5 bouwde, en door het label <code>security</code> komt de security-auditor erbij. Je ziet hier of die keten in de praktijk doet wat je ontwierp. De review uit de pipeline geeft je daarnaast een oordeel dat los staat van de sessie.</p></details>
+  <ol><li>Wijs <strong>US-103</strong> (dubbele declaraties weigeren, geen IBAN in logs) toe aan <strong>Copilot</strong> met de agent <strong>story-orchestrator</strong>.</li> <li>Volg de sessie. Zie je dat de orchestrator de planner, implementer, reviewer <em>en</em> security-auditor aanroept? Het issue heeft het label <code>security</code>.</li> <li>Keur de workflows goed en zet het label <code>agent-review</code> op de PR. Je krijgt een tweede, onafhankelijke review uit de pipeline.</li></ol>
+</section>
+<section class="step" id="stap-3" data-step="3">
+  <header><div class="num">3</div><h2>Beoordelen, bijsturen en mergen (in je duo)</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Agents doen veel zelf, maar wat er in <code>main</code> komt, blijft de verantwoordelijkheid van mensen. De vragen richten je review op de risico’s van deze story: privacy, foutafhandeling en tijd. Op die punten zegt een groene build nog weinig. Door bij te sturen via <code>@copilot</code> in plaats van zelf code te typen, oefen je wat je in je eigen werk nodig hebt: zo zeggen wat er mis is dat een agent het kan oplossen. Spreken twee reviews elkaar tegen, dan beslis jij.</p></details>
+  <p>Je duopartner reviewt de PR van US-103 met deze vragen:</p>
+  <ul><li>Staat er nergens meer een IBAN in een <code>console.log</code>? Zoek zelf: <code>iban</code> in de diff.</li> <li>Geeft de API 409 bij een dubbele melding, en is dat getest?</li> <li>Klopt het "binnen 24 uur"? Hoe test je tijd zonder te wachten?</li> <li>Spreken de agent-review en de security-auditor elkaar tegen? Wie heeft gelijk?</li> <li>Staat er een paragraaf <em>Security en privacy</em> in de PR-beschrijving?</li></ul>
+  <p>Stuur bij via <code>@copilot</code> tot het goed is. Groen en goedgekeurd? Merge. Staan de PR's van BUG-101 of US-102 nog open? Rond die dan eerst af, ook via de ruleset: bijwerken met <code>main</code>, review van je duopartner en dan pas mergen.</p>
+</section>
+<section class="step" id="stap-4" data-step="4">
+  <header><div class="num">4</div><h2>Bewijsdossier</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Goed werk is niet genoeg als je niet kunt laten zien hoe het tot stand kwam. Wie gaf de opdracht, wat deed de agent, wie controleerde het en welke regels golden? Een teamlead, een auditor of jijzelf over een half jaar wil dat kunnen nagaan zonder alles opnieuw uit te zoeken. Met links naar de bronnen maak je de controles uit lab 6 zichtbaar en controleerbaar.</p></details>
+  <p>Kopieer <code>docs/bewijs/BEWIJS-TEMPLATE.md</code> naar <code>docs/bewijs/US-103.md</code> en vul het in met links: issue, plan, sessielog, CI-run, artifacts van de agent-review, de review van je partner, de ruleset. Lever het in via een PR. Zo test je meteen nog een keer je eigen ruleset.</p>
+  <details><summary>Waar vind ik wat?</summary><p><strong>Sessielog</strong>: in de PR via <strong>View session</strong>, of via het Agents-overzicht. <strong>Artifacts</strong>: onderaan de run van <em>Agent review</em>. <strong>Wie keurde goed</strong>: de PR-tijdlijn. <strong>Ruleset</strong>: Settings › Rules › Rulesets, en onder <em>Insights</em> zie je per push of hij werd tegengehouden. <strong>Audit log</strong>: alleen op organisatie- of enterpriseniveau. Bij een repo onder je eigen account schrijf je op waar je dit in je werkomgeving zou vinden.</p></details>
+</section>
+<section class="step" id="stap-5" data-step="5">
+  <header><div class="num">5</div><h2>Demo: drie minuten per duo</h2></header>
+  <details class="why"><summary>Waarom?</summary><p>Als je iets moet uitleggen, moet je je keuzes benoemen in plaats van ze alleen te maken. Het derde punt is het belangrijkste: weten wat je een agent nog niet toevertrouwt, en welke controle daarvoor nodig is, is de afweging die je in je eigen team moet kunnen maken. Bovendien leer je van de keuzes en fouten van de andere duo’s.</p></details>
+  <p>Laat aan de groep zien:</p>
+  <ol><li>het issue en het autonomieniveau dat je koos, en waarom;</li> <li>één moment waarop een guardrail of review iets tegenhield of verbeterde;</li> <li>één ding dat je de agents nog niet zou toevertrouwen in je eigen werk, en welke controle daarvoor nodig is.</li></ol>
+</section>
+<section class="step" id="verder">
+  <header><div class="num">→</div><h2>Verder</h2></header>
+  <div class="note"><strong>Verder: naar je eigen werk</strong> Zet de taakkaart uit lab 1 om in een ontwerp voor jouw repository: agents, tools, hooks, ruleset en menselijke goedkeuringen. <a href="lab-eigenwerk.html">Open het blad Naar je eigen werk →</a></div>
+  <div class="note"><strong>Gefeliciteerd</strong> Je hebt een repository gebouwd waarin agents zelfstandig werken, binnen grenzen die worden afgedwongen, met een spoor dat iedereen kan controleren. Dat is precies wat GH-600 toetst. Door naar de <a href="oud-examen.html">examenvoorbereiding</a>.</div>
+</section>
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack"><thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead><tbody><tr><td>De orchestrator roept de security-auditor niet aan</td><td>Heeft US-103 het label <code>security</code>? Zo niet, voeg het toe. Staat het er wel, dan is dit een evaluatiebevinding: pas de instructies van de orchestrator aan.</td></tr><tr><td>De incident-onderzoeker past toch code aan</td><td>Evaluatiebevinding uit opdracht 1, stap 3. Bepaal welke laag lekte (instructies, tools, hook of review) en stuur bij.</td></tr><tr><td>Je kunt je eigen PR niet goedkeuren</td><td>Klopt: de ruleset uit lab 6 vraagt een review van je duopartner.</td></tr><tr><td>Mergen lukt niet</td><td>De check <code>test</code> is niet groen, er staan open review-gesprekken, of de branch loopt achter op <code>main</code>.</td></tr><tr><td>Mist er een onderdeel uit eerdere labs</td><td>Haal alleen dat pad uit de referentie, via een branch en PR: <code>git checkout origin/oplossing -- &lt;pad&gt;</code>.</td></tr></tbody></table>
+</section>
+<p class="next">Verder: <a href="lab-eigenwerk.html">Naar je eigen werk →</a></p>
+<nav class="pager" aria-label="Vorige en volgende"></nav>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+</div>
 </div>
 
-
 </body></html>
-
-

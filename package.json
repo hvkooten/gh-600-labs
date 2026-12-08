@@ -5,6 +5,8 @@
   "scripts": {
     "site:download": "node .github/skills/site-download/scripts/download.mjs",
     "site:compare": "node .github/skills/site-merge/scripts/compare.mjs",
+    "site:prepare": "node .github/skills/site-merge/scripts/presentation.mjs",
+    "site:prepare:check": "node .github/skills/site-merge/scripts/presentation.mjs --check",
     "site:verify": "node .github/skills/site-verification/scripts/verify.mjs",
     "site:test": "node --test .github/skills/site-download/scripts/*.test.mjs .github/skills/site-verification/scripts/*.test.mjs"
   },
