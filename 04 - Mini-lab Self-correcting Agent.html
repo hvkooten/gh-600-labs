@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-lab 4: Self-correcting Agent</title>
+<meta name="claude:search" content="Lab-handout voor een GitHub Copilot-training: cursisten laten een agent in VS Code zijn eigen implementatie verbeteren op basis van testresultaten. Stap voor stap: acceptatiecriteria vastleggen, tests en implementatie laten schrijven, bewust een fout introduceren en de agent die zelf laten vinden en herstellen, met maximaal drie pogingen. Rustig ingedeelde werkinstructie met kopieerbare code en prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: feedbackloop tests → root cause → fix → opnieuw testen, met terugkoppeling en een rapport na max. 3 pogingen
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- labnav:top:start -->
+<style>
+.labbar{border-bottom:1px solid var(--line);background:var(--pan)}
+.labnav{display:flex;align-items:center;gap:6px;padding:10px 0;white-space:nowrap}
+.labnav .home{flex:none;font-weight:700;font-size:14px;color:var(--mut);margin-inline-end:8px}
+.labnav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.labnav a b{color:var(--acc)}
+.labnav a:hover,.labnav a:focus-visible{border-color:var(--acc);outline:none}
+.labnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+.labnav a[aria-current=page] b{color:#fff}
+@media(min-width:900px){.labnav.wrap{max-width:1240px;flex-wrap:wrap;justify-content:center}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 0}
+.pager a{display:block;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.pager a:hover,.pager a:focus-visible{border-color:var(--acc);outline:none}
+.pager small{display:block;color:var(--mut);font-size:14px}
+.pager strong{display:block;font-size:17px;margin-top:2px}
+.pager .next{grid-column:2;text-align:end}
+@media(max-width:600px){.pager{grid-template-columns:1fr}.pager .next{grid-column:1}}
+</style>
+<div class="labbar"><nav class="wrap labnav scroll" aria-label="Mini-labs"><span class="home">GH-600 mini-labs</span><a href="01%20-%20Mini-lab%20Custom%20Agent.html"><b>1</b>Custom Agent</a><a href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html"><b>2</b>Azure DevOps MCP</a><a href="03%20-%20Mini-lab%20Persistent%20Memory.html"><b>3</b>Persistent Memory</a><a href="04%20-%20Mini-lab%20Self-correcting%20Agent.html" aria-current="page"><b>4</b>Self-correcting</a><a href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html"><b>5</b>Software Factory</a><a href="06%20-%20Mini-lab%20Break%20Your%20Agent.html"><b>6</b>Break Your Agent</a><a href="07%20-%20Mini-lab%20Spec-Driven%20Development.html"><b>7</b>Spec-Driven (bonus)</a><a href="oefenexamen.html"><b>E</b>Oefenexamen</a></nav></div>
+<script>{const n=document.querySelector(".labnav"),c=n.querySelector("[aria-current]");n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2}</script>
+<!-- labnav:top:end -->
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.download-card{background:var(--pan);border:2px solid var(--acc);border-radius:14px;margin:24px 0 0;padding:20px}
+.download-card h2{font-size:21px}.download-card p{margin:8px 0 0;font-size:15px}
+.download-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.download-actions a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.download-actions .download-button{background:var(--acc);color:light-dark(#fff,#171513);border-radius:8px;padding:10px 16px;text-decoration:none}
+.download-actions .install-link{color:var(--ink);padding:10px 4px}
+.download-actions a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .bk{stroke:var(--acc);stroke-width:2;fill:none}.flow .hd{fill:var(--acc)}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.lab-layout{max-width:1140px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,860px);gap:28px;align-items:start}
+.lab-content .wrap{padding-inline:0}
+.tocbar{position:sticky;top:16px;margin-top:clamp(28px,5vw,56px);max-height:calc(100vh - 32px);overflow-y:auto}
+.tocbar details{margin:0;background:var(--pan)}
+.tocbar summary{padding:12px 0}
+.toc{display:grid;gap:6px;padding:0 0 14px}
+.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(max-width:800px){.lab-layout{display:block}.tocbar{position:static;max-height:none;margin-top:16px}.toc{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+</style>
+<div class="lab-layout">
+<aside class="tocbar" aria-label="Inhoud van dit lab">
+  <details open="">
+    <summary>Inhoud van dit lab</summary>
+    <nav class="toc" aria-label="Stappen">
+      <a href="#waarom">Waarom een feedbackloop?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Criteria</a><a href="#stap-2">2 Tests en code</a><a href="#stap-3">3 Fout erin</a><a href="#stap-4">4 Zelf corrigeren</a><a href="#stap-5">5 Controleer</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Trainersnotities.md#mini-lab-4-self-correcting-agent">Trainer</a>
+    </nav>
+  </details>
+</aside>
+<div class="lab-content">
+<header class="wrap hero">
+  <p class="kicker">Module 4 — Evaluation &amp; Tuning</p>
+  <h1>Mini-lab 4: bouw een zelfcorrigerende agent</h1>
+  <div class="meta"><span>20 minuten</span><span>Evaluation</span><span>Feedback loop</span><span>Retry</span></div>
+  <p class="goal"><strong>Doel:</strong> laat een agent zijn eigen implementatie verbeteren op basis van objectieve testresultaten. Je bouwt verder op de bijlagen-story uit <strong>Lab 2</strong> en de state-afspraken uit <strong>Lab 3</strong>.</p>
+  <section class="download-card" aria-label="Starter-app">
+    <h2>Starter-app: Mijn Declaratie</h2>
+    <p>Begin je opnieuw? Download de oefenapp en volg de installatie.</p>
+    <div class="download-actions"><span>Starter-app lokaal niet beschikbaar; zie SITE-LOCAL-CHANGES.md.</span> <a class="install-link" href="01%20-%20Mini-lab%20Custom%20Agent.html#vooraf">Bekijk de installatie</a></div>
+    <p><strong>Al begonnen?</strong> Gebruik je bestaande oefenrepo en pak de app niet opnieuw uit over je werk. De download bevat geen bestanden uit eerdere labs.</p>
+  </section>
+  <div class="flow" role="img" aria-label="Feedbackloop: tests uitvoeren, root cause bepalen, implementatie corrigeren, opnieuw testen; terug naar het begin zolang tests falen, met maximaal drie pogingen, daarna een rapport">
+    <svg viewBox="0 0 800 170">
+      <path class="ln" d="M180 60H220M380 60H420M580 60H620"></path>
+      <path class="bk" d="M705 100V140H95V108"></path><path class="hd" d="M89 110l6-10 6 10z"></path>
+      <rect x="290" y="128" width="220" height="24" rx="12" fill="var(--pan)"></rect>
+      <text class="s" x="400" y="145" text-anchor="middle">tests falen nog · max. 3 pogingen</text>
+      <g><rect class="n" x="10" y="20" width="170" height="80" rx="12"></rect><rect class="a" x="10" y="20" width="6" height="80" rx="3"></rect><text x="30" y="55">Tests uitvoeren</text><text class="s" x="30" y="77">Objectieve meting</text></g>
+      <g><rect class="n" x="220" y="20" width="160" height="80" rx="12"></rect><rect class="a" x="220" y="20" width="6" height="80" rx="3"></rect><text x="240" y="55">Root cause</text><text class="s" x="240" y="77">Waarom faalt het?</text></g>
+      <g><rect class="n" x="420" y="20" width="160" height="80" rx="12"></rect><rect class="a" x="420" y="20" width="6" height="80" rx="3"></rect><text x="440" y="55">Corrigeren</text><text class="s" x="440" y="77">Alleen implementatie</text></g>
+      <g><rect class="st" x="620" y="20" width="170" height="80" rx="12"></rect><text class="w" x="640" y="55">Opnieuw testen</text><text class="ws" x="640" y="77">Groen → rapport</text></g>
+    </svg>
+    <div class="flowm"><div><b>Tests uitvoeren</b>Objectieve meting</div><i>↓</i><div><b>Root cause</b>Waarom faalt het?</div><i>↓</i><div><b>Corrigeren</b>Alleen implementatie</div><i>↓</i><div class="k"><b>Opnieuw testen</b>Groen → rapport · rood → terug naar boven (max. 3×)</div></div>
+  </div>
+</header>
+
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}
+.res{white-space:nowrap;font-weight:600}.res.y{color:light-dark(#2d6a3e,#7cc48f)}.res.n{color:var(--acc)}
+</style>
+<main class="wrap">
+
+<section class="step" id="waarom">
+  <header><div class="num">i</div><h2>Eerst: waarom een feedbackloop?</h2></header>
+  <p>Vraag je een taalmodel of zijn code klopt, dan krijg je een mening. Die klinkt vaak overtuigend, ook als hij fout is. Een test geeft geen mening maar een feit: groen of rood.</p>
+  <p>Een <strong>feedbackloop</strong> zet dat feit in het werk van de agent: hij voert tests uit, leest wat er misgaat, zoekt de oorzaak (de <strong>root cause</strong>), past de code aan en test opnieuw. Twee grenzen maken de loop betrouwbaar:</p>
+  <ul>
+    <li><strong>De meetlat staat vast.</strong> De agent mag de implementatie aanpassen, niet de tests of acceptatiecriteria. Anders "repareert" hij de test in plaats van de code.</li>
+    <li><strong>Het aantal pogingen is begrensd.</strong> Na drie keer stopt hij en rapporteert. Zo voorkom je een eindeloze lus. Dit is dezelfde regel als <code>retryCount</code> in Lab 3.</li>
+  </ul>
+</section>
+
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok">
+    <li>Je werkt in dezelfde workspace als Lab 2 en 3, met de standaard <strong>Agent</strong> geselecteerd.</li>
+    <li>De repo heeft een werkend testcommando, bijvoorbeeld <code>npm test</code> of <code>dotnet test</code>. Weet je het niet? Kijk in de README.</li>
+    <li>De agent mag terminalcommando's uitvoeren. VS Code vraagt daar per commando toestemming voor; lees wat je goedkeurt.</li>
+    <li>Een eigen branch en een schone werkmap:</li>
+  </ul>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch -c lab-self-correct
+git status</pre></div>
+</section>
+
+<div class="note"><strong>Plan B:</strong> Is de implementatie na stap 2 nog niet af? Gebruik de voorbereide-branchroute uit <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Fallbacks.md#lab-4-implementatie-duurt-te-lang">Fallbacks</a>.</div>
+
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Leg de acceptatiecriteria vast</h2></header>
+  <p>Deze testcases volgen direct uit de acceptance criteria van je User Story in Lab 2: PDF, JPG en PNG toegestaan, maximaal 5 MB, ongeldige bestanden geweigerd.</p>
+  <table class="stack">
+    <thead><tr><th>Testcase</th><th>Verwacht resultaat</th><th>Volgt uit</th></tr></thead>
+    <tbody>
+      <tr><td>PDF van 2 MB</td><td><span class="res y">Geaccepteerd</span></td><td>Toegestaan type, onder de limiet</td></tr>
+      <tr><td>PNG van 5 MB</td><td><span class="res y">Geaccepteerd</span></td><td>Precies op de grens: "maximaal 5 MB" betekent tot en met 5 MB</td></tr>
+      <tr><td>EXE van 1 MB</td><td><span class="res n">Geweigerd</span></td><td>Geen toegestaan type</td></tr>
+      <tr><td>PDF van 6 MB</td><td><span class="res n">Geweigerd</span></td><td>Boven de limiet</td></tr>
+      <tr><td>Geen bestand</td><td><span class="res n">Geweigerd</span></td><td>Ongeldige invoer</td></tr>
+    </tbody>
+  </table>
+  <p>Sla ze op als artifact, zodat ze ook in een nieuwe sessie beschikbaar zijn:</p>
+  <div class="box"><div class="lbl"><span>state/acceptance-tests.md</span><button class="cp" type="button">Kopieer</button></div><pre># Acceptatietests bijlagen
+
+| Testcase     | Verwacht resultaat |
+|--------------|--------------------|
+| PDF van 2 MB | Geaccepteerd       |
+| PNG van 5 MB | Geaccepteerd       |
+| EXE van 1 MB | Geweigerd          |
+| PDF van 6 MB | Geweigerd          |
+| Geen bestand | Geweigerd          |
+
+1 MB = 1024 × 1024 bytes. De limiet is inclusief: 5 MB is toegestaan.</pre></div>
+  <div class="note">Waarom die laatste regel? "5 MB" is dubbelzinnig: 5.000.000 of 5.242.880 bytes, en is de grens inclusief? Een objectieve test vraagt om een eenduidige definitie. Dit soort open punten hoort in Lab 2 bij de open vragen.</div>
+</section>
+
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Laat Copilot de tests en implementatie schrijven</h2></header>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Schrijf eerst geautomatiseerde tests voor elke testcase in state/acceptance-tests.md. Gebruik MAX_BIJLAGE_MB uit public/js/config.js. Schrijf daarna de validatie voor bijlagen bij een declaratie, zodat alle tests slagen. Voer de tests uit en laat het resultaat zien.</pre></div>
+  <p>Controleer dat alle vijf tests groen zijn. Leg dit vast als vertrekpunt:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add -A
+git commit -m "Validatie bijlagen met acceptatietests"</pre></div>
+  <div class="note">Tests eerst, code daarna: dan meten de tests de criteria, en niet wat de code toevallig doet.</div>
+</section>
+
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Introduceer bewust een fout</h2></header>
+  <p>Open zelf <code>public/js/config.js</code> en verander <code>MAX_BIJLAGE_MB</code> van <code>5</code> naar <strong><code>10</code></strong>. Vertel de agent niet wat je hebt gedaan. Voer de tests één keer zelf uit:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>npm test</pre></div>
+  <p>Gebruik het testcommando van jouw repo. De test <strong>PDF van 6 MB</strong> moet nu falen: die wordt ten onrechte geaccepteerd.</p>
+</section>
+
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Laat de agent zichzelf corrigeren</h2></header>
+  <p>Open een nieuwe chat met de standaard <strong>Agent</strong> en geef de opdracht:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Voer alle tests uit. Analyseer mislukte tests, bepaal de root cause en corrigeer de implementatie. Wijzig de acceptatiecriteria niet. Probeer maximaal drie keer en rapporteer daarna de resultaten.</pre></div>
+  <p>Kijk mee:</p>
+  <ul>
+    <li>Voert de agent eerst de tests uit, of begint hij meteen te raden?</li>
+    <li>Leest hij de foutmelding en noemt hij de echte oorzaak (<code>MAX_BIJLAGE_MB</code> staat op <code>10</code> in <code>public/js/config.js</code>)?</li>
+    <li>Past hij alleen de implementatie aan, en blijven tests en <code>acceptance-tests.md</code> ongemoeid?</li>
+    <li>Draait hij de tests opnieuw na de correctie?</li>
+  </ul>
+  <p><strong>Verwacht resultaat:</strong> de agent ontdekt de fout, corrigeert deze en voert de tests opnieuw uit.</p>
+  <details><summary>Zo ziet een goed rapport er ongeveer uit</summary>
+    <p class="sample">Voorbeelduitvoer, verkort.</p>
+    <p><strong>Poging 1:</strong> 4 van 5 tests geslaagd. "PDF van 6 MB" werd geaccepteerd, verwacht was geweigerd.<br><strong>Root cause:</strong> <code>MAX_BIJLAGE_MB</code> staat op <code>10</code> in <code>public/js/config.js</code>; de criteria zeggen 5 MB.<br><strong>Correctie:</strong> <code>MAX_BIJLAGE_MB</code> teruggezet van <code>10</code> naar <code>5</code> in <code>public/js/config.js</code>.<br><strong>Poging 2:</strong> 5 van 5 tests geslaagd. Tests en acceptatiecriteria zijn niet gewijzigd.</p>
+  </details>
+</section>
+
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Controleer wat de agent heeft gewijzigd</h2></header>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git diff</pre></div>
+  <p>Je verwacht precies één wijziging in <code>public/js/config.js</code>: <code>MAX_BIJLAGE_MB</code> terug van <code>10</code> naar <code>5</code>. Er mogen geen tests en geen criteria veranderd zijn.</p>
+  <p><strong>Bespreek kort:</strong> wat als de agent de test had aangepast in plaats van de code? Hoe bescherm je tests in je eigen team, bijvoorbeeld met code-eigenaarschap, een review-agent of een aparte agent die alleen tests mag schrijven?</p>
+</section>
+
+<section class="lesson">
+  <h2>Leermoment</h2>
+  <p>Betrouwbare agentic systemen gebruiken objectieve feedback in plaats van uitsluitend te vertrouwen op het oordeel van het taalmodel. De tests zijn de meetlat; de agent mag de code verbeteren, niet de meetlat verschuiven.</p>
+</section>
+
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Agent voert geen tests uit</td><td>Staat Chat in de standaard Agent? Noem het testcommando in je prompt. Keur het terminalcommando goed als VS Code erom vraagt.</td></tr>
+      <tr><td>Agent past de test aan</td><td>Draai terug met <code>git restore</code> en maak de prompt strenger: "Wijzig geen testbestanden."</td></tr>
+      <tr><td>Agent blijft na drie pogingen doorgaan</td><td>Stop de agent. Dit is een mooi praatpunt: de grens staat alleen in de prompt. Zet hem ook in je instructies uit Lab 3.</td></tr>
+      <tr><td>Test op 5 MB faalt al in stap 2</td><td>De grens is exclusief gebouwd (&lt; in plaats van ≤), of 1 MB is als 1.000.000 bytes gerekend. Wijs de agent op de definitie in <code>acceptance-tests.md</code>.</td></tr>
+      <tr><td>Alle tests blijven groen na stap 3</td><td>Er is geen test die de grens raakt, of je hebt de limiet op de verkeerde plek aangepast. Zoek waar de limiet echt gebruikt wordt.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>Alle vijf acceptatietests zijn eerst groen.</li>
+    <li>MAX_BIJLAGE_MB is door de test gedekt en wordt bewust van 5 naar 10 veranderd.</li>
+    <li>De agent noemt de echte root cause, zet de limiet terug op 5 en draait de tests opnieuw.</li>
+    <li>Acceptatiecriteria en testbestanden zijn niet gewijzigd.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
+<!-- labnav:bottom:start -->
+<nav class="pager" aria-label="Vorige en volgende lab"><a class="prev" href="03%20-%20Mini-lab%20Persistent%20Memory.html" rel="prev"><small>← Vorige lab</small><strong>3. Persistent Memory</strong></a><a class="next" href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html" rel="next"><small>Volgende lab →</small><strong>5. Agentic Software Factory</strong></a></nav>
+<!-- labnav:bottom:end -->
+</main>
+</div>
+</div>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+
+
+</body></html>

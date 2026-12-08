@@ -12,10 +12,13 @@
     { id: 'lab-5', href: 'lab-5.html', titel: 'Meerdere agents', num: '5' },
     { id: 'lab-6', href: 'lab-6.html', titel: 'Guardrails en bewijs', num: '6' },
     { id: 'lab-7', href: 'lab-7.html', titel: 'Eindopdracht', num: '7' },
+    { id: 'lab-eigen', href: 'lab-eigenwerk.html', titel: 'Naar je eigen werk', num: 'J', geenPager: true },
     { id: 'lab-mcp', href: 'lab-mcp.html', titel: 'Bonus: MCP in de praktijk', num: 'M' },
     { id: 'lab-aw', href: 'lab-aw.html', titel: 'Bonus: Agentic Workflows', num: 'W' },
     { id: 'lab-sf', href: 'lab-sf.html', titel: 'Bonus: Software factory', num: 'F' },
     { id: 'examen', href: 'examen.html', titel: 'Examenvoorbereiding', num: 'E' },
+    { id: 'oud-examen', href: 'oud-examen.html', titel: 'Eerdere examenvoorbereiding', num: 'E', geenPager: true },
+    { id: 'oefenexamen', href: 'oefenexamen.html', titel: 'Mini-oefenexamen', num: 'O', geenPager: true },
     { id: 'naslag-frontend', href: './github-copilot-customization.html', titel: 'Naslag: Copilot customization (frontend)', num: 'N', geenPager: true },
     { id: 'naslag-backend', href: './github-copilot-customization-backend.html', titel: 'Naslag: Copilot customization (backend)', num: 'N', geenPager: true },
   ];

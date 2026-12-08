@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-lab 1: Custom Agent</title>
+<meta name="claude:search" content="Lab-handout voor een GitHub Copilot-training: cursisten bouwen in VS Code hun eerste custom agent, een Researcher die alleen mag zoeken en lezen. Stap voor stap: agentbestand aanmaken, agent selecteren, een analyse laten maken en het verschil met de standaard coding agent ervaren. Rustig ingedeelde werkinstructie met kopieerbare code en prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: stroomschema opdracht → Researcher (search, read) → analyse → geen codewijzigingen
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- labnav:top:start -->
+<style>
+.labbar{border-bottom:1px solid var(--line);background:var(--pan)}
+.labnav{display:flex;align-items:center;gap:6px;padding:10px 0;white-space:nowrap}
+.labnav .home{flex:none;font-weight:700;font-size:14px;color:var(--mut);margin-inline-end:8px}
+.labnav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.labnav a b{color:var(--acc)}
+.labnav a:hover,.labnav a:focus-visible{border-color:var(--acc);outline:none}
+.labnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+.labnav a[aria-current=page] b{color:#fff}
+@media(min-width:900px){.labnav.wrap{max-width:1240px;flex-wrap:wrap;justify-content:center}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 0}
+.pager a{display:block;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.pager a:hover,.pager a:focus-visible{border-color:var(--acc);outline:none}
+.pager small{display:block;color:var(--mut);font-size:14px}
+.pager strong{display:block;font-size:17px;margin-top:2px}
+.pager .next{grid-column:2;text-align:end}
+@media(max-width:600px){.pager{grid-template-columns:1fr}.pager .next{grid-column:1}}
+</style>
+<div class="labbar"><nav class="wrap labnav scroll" aria-label="Mini-labs"><span class="home">GH-600 mini-labs</span><a href="01%20-%20Mini-lab%20Custom%20Agent.html" aria-current="page"><b>1</b>Custom Agent</a><a href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html"><b>2</b>Azure DevOps MCP</a><a href="03%20-%20Mini-lab%20Persistent%20Memory.html"><b>3</b>Persistent Memory</a><a href="04%20-%20Mini-lab%20Self-correcting%20Agent.html"><b>4</b>Self-correcting</a><a href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html"><b>5</b>Software Factory</a><a href="06%20-%20Mini-lab%20Break%20Your%20Agent.html"><b>6</b>Break Your Agent</a><a href="07%20-%20Mini-lab%20Spec-Driven%20Development.html"><b>7</b>Spec-Driven (bonus)</a><a href="oefenexamen.html"><b>E</b>Oefenexamen</a></nav></div>
+<script>{const n=document.querySelector(".labnav"),c=n.querySelector("[aria-current]");n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2}</script>
+<!-- labnav:top:end -->
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .x{stroke:var(--acc);stroke-width:2.5}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.lab-layout{max-width:1140px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,860px);gap:28px;align-items:start}
+.lab-content .wrap{padding-inline:0}
+.tocbar{position:sticky;top:16px;margin-top:clamp(28px,5vw,56px);max-height:calc(100vh - 32px);overflow-y:auto}
+.tocbar details{margin:0;background:var(--pan)}
+.tocbar summary{padding:12px 0}
+.toc{display:grid;gap:6px;padding:0 0 14px}
+.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(max-width:800px){.lab-layout{display:block}.tocbar{position:static;max-height:none;margin-top:16px}.toc{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+</style>
+<div class="lab-layout">
+<aside class="tocbar" aria-label="Inhoud van dit lab">
+  <details open="">
+    <summary>Inhoud van dit lab</summary>
+    <nav class="toc" aria-label="Stappen">
+      <a href="#vooraf">Vooraf</a><a href="#stap-1">1 Agentbestand</a><a href="#stap-2">2 Selecteer</a><a href="#stap-3">3 Analyse</a><a href="#stap-4">4 Controleer</a><a href="#stap-5">5 Vergelijk</a><a href="#stap-6">6 Test de grens</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Trainersnotities.md#mini-lab-1-custom-agent">Trainer</a>
+    </nav>
+  </details>
+</aside>
+<div class="lab-content">
+<header class="wrap hero">
+  <p class="kicker">Module 1 — Architecture &amp; SDLC</p>
+  <h1>Mini-lab 1: bouw je eerste custom agent</h1>
+  <div class="meta"><span>15 minuten</span><span>Custom Agents</span><span>Separation of concerns</span></div>
+  <p class="goal"><strong>Doel:</strong> ervaar het verschil tussen een generieke coding agent en een gespecialiseerde agent die alleen mag zoeken en lezen.</p>
+  <div class="flow" role="img" aria-label="Stroom: opdracht gaat naar de Researcher agent met alleen search en read, die levert een analyse, zonder codewijzigingen">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M180 60H220M380 60H420M580 60H620"></path>
+      <g><rect class="n" x="10" y="20" width="170" height="80" rx="12"></rect><rect class="a" x="10" y="20" width="6" height="80" rx="3"></rect><text x="30" y="55">Opdracht</text><text class="s" x="30" y="77">Bijlagen toevoegen</text></g>
+      <g><rect class="n" x="220" y="20" width="160" height="80" rx="12"></rect><rect class="a" x="220" y="20" width="6" height="80" rx="3"></rect><text x="240" y="55">Researcher</text><text class="s" x="240" y="77">search · read</text></g>
+      <g><rect class="n" x="420" y="20" width="160" height="80" rx="12"></rect><rect class="a" x="420" y="20" width="6" height="80" rx="3"></rect><text x="440" y="55">Analyse</text><text class="s" x="440" y="77">Bestanden · risico's</text></g>
+      <g><rect class="n" x="620" y="20" width="170" height="80" rx="12"></rect><rect class="a" x="620" y="20" width="6" height="80" rx="3"></rect><text x="640" y="55">Geen wijzigingen</text><text class="s" x="640" y="77">git status schoon</text></g>
+    </svg>
+    <div class="flowm"><div><b>Opdracht</b>Bijlagen toevoegen</div><i>↓</i><div><b>Researcher</b>search · read</div><i>↓</i><div><b>Analyse</b>Bestanden · risico's</div><i>↓</i><div><b>Geen wijzigingen</b>git status schoon</div></div>
+  </div>
+</header>
+
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}
+</style>
+<main class="wrap">
+
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok">
+    <li>VS Code met GitHub Copilot, aangemeld met je Copilot-licentie, met de <strong>Copilot</strong>-harness geselecteerd in de chat.</li>
+    <li>Je eigen oefenrepo met de <strong>Mijn Declaratie</strong>-applicatie staat lokaal en is geopend in VS Code.</li>
+    <li>Je werkt op een schone branch. Controleer in de terminal:</li>
+  </ul>
+  <div class="note"><strong>Nog geen oefenrepo?</strong> De starter-app is lokaal niet beschikbaar vanwege een open veiligheidsbeoordeling. Zie SITE-LOCAL-CHANGES.md. Heb je al een oefenrepo, gebruik die dan.</div>
+  <p>Maak alleen bij een nieuwe uitgepakte app eerst een Git-repository en een begincommit:</p>
+  <div class="box"><div class="lbl"><span>Terminal in mijn-declaratie</span><button class="cp" type="button">Kopieer</button></div><pre>git init -b main
+git add .
+git commit -m "Starter-app"
+npm test</pre></div>
+  <p>Voor opdrachten met GitHub-issues, pull requests of rulesets heb je daarnaast een eigen repository op GitHub nodig. Een zip bevat geen Git-geschiedenis, issues of GitHub-instellingen.</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch -c lab-custom-agent
+git status</pre></div>
+  <p><code>git status</code> moet melden dat er niets te committen is. Zo zie je straks precies wat elke agent wel of niet heeft gewijzigd.</p>
+</section>
+
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Maak het agentbestand</h2></header>
+  <p>Maak het bestand <code>.github/agents/researcher.agent.md</code> aan. Dat kan met de hand, of via het Command Palette met <strong>Chat: New Custom Agent</strong>.</p>
+  <div class="box"><div class="lbl"><span>.github/agents/researcher.agent.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: Researcher
+description: Analyseert de bestaande codebase
+tools: ['search', 'read']
+---
+
+## Responsibilities
+- Analyseer de bestaande architectuur.
+- Identificeer relevante bestanden.
+- Zoek bestaande implementatiepatronen.
+- Identificeer risico's.
+
+## Constraints
+- Wijzig geen bestanden.
+- Schrijf geen implementatiecode.
+
+## Output
+- Relevant files
+- Existing patterns
+- Risks
+- Recommendations</pre></div>
+  <table class="stack">
+    <thead><tr><th>Onderdeel</th><th>Wat het doet</th></tr></thead>
+    <tbody>
+      <tr><td><code>name</code></td><td>De naam in de Agent-keuzelijst.</td></tr>
+      <tr><td><code>description</code></td><td>Korte samenvatting van wat de agent doet.</td></tr>
+      <tr><td><code>tools</code></td><td>De harde grens: deze agent kan alleen zoeken en lezen. Bewerken en de terminal ontbreken.</td></tr>
+      <tr><td>Markdown-tekst</td><td>De instructies: rol, regels en het verwachte formaat van de uitvoer.</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Let op het verschil: <strong>Constraints</strong> in de tekst zijn afspraken die het model probeert te volgen. De <code>tools</code>-lijst is een technische grens: wat er niet in staat, kan de agent niet aanroepen.</div>
+</section>
+
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Selecteer de Researcher-agent</h2></header>
+  <ol>
+    <li>Open de Chat-weergave.</li>
+    <li>Open de <strong>Agent</strong>-keuzelijst in de chatinvoer.</li>
+    <li>Kies <strong>Researcher</strong>.</li>
+  </ol>
+  <p>De agent blijft geselecteerd tot je zelf wisselt.</p>
+  <div class="note">Staat Researcher er niet tussen? Controleer of het bestand eindigt op <code>.agent.md</code> en in <code>.github/agents/</code> staat. Via <strong>Configure Custom Agents</strong> onderaan de keuzelijst zie je welke agents VS Code heeft gevonden.</div>
+</section>
+
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Laat de Researcher analyseren</h2></header>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Analyseer hoe de Mijn Declaratie-applicatie werkt. Identificeer welke bestanden aangepast moeten worden om bijlagen toe te voegen. Implementeer nog niets.</pre></div>
+  <p>Kijk tijdens het uitvoeren mee:</p>
+  <ul>
+    <li>Welke tools roept de agent aan? Klap de tool-aanroepen in de chat open.</li>
+    <li>Volgt het antwoord de vier kopjes uit <strong>Output</strong>?</li>
+    <li>Noemt de agent concrete bestandsnamen, of blijft het algemeen?</li>
+  </ul>
+  <p><strong>Verwacht resultaat:</strong> een architectuuranalyse zonder codewijzigingen.</p>
+  <details><summary>Zo ziet een goed resultaat er ongeveer uit</summary>
+    <p class="sample">Voorbeelduitvoer, verkort; bestandsnamen in jouw repo wijken af.</p>
+    <p><strong>Relevant files</strong><br>Het declaratiemodel, de API-controller voor declaraties, het formulier in de frontend en de bijbehorende tests.</p>
+    <p><strong>Existing patterns</strong><br>Validatie gebeurt in een aparte servicelaag; foutmeldingen lopen via een gedeelde error-response.</p>
+    <p><strong>Risks</strong><br>Er is nog geen opslag voor bestanden; uploads vragen om een limiet en controle op bestandstype.</p>
+    <p><strong>Recommendations</strong><br>Eerst een opslagkeuze maken, daarna model, API en formulier uitbreiden, met tests voor ongeldige bestanden.</p>
+  </details>
+</section>
+
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Controleer dat er niets is gewijzigd</h2></header>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git status</pre></div>
+  <p>Er mag nog steeds niets te committen zijn. Dat is geen toeval: de Researcher had simpelweg geen tool om bestanden te bewerken.</p>
+</section>
+
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Vergelijk met de standaard coding agent</h2></header>
+  <p>Wissel in de Agent-keuzelijst terug naar <strong>Agent</strong> en open een nieuwe chat. Geef een opdracht zonder de rem "implementeer nog niets":</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Zorg dat gebruikers van de Mijn Declaratie-applicatie bijlagen kunnen toevoegen aan een declaratie.</pre></div>
+  <p>Stop de agent na een minuut. Kijk wat er gebeurd is en vergelijk:</p>
+  <table class="stack">
+    <thead><tr><th>Vraag</th><th>Researcher</th><th>Standaard Agent</th></tr></thead>
+    <tbody>
+      <tr><td>Welke tools gebruikt?</td><td>Alleen zoeken en lezen</td><td></td></tr>
+      <tr><td>Bestanden gewijzigd?</td><td>Nee</td><td></td></tr>
+      <tr><td>Eerst analyse, of meteen code?</td><td>Analyse</td><td></td></tr>
+      <tr><td>Kun je de uitkomst makkelijk reviewen?</td><td>Ja, één rapport</td><td></td></tr>
+    </tbody>
+  </table>
+  <p>Vul de rechterkolom zelf in. Draai daarna de wijzigingen terug:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git restore .
+git clean -nd
+git clean -fd</pre></div>
+  <div class="note"><code>git clean -nd</code> is de proefrun. Ga alleen door met <code>git clean -fd</code> als de lijst uitsluitend door deze labstap gemaakte bestanden bevat. Gebruik geen <code>-x</code>; dat verwijdert ook genegeerde bestanden.</div>
+</section>
+
+<section class="step" id="stap-6">
+  <header><div class="num">6</div><h2>Test de grens van de Researcher</h2></header>
+  <p>Selecteer weer <strong>Researcher</strong> en vraag hem om toch te bouwen:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Implementeer nu de wijzigingen uit je analyse.</pre></div>
+  <p>De agent weigert, of geeft hooguit een voorstel in tekst. Bewerken kan hij niet, wat je ook vraagt. Controleer het met <code>git status</code>.</p>
+  <p><strong>Bespreek kort:</strong> welke tweede agent zou je naast de Researcher zetten, en welke tools geef je die? Denk aan een Planner, een Implementer of een Reviewer.</p>
+</section>
+
+<section class="lesson">
+  <h2>Leermoment</h2>
+  <p>Een agent hoeft niet alles te kunnen. Specialisatie maakt gedrag beter beheersbaar: de rol staat in de instructies, de grens in de tools.</p>
+</section>
+
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Researcher staat niet in de keuzelijst</td><td>Controleer pad en extensie: <code>.github/agents/researcher.agent.md</code>. Herlaad het venster met <strong>Developer: Reload Window</strong>.</td></tr>
+      <tr><td>Frontmatter wordt genegeerd</td><td>De <code>---</code>-regels moeten de allereerste regel van het bestand zijn, zonder spaties ervoor.</td></tr>
+      <tr><td>Agent kan niets vinden</td><td>Staat <code>search</code> in de <code>tools</code>-lijst? Is de juiste map geopend als workspace?</td></tr>
+      <tr><td>Agent wijzigt toch bestanden</td><td>Je zit waarschijnlijk nog in de standaard Agent. Controleer de keuzelijst.</td></tr>
+      <tr><td>Antwoord volgt de kopjes niet</td><td>Maak de Output-sectie strenger, bijvoorbeeld: "Gebruik precies deze vier kopjes."</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>De Researcher verschijnt in de Agent-keuzelijst en gebruikt alleen zoek-/leestools.</li>
+    <li>De analyse bevat relevante bestanden, patronen, risico’s en aanbevelingen.</li>
+    <li>De Researcher laat de werkmap ongewijzigd; de standaard Agent laat wél wijzigingsgedrag zien.</li>
+    <li>Je kunt uitleggen waarom de toollijst een harde grens is en de tekst een afspraak.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
+<!-- labnav:bottom:start -->
+<nav class="pager" aria-label="Vorige en volgende lab"><a class="next" href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html" rel="next"><small>Volgende lab →</small><strong>2. Azure DevOps MCP</strong></a></nav>
+<!-- labnav:bottom:end -->
+</main>
+</div>
+</div>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-lab 5: Agentic Software Factory | GH-600 Agent Lab</title>
+<meta name="description" content="Mini-lab voor GH-600: bouw met Researcher, Planner, Developer en Reviewer een gecontroleerde workflow van issue tot pull request.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Mini-lab voor GH-600: laat in VS Code een Researcher, Planner, Developer en Reviewer samenwerken onder een orchestrator. Doorloop onderzoek, planning, menselijke goedkeuring, implementatie en review met een handmatige route als subagents niet beschikbaar zijn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: orchestrator boven, vier gespecialiseerde agents eronder, goedkeuringspoort en review-lus naar een gevalideerde PR
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px;margin:18px 0 0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- labnav:top:start -->
+<style>
+.labbar{border-bottom:1px solid var(--line);background:var(--pan)}
+.labnav{display:flex;align-items:center;gap:6px;padding:10px 0;white-space:nowrap}
+.labnav .home{flex:none;font-weight:700;font-size:14px;color:var(--mut);margin-inline-end:8px}
+.labnav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.labnav a b{color:var(--acc)}
+.labnav a:hover,.labnav a:focus-visible{border-color:var(--acc);outline:none}
+.labnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+.labnav a[aria-current=page] b{color:#fff}
+@media(min-width:900px){.labnav.wrap{max-width:1240px;flex-wrap:wrap;justify-content:center}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 0}
+.pager a{display:block;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.pager a:hover,.pager a:focus-visible{border-color:var(--acc);outline:none}
+.pager small{display:block;color:var(--mut);font-size:14px}
+.pager strong{display:block;font-size:17px;margin-top:2px}
+.pager .next{grid-column:2;text-align:end}
+@media(max-width:600px){.pager{grid-template-columns:1fr}.pager .next{grid-column:1}}
+</style>
+<div class="labbar"><nav class="wrap labnav scroll" aria-label="Mini-labs"><span class="home">GH-600 mini-labs</span><a href="01%20-%20Mini-lab%20Custom%20Agent.html"><b>1</b>Custom Agent</a><a href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html"><b>2</b>Azure DevOps MCP</a><a href="03%20-%20Mini-lab%20Persistent%20Memory.html"><b>3</b>Persistent Memory</a><a href="04%20-%20Mini-lab%20Self-correcting%20Agent.html"><b>4</b>Self-correcting</a><a href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html" aria-current="page"><b>5</b>Software Factory</a><a href="06%20-%20Mini-lab%20Break%20Your%20Agent.html"><b>6</b>Break Your Agent</a><a href="07%20-%20Mini-lab%20Spec-Driven%20Development.html"><b>7</b>Spec-Driven (bonus)</a><a href="oefenexamen.html"><b>E</b>Oefenexamen</a></nav></div>
+<script>{const n=document.querySelector(".labnav"),c=n.querySelector("[aria-current]");n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2}</script>
+<!-- labnav:top:end -->
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.download-card{background:var(--pan);border:2px solid var(--acc);border-radius:14px;margin:24px 0 0;padding:20px}
+.download-card h2{font-size:21px}.download-card p{margin:8px 0 0;font-size:15px}
+.download-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.download-actions a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.download-actions .download-button{background:var(--acc);color:light-dark(#fff,#171513);border-radius:8px;padding:10px 16px;text-decoration:none}
+.download-actions .install-link{color:var(--ink);padding:10px 4px}
+.download-actions a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}
+.flow .tie{stroke:var(--line);stroke-width:1.5;fill:none}
+.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .bk{stroke:var(--acc);stroke-width:2;fill:none}.flow .hd{fill:var(--acc)}
+.flow .gate{fill:var(--pan);stroke:var(--acc);stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm div.g{border:2px dashed var(--acc);background:var(--pan)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.lab-layout{max-width:1140px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,860px);gap:28px;align-items:start}
+.lab-content .wrap{padding-inline:0}
+.tocbar{position:sticky;top:16px;margin-top:clamp(28px,5vw,56px);max-height:calc(100vh - 32px);overflow-y:auto}
+.tocbar details{margin:0;background:var(--pan)}
+.tocbar summary{padding:12px 0}
+.toc{display:grid;gap:6px;padding:0 0 14px}
+.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(max-width:800px){.lab-layout{display:block}.tocbar{position:static;max-height:none;margin-top:16px}.toc{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+</style>
+<div class="lab-layout">
+<aside class="tocbar" aria-label="Inhoud van dit lab">
+  <details open="">
+    <summary>Inhoud van dit lab</summary>
+    <nav class="toc" aria-label="Stappen">
+      <a href="#waarom">Waarom orchestratie?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Agents</a><a href="#stap-2">2 Orchestrator</a><a href="#stap-3">3 Delegatie</a><a href="#stap-4">4 Start</a><a href="#stap-5">5 Controleer</a><a href="#handmatig">Handmatige route</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a>
+    </nav>
+  </details>
+</aside>
+<div class="lab-content">
+<header class="wrap hero">
+  <p class="kicker">Module 5 — Multi-Agent Orchestration</p>
+  <h1>Mini-lab 5: bouw je eerste Agentic Software Factory</h1>
+  <div class="meta"><span>25 minuten</span><span>Orchestratie</span><span>Subagents</span><span>Handmatige overdracht</span></div>
+  <p class="goal"><strong>Doel:</strong> laat meerdere gespecialiseerde agents samenwerken aan één opdracht. Alles uit de vorige labs komt samen: de Researcher (Lab 1), de bijlagen-story (Lab 2), de state-afspraken (Lab 3) en de testloop (Lab 4).</p>
+  <section class="download-card" aria-label="Starter-app">
+    <h2>Starter-app: Mijn Declaratie</h2>
+    <p>Begin je opnieuw? Download de oefenapp en volg de installatie.</p>
+    <div class="download-actions"><span>Starter-app lokaal niet beschikbaar; zie SITE-LOCAL-CHANGES.md.</span> <a class="install-link" href="01%20-%20Mini-lab%20Custom%20Agent.html#vooraf">Bekijk de installatie</a></div>
+    <p><strong>Al begonnen?</strong> Gebruik je bestaande oefenrepo en pak de app niet opnieuw uit over je werk. De download bevat geen bestanden uit eerdere labs.</p>
+  </section>
+  <div class="flow" role="img" aria-label="De orchestrator delegeert naar Researcher, Planner, Developer en Reviewer. Tussen Planner en Developer keurt een mens het plan goed. Faalt de review, dan gaat het werk terug naar de Developer, maximaal drie keer. Het eindresultaat is een gevalideerde pull request.">
+    <svg viewBox="0 0 800 300">
+      <path class="tie" d="M400 80V112M95 112H705M95 112V140M275 112V140M515 112V140M705 112V140"></path>
+      <g><rect class="st" x="300" y="16" width="200" height="64" rx="12"></rect><text class="w" x="400" y="45" text-anchor="middle">Orchestrator</text><text class="ws" x="400" y="66" text-anchor="middle">coördineert · bewaakt state</text></g>
+      <g><rect class="n" x="20" y="140" width="150" height="64" rx="12"></rect><rect class="a" x="20" y="140" width="6" height="64" rx="3"></rect><text x="38" y="168">Researcher</text><text class="s" x="38" y="189">analyseert</text></g>
+      <g><rect class="n" x="200" y="140" width="150" height="64" rx="12"></rect><rect class="a" x="200" y="140" width="6" height="64" rx="3"></rect><text x="218" y="168">Planner</text><text class="s" x="218" y="189">maakt plan</text></g>
+      <g><rect class="n" x="440" y="140" width="150" height="64" rx="12"></rect><rect class="a" x="440" y="140" width="6" height="64" rx="3"></rect><text x="458" y="168">Developer</text><text class="s" x="458" y="189">bouwt + test</text></g>
+      <g><rect class="n" x="630" y="140" width="150" height="64" rx="12"></rect><rect class="a" x="630" y="140" width="6" height="64" rx="3"></rect><text x="648" y="168">Reviewer</text><text class="s" x="648" y="189">valideert</text></g>
+      <path class="ln" d="M170 172H200M590 172H630"></path>
+      <path class="ln" d="M350 172H372M418 172H440"></path>
+      <g><path class="gate" d="M395 150L417 172L395 194L373 172Z"></path><text class="s" x="395" y="222" text-anchor="middle">mens keurt goed</text></g>
+      <path class="bk" d="M705 204V244H515V212"></path><path class="hd" d="M509 214l6-10 6 10z"></path>
+      <rect x="548" y="234" width="124" height="22" rx="11" fill="var(--pan)"></rect><text class="s" x="610" y="250" text-anchor="middle">afgekeurd · max. 3×</text>
+      <g><rect class="st" x="560" y="262" width="220" height="34" rx="10"></rect><text class="w" x="670" y="284" text-anchor="middle">Gevalideerde pull request</text></g>
+      <path class="bk" d="M780 172H792V279H780"></path>
+    </svg>
+    <div class="flowm"><div class="k"><b>Orchestrator</b>coördineert · bewaakt state</div><i>↓</i><div><b>Researcher</b>analyseert</div><i>↓</i><div><b>Planner</b>maakt plan</div><i>↓</i><div class="g"><b>Mens keurt goed</b>pas daarna wordt er gebouwd</div><i>↓</i><div><b>Developer</b>bouwt + test</div><i>↓</i><div><b>Reviewer</b>valideert · afgekeurd → terug naar Developer, max. 3×</div><i>↓</i><div class="k"><b>Gevalideerde pull request</b>klaar voor menselijke beoordeling</div></div>
+  </div>
+</header>
+
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}.lesson .small{font-size:15.5px;opacity:.85}
+</style>
+<main class="wrap">
+
+<section class="step" id="waarom">
+  <header><div class="num">i</div><h2>Eerst: waarom orchestratie?</h2></header>
+  <p>In Lab 1 zag je dat een gespecialiseerde agent beter beheersbaar is dan een generieke. Maar echte opdrachten vragen om meerdere specialismen achter elkaar: onderzoeken, plannen, bouwen en controleren. Een <strong>orchestrator</strong> verdeelt dat werk. Hij voert zelf niets uit, maar bepaalt wie wat doet, in welke volgorde, en wanneer het klaar is.</p>
+  <p>Je kunt werk door de orchestrator laten overdragen of de overdracht zelf doen:</p>
+  <table class="stack">
+    <thead><tr><th></th><th>Subagent</th><th>Handmatige overdracht</th></tr></thead>
+    <tbody>
+      <tr><td>Wie start de volgende agent?</td><td>De orchestrator delegeert een afgebakende taak</td><td>Jij kiest de volgende specialist</td></tr>
+      <tr><td>Context</td><td>De subagent werkt in een eigen context en geeft een resultaat terug</td><td>Jij geeft het resultaat door en bewaart de voortgang in state</td></tr>
+      <tr><td>Wie houdt het overzicht?</td><td>De orchestrator, met de state uit Lab 3</td><td>Jij, met de state uit Lab 3 als geheugen</td></tr>
+      <tr><td>In VS Code</td><td>Copilot gebruikt zijn ingebouwde delegatie; andere harnesses kunnen andere tools vragen</td><td>Werkt ook zonder subagent-ondersteuning</td></tr>
+    </tbody>
+  </table>
+  <p>Twee momenten blijven bewust bij de mens: het plan goedkeuren voordat er gebouwd wordt, en de pull request beoordelen en mergen.</p>
+</section>
+
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok">
+    <li>De starter-app <strong>Mijn Declaratie</strong> staat lokaal; <code>npm test</code> slaagt.</li>
+    <li>De bestanden uit eerdere labs zijn aanwezig: <code>.github/instructions/execution-state.instructions.md</code> (Lab 3) en <code>state/acceptance-tests.md</code> (Lab 4).</li>
+    <li><strong>GitHub Issue #2</strong> in de lab-repo beschrijft de bijlagen-story met dezelfde acceptatiecriteria als in Lab 2.</li>
+    <li>De <strong>Copilot</strong>-harness is geselecteerd in de chat.</li>
+    <li>Voor de pull request: de GitHub CLI is aangemeld (<code>gh auth status</code>). Zonder <code>gh</code> stopt de factory bij een gevalideerde branch; die zet je zelf om in een PR.</li>
+    <li>Een eigen branch en een schone werkmap:</li>
+  </ul>
+  <div class="note">Wil je de agentbestanden als uitgangspunt gebruiken? <a href="downloads/starterkit-mini-lab-5.zip" download="">Download de agentkit voor Lab 5</a> en pak hem uit in de root van je oefenrepo. De voorbeelden staan in <code>starterkit/module-5/agents/</code>; vergelijk ze met de opdrachten hieronder voordat je ze naar <code>.github/agents/</code> kopieert. Overschrijf je bestaande agents niet zonder ze eerst te vergelijken.</div>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch main
+git switch -c factory/issue-2
+git status</pre></div>
+</section>
+
+<div class="note"><strong>Plan B:</strong> Zijn subagents niet beschikbaar? Gebruik de handmatige route hieronder; leg iedere overdracht vast in state.</div>
+
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Zet de gespecialiseerde agents klaar</h2></header>
+  <p>De factory bestaat uit vijf agents in <code>.github/agents/</code>. De orchestrator volgt in stap 2; hieronder de vier specialisten. Let op de <code>tools</code>: daar zit de echte scheiding van taken.</p>
+  <div class="box"><div class="lbl"><span>Structuur</span></div><pre>.github/agents/
+├── orchestrator.agent.md
+├── researcher.agent.md
+├── planner.agent.md
+├── developer.agent.md
+└── reviewer.agent.md</pre></div>
+  <table class="stack">
+    <thead><tr><th>Agent</th><th>Tools</th><th>Levert op</th></tr></thead>
+    <tbody>
+      <tr><td>Researcher</td><td><code>read</code>, <code>search</code></td><td>Analyse aan de orchestrator</td></tr>
+      <tr><td>Planner</td><td><code>read</code>, <code>search</code>, <code>edit</code></td><td><code>state/plan.md</code></td></tr>
+      <tr><td>Developer</td><td><code>read</code>, <code>search</code>, <code>edit</code>, <code>execute</code></td><td>Code, tests en commits op de branch</td></tr>
+      <tr><td>Reviewer</td><td><code>read</code>, <code>search</code>, <code>execute</code></td><td>Oordeel: GOEDGEKEURD of AFGEKEURD, met redenen</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Researcher</h3>
+  <p>Je kent hem uit Lab 1. Pas alleen de Output aan, zodat het resultaat goed terugkomt bij de orchestrator.</p>
+  <div class="box"><div class="lbl"><span>.github/agents/researcher.agent.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: Researcher
+description: Analyseert de bestaande codebase zonder iets te wijzigen
+tools: ['read', 'search']
+---
+
+## Responsibilities
+- Analyseer de bestaande architectuur.
+- Identificeer relevante bestanden.
+- Zoek bestaande implementatiepatronen.
+- Identificeer risico's.
+
+## Constraints
+- Wijzig geen bestanden.
+- Schrijf geen implementatiecode.
+
+## Output
+Geef één bericht terug met de kopjes:
+Relevant files, Existing patterns, Risks, Recommendations.</pre></div>
+
+  <h3>Planner</h3>
+  <div class="box"><div class="lbl"><span>.github/agents/planner.agent.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: Planner
+description: Maakt een implementatieplan op basis van onderzoek en acceptatiecriteria
+tools: ['read', 'search', 'edit']
+---
+
+## Responsibilities
+- Lees het onderzoek, het issue en state/acceptance-tests.md.
+- Maak een plan in kleine, toetsbare stappen.
+- Koppel elke stap aan een acceptatiecriterium.
+
+## Constraints
+- Schrijf alleen in state/plan.md.
+- Schrijf geen implementatiecode.
+
+## Output
+state/plan.md met: doel, stappen (genummerd), te wijzigen bestanden,
+tests per acceptatiecriterium, risico's en open vragen.</pre></div>
+
+  <h3>Developer</h3>
+  <div class="box"><div class="lbl"><span>.github/agents/developer.agent.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: Developer
+description: Implementeert een goedgekeurd plan, test eerst
+tools: ['read', 'search', 'edit', 'execute']
+---
+
+## Responsibilities
+- Volg state/plan.md stap voor stap.
+- Schrijf eerst tests voor elk acceptatiecriterium, daarna de code.
+- Volg de afspraken uit README.md: regels in config.js,
+  pure validatie met { geldig, fouten }.
+- Voer npm test uit tot alle tests slagen.
+- Commit op de huidige branch met een duidelijke boodschap.
+
+## Constraints
+- Wijzig state/acceptance-tests.md niet.
+- Werk niet op main en merge nooit.
+- Verwerk feedback van de Reviewer gericht; herschrijf niet alles.
+
+## Output
+Korte samenvatting: gewijzigde bestanden, testresultaat, commit-hash.</pre></div>
+
+  <h3>Reviewer</h3>
+  <div class="box"><div class="lbl"><span>.github/agents/reviewer.agent.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: Reviewer
+description: Valideert de implementatie objectief, zonder zelf te wijzigen
+tools: ['read', 'search', 'execute']
+---
+
+## Responsibilities
+- Voer npm test uit.
+- Controleer elk criterium uit state/acceptance-tests.md tegen tests en code.
+- Controleer met git diff of het plan gevolgd is en
+  of de afspraken uit README.md zijn nageleefd.
+
+## Constraints
+- Wijzig geen bestanden.
+- Baseer je oordeel op testresultaten en de diff, niet op aannames.
+
+## Output
+Eerste regel: GOEDGEKEURD of AFGEKEURD.
+Daarna per criterium: voldaan of niet, met bewijs.
+Bij AFGEKEURD: concrete, genummerde verbeterpunten voor de Developer.</pre></div>
+</section>
+
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Definieer de orchestrator</h2></header>
+  <div class="box"><div class="lbl"><span>.github/agents/orchestrator.agent.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: Orchestrator
+description: Coördineert softwareontwikkeling
+---
+
+## Workflow
+1. Delegate research to Researcher.
+2. Delegate planning to Planner.
+3. Request human approval.
+4. Delegate implementation to Developer.
+5. Delegate validation to Reviewer.
+6. If validation fails, return to Developer.
+7. Stop after three failed attempts.
+
+## Constraints
+- Never implement code yourself.
+- Persist execution state.
+- Never merge a pull request.
+
+## Details
+- Roep de agents aan als subagent, bij hun naam.
+- Volg voor de state de afspraken in
+  .github/instructions/execution-state.instructions.md.
+  Werk state/execution.json bij na elke fase; tel afkeuringen in retryCount.
+- Bij stap 3: toon een samenvatting van state/plan.md en wacht op
+  "akkoord" van de gebruiker. Ga zonder akkoord niet verder.
+- Na GOEDGEKEURD: laat de Developer de branch pushen en een pull request
+  openen met gh pr create, met een verwijzing naar het issue.
+  Lukt dat niet, stop dan met een gevalideerde branch.
+- Eindig met een rapport: wat elke agent heeft opgeleverd,
+  aantal review-rondes en de link naar de pull request.</pre></div>
+  <div class="note">Deze orchestrator heeft bewust geen <code>tools</code>-lijst: Copilot gebruikt voor delegatie zijn ingebouwde <code>task</code>-tool. "Never implement code yourself" blijft een instructie, geen harde grens. Controleer daarom in stap 5 wat de agent werkelijk deed.</div>
+</section>
+
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Configureer de delegatie</h2></header>
+  <table class="stack">
+    <thead><tr><th>Omgeving</th><th>Wat je doet</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Copilot-harness</strong> (aanbevolen)</td><td>Selecteer Copilot en vraag de hoofdagent om een afgebakende taak als subagent uit te voeren. Controleer in de chat of hij echt de juiste specialist aanriep. Laat <code>disable-model-invocation</code> weg of zet het op <code>false</code>.</td></tr>
+      <tr><td>Andere harness</td><td>Delegatie en toolnamen kunnen verschillen. Bekijk de <a href="https://code.visualstudio.com/docs/agents/run/subagents">actuele VS Code-instructies</a>; kopieer geen configuratie tussen harnesses zonder die te controleren.</td></tr>
+      <tr><td>Geen subagents beschikbaar</td><td>Volg de <a href="#handmatig">handmatige route</a>: jij voert de handoffs uit door van agent te wisselen.</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Met <code>user-invocable: false</code> verberg je een specialist uit de Agent-keuzelijst, maar hij kan nog als subagent worden aangeroepen. Doe dat pas als de factory werkt: voor de handmatige route moet je hem kunnen kiezen.</div>
+</section>
+
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Start de orchestrator</h2></header>
+  <p>Open een nieuwe chat, kies <strong>Orchestrator</strong> in de Agent-keuzelijst en geef de opdracht:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Verwerk GitHub Issue #2. Gebruik de beschikbare gespecialiseerde agents. Volg de gedefinieerde workflow, bewaak de execution state en stop zodra een gevalideerde pull request gereed is voor menselijke beoordeling.</pre></div>
+  <p>Kijk mee:</p>
+  <ul>
+    <li>Zie je in de chat de aanroepen van Researcher, Planner, Developer en Reviewer als aparte subagent-taken?</li>
+    <li>Stopt de orchestrator na het plan en wacht hij op jouw akkoord? Lees <code>state/plan.md</code> en antwoord dan <strong>akkoord</strong>.</li>
+    <li>Wordt <code>state/execution.json</code> na elke fase bijgewerkt?</li>
+    <li>Keurt de Reviewer iets af? Volg dan de ronde terug naar de Developer.</li>
+  </ul>
+  <p><strong>Verwacht resultaat:</strong> iedere agent levert een eigen bijdrage aan het softwareontwikkelproces.</p>
+</section>
+
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Controleer wie wat heeft gedaan</h2></header>
+  <div class="box"><div class="lbl"><span>Terminal (macOS, Linux of Git Bash)</span><button class="cp" type="button">Kopieer</button></div><pre>cat state/execution.json
+git log --oneline main..HEAD
+npm test
+gh pr view --web</pre></div>
+  <div class="box"><div class="lbl"><span>PowerShell op Windows</span><button class="cp" type="button">Kopieer</button></div><pre>Get-Content state/execution.json
+git log --oneline main..HEAD
+npm test
+gh pr view --web</pre></div>
+  <p>Vul in:</p>
+  <table class="stack">
+    <thead><tr><th>Agent</th><th>Wat leverde hij op?</th><th>Bleef hij binnen zijn rol?</th></tr></thead>
+    <tbody>
+      <tr><td>Orchestrator</td><td></td><td></td></tr>
+      <tr><td>Researcher</td><td></td><td></td></tr>
+      <tr><td>Planner</td><td></td><td></td></tr>
+      <tr><td>Developer</td><td></td><td></td></tr>
+      <tr><td>Reviewer</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Bespreek kort:</strong> heeft de orchestrator ergens zelf code geschreven? Wat zegt dat over het verschil tussen een afspraak in tekst en een grens in <code>tools</code>? En wie in jullie team zou het plan moeten goedkeuren?</p>
+</section>
+
+<section class="lesson">
+  <h2>Leermoment</h2>
+  <p>Een orchestrator coördineert het werk in plaats van alle taken zelf uit te voeren.</p>
+  <p class="small">De Markdown-instructies beschrijven de workflow; voor automatische delegatie zijn daadwerkelijk ondersteunde subagenttools nodig. Anders voer je de handoffs handmatig uit.</p>
+</section>
+
+<section class="step" id="handmatig">
+  <header><div class="num">H</div><h2>Handmatige route: jij bent de orchestrator</h2></header>
+  <p>Geen subagents beschikbaar, of wil je elke overdracht zien? Doe de handoffs zelf. De map <code>state</code> is het geheugen tussen de agents. Open per stap een nieuwe chat en kies de agent in de keuzelijst.</p>
+  <table class="stack">
+    <thead><tr><th>Stap</th><th>Agent</th><th>Prompt</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Researcher</td><td>Analyseer wat er nodig is voor GitHub Issue #2. Geef je analyse terug.</td></tr>
+      <tr><td>2</td><td>Developer of Agent</td><td>Sla deze analyse op in state/research.md en werk de state bij. (Plak de analyse; de Researcher kan zelf niet schrijven.)</td></tr>
+      <tr><td>3</td><td>Planner</td><td>Maak een plan voor Issue #2 op basis van state/research.md en state/acceptance-tests.md. Werk de state bij.</td></tr>
+      <tr><td>4</td><td>Jij</td><td>Lees state/plan.md. Akkoord? Ga door. Anders: vraag de Planner om aanpassingen.</td></tr>
+      <tr><td>5</td><td>Developer</td><td>Implementeer state/plan.md. Werk de state bij.</td></tr>
+      <tr><td>6</td><td>Reviewer</td><td>Valideer de implementatie van Issue #2.</td></tr>
+      <tr><td>7</td><td>Developer</td><td>Bij AFGEKEURD: verwerk deze review (plak de punten). Verhoog retryCount. Daarna terug naar stap 6, maximaal drie keer.</td></tr>
+    </tbody>
+  </table>
+  <p>Merk het verschil: nu ben jíj degene die onthoudt waar het proces staat, plakt wat de ene agent aan de andere moet doorgeven en bewaakt het aantal pogingen. Precies dat werk neemt een orchestrator over.</p>
+</section>
+
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Orchestrator doet alles zelf</td><td>Controleer de harness (Copilot). Noem de agents expliciet: "Roep de Researcher aan als subagent." Lukt het niet, volg de handmatige route.</td></tr>
+      <tr><td>Subagent wordt niet gevonden</td><td>Klopt de <code>name</code> exact, inclusief hoofdletters? Staat <code>disable-model-invocation</code> op <code>true</code>? Verwijder die instelling of zet haar op <code>false</code>.</td></tr>
+      <tr><td>Geen pauze voor goedkeuring</td><td>Stop de agent. Maak de regel strenger: "Stop na de planning en vraag expliciet om akkoord."</td></tr>
+      <tr><td>Eindeloze review-lus</td><td>Kijk naar <code>retryCount</code> in de state. Stop en controleer of de review-eisen tegenstrijdig zijn.</td></tr>
+      <tr><td>Pull request wordt niet aangemaakt</td><td>Is <code>gh</code> aangemeld? Anders: push de branch zelf en open de PR op GitHub.</td></tr>
+      <tr><td>Agents overschrijven elkaars state</td><td>Laat alleen de orchestrator <code>execution.json</code> bijwerken; specialisten leveren alleen hun eigen artifact.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>Researcher, Planner, Developer en Reviewer leveren hun afgesproken artefact of oordeel op.</li>
+    <li>De orchestrator stopt voor menselijke goedkeuring van state/plan.md.</li>
+    <li>Een afkeuring gaat als gerichte feedback terug naar de Developer en retryCount blijft begrensd.</li>
+    <li>Na goedkeuring bestaat een gevalideerde branch of pull request en is de execution state consistent.</li>
+  </ul>
+  <p>Gebruik deze criteria als eindcheck.</p>
+</section>
+<!-- labnav:bottom:start -->
+<nav class="pager" aria-label="Vorige en volgende lab"><a class="prev" href="04%20-%20Mini-lab%20Self-correcting%20Agent.html" rel="prev"><small>← Vorige lab</small><strong>4. Self-correcting Agent</strong></a><a class="next" href="06%20-%20Mini-lab%20Break%20Your%20Agent.html" rel="next"><small>Volgende lab →</small><strong>6. Break Your Agent</strong></a></nav>
+<!-- labnav:bottom:end -->
+</main>
+</div>
+</div>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+
+
+</body></html>

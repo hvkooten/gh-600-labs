@@ -1,0 +1,16 @@
+/* Lab-versie van MijnDeclaraties: melding bovenaan. Wordt niet overschreven door het kopieerscript. */
+.lab-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px max(24px, calc((100vw - 1180px) / 2));
+  background: #fff6db;
+  border-bottom: 1px solid #f0d78a;
+  color: #4a3b00;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lab-banner b { font-weight: 700; }
+.lab-banner span { flex: 1 1 320px; }
+.lab-banner a { color: #4a3b00; font-weight: 700; white-space: nowrap; }

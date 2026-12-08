@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-lab 3: Persistent Memory</title>
+<meta name="claude:search" content="Lab-handout voor een GitHub Copilot-training: cursisten geven een agent in VS Code extern geheugen, voortbouwend op een User Story uit Azure DevOps, met een state-bestand in JSON, zodat hij in een nieuwe chatsessie verder kan waar hij gebleven was. Stap voor stap: execution.json aanmaken, voortgang laten opslaan, nieuwe sessie starten en laten hervatten. Rustig ingedeelde werkinstructie met kopieerbare code en prompts.">
+<script>
+try {
+  const theme = localStorage.getItem('gh600-mini-lab-3-theme');
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  else if (theme !== null) console.warn('Onbekende thema-instelling:', theme);
+} catch (error) {
+  console.warn('Thema-instelling kon niet worden gelezen:', error);
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: stroomschema sessie 1 → state-bestanden → sessie 2
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- labnav:top:start -->
+<style>
+.labbar{border-bottom:1px solid var(--line);background:var(--pan)}
+.labnav{display:flex;align-items:center;gap:6px;padding:10px 0;white-space:nowrap}
+.labnav .home{flex:none;font-weight:700;font-size:14px;color:var(--mut);margin-inline-end:8px}
+.labnav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.labnav a b{color:var(--acc)}
+.labnav a:hover,.labnav a:focus-visible{border-color:var(--acc);outline:none}
+.labnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+.labnav a[aria-current=page] b{color:#fff}
+@media(min-width:900px){.labnav.wrap{max-width:1240px;flex-wrap:wrap;justify-content:center}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 0}
+.pager a{display:block;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.pager a:hover,.pager a:focus-visible{border-color:var(--acc);outline:none}
+.pager small{display:block;color:var(--mut);font-size:14px}
+.pager strong{display:block;font-size:17px;margin-top:2px}
+.pager .next{grid-column:2;text-align:end}
+@media(max-width:600px){.pager{grid-template-columns:1fr}.pager .next{grid-column:1}}
+</style>
+<div class="labbar"><nav class="wrap labnav scroll" aria-label="Mini-labs"><span class="home">GH-600 mini-labs</span><a href="01%20-%20Mini-lab%20Custom%20Agent.html"><b>1</b>Custom Agent</a><a href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html"><b>2</b>Azure DevOps MCP</a><a href="03%20-%20Mini-lab%20Persistent%20Memory.html" aria-current="page"><b>3</b>Persistent Memory</a><a href="04%20-%20Mini-lab%20Self-correcting%20Agent.html"><b>4</b>Self-correcting</a><a href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html"><b>5</b>Software Factory</a><a href="06%20-%20Mini-lab%20Break%20Your%20Agent.html"><b>6</b>Break Your Agent</a><a href="07%20-%20Mini-lab%20Spec-Driven%20Development.html"><b>7</b>Spec-Driven (bonus)</a><a href="oefenexamen.html"><b>E</b>Oefenexamen</a></nav></div>
+<script>{const n=document.querySelector(".labnav"),c=n.querySelector("[aria-current]");n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2}</script>
+<!-- labnav:top:end -->
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.theme-control{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:16px;font-size:14px;font-weight:600}
+.theme-control select{font:inherit;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px}
+.theme-control select:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.download-card{background:var(--pan);border:2px solid var(--acc);border-radius:14px;margin:24px 0 0;padding:20px}
+.download-card h2{font-size:21px}.download-card p{margin:8px 0 0;font-size:15px}
+.download-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.download-actions a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.download-actions .download-button{background:var(--acc);color:light-dark(#fff,#171513);border-radius:8px;padding:10px 16px;text-decoration:none}
+.download-actions .install-link{color:var(--ink);padding:10px 4px}
+.download-actions a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .gap{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:2 5;fill:none}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.lab-layout{max-width:1140px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,860px);gap:28px;align-items:start}
+.lab-content .wrap{padding-inline:0}
+.tocbar{position:sticky;top:16px;margin-top:clamp(28px,5vw,56px);max-height:calc(100vh - 32px);overflow-y:auto}
+.tocbar details{margin:0;background:var(--pan)}
+.tocbar summary{padding:12px 0}
+.toc{display:grid;gap:6px;padding:0 0 14px}
+.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(max-width:800px){.lab-layout{display:block}.tocbar{position:static;max-height:none;margin-top:16px}.toc{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+</style>
+<div class="lab-layout">
+<aside class="tocbar" aria-label="Inhoud van dit lab">
+  <details open="">
+    <summary>Inhoud van dit lab</summary>
+    <nav class="toc" aria-label="Stappen">
+      <a href="#waarom">Waarom state?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 State-regels</a><a href="#stap-2">2 Opslaan</a><a href="#stap-3">3 Nieuwe sessie</a><a href="#stap-4">4 Hervatten</a><a href="#stap-5">5 Controleer</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Trainersnotities.md#mini-lab-3-persistent-memory">Trainer</a>
+    </nav>
+  </details>
+</aside>
+<div class="lab-content">
+<header class="wrap hero">
+  <div class="theme-control"><label for="theme">Weergave</label><select id="theme"><option value="system">Systeem</option><option value="light">Licht</option><option value="dark">Donker</option></select></div>
+  <p class="kicker">Module 3 — Memory, State &amp; Execution</p>
+  <h1>Mini-lab 3: geef je agent een persistent geheugen</h1>
+  <div class="meta"><span>15 minuten</span><span>Persistence</span><span>State</span><span>Context engineering</span></div>
+  <p class="goal"><strong>Doel:</strong> laat een agent verder werken nadat een nieuwe chatsessie is gestart, zonder de oorspronkelijke chatgeschiedenis. Je bouwt door op <strong>Lab 2</strong>: dezelfde User Story, dezelfde MCP-server en dezelfde Agent Skill.</p>
+  <section class="download-card" aria-label="Starter-app">
+    <h2>Starter-app: Mijn Declaratie</h2>
+    <p>Begin je opnieuw? Download de oefenapp en volg de installatie.</p>
+    <div class="download-actions"><span>Starter-app lokaal niet beschikbaar; zie SITE-LOCAL-CHANGES.md.</span> <a class="install-link" href="01%20-%20Mini-lab%20Custom%20Agent.html#vooraf">Bekijk de installatie</a></div>
+    <p><strong>Al begonnen?</strong> Gebruik je bestaande oefenrepo en pak de app niet opnieuw uit over je werk. De download bevat geen bestanden uit eerdere labs.</p>
+  </section>
+  <div class="flow" role="img" aria-label="Sessie 1 schrijft voortgang naar state-bestanden; sessie 2 heeft geen chatgeschiedenis maar leest de state en gaat verder">
+    <svg viewBox="0 0 800 150">
+      <path class="ln" d="M200 70H300M500 70H600"></path>
+      <path class="gap" d="M110 125Q400 150 690 125"></path>
+      <text class="s" x="400" y="146" text-anchor="middle">chatgeschiedenis gaat niet mee</text>
+      <g><rect class="n" x="10" y="30" width="190" height="80" rx="12"></rect><rect class="a" x="10" y="30" width="6" height="80" rx="3"></rect><text x="30" y="65">Sessie 1</text><text class="s" x="30" y="87">Story via MCP · schrijft state</text></g>
+      <g><rect class="st" x="300" y="20" width="200" height="100" rx="12"></rect><text class="w" x="320" y="55">State</text><text class="ws" x="320" y="78">execution.json</text><text class="ws" x="320" y="98">requirements.md</text></g>
+      <g><rect class="n" x="600" y="30" width="190" height="80" rx="12"></rect><rect class="a" x="600" y="30" width="6" height="80" rx="3"></rect><text x="620" y="65">Sessie 2</text><text class="s" x="620" y="87">Leest state · gaat plannen</text></g>
+    </svg>
+    <div class="flowm"><div><b>Sessie 1</b>Story via MCP · schrijft state</div><i>↓</i><div class="k"><b>State</b>execution.json · requirements.md</div><i>↓</i><div><b>Sessie 2</b>Leest state · gaat plannen</div></div>
+  </div>
+</header>
+
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}
+</style>
+<main class="wrap">
+
+<section class="step" id="waarom">
+  <header><div class="num">i</div><h2>Eerst: waarom state?</h2></header>
+  <p>Een agent onthoudt alleen wat in de huidige chat staat. Sluit je de chat, of wordt het gesprek te lang voor het contextvenster, dan is die kennis weg. Werk dat uit meerdere stappen bestaat, zoals onderzoek, plannen, bouwen, testen en reviewen, past zelden in één sessie.</p>
+  <p>Daarom bewaar je buiten de chat twee soorten informatie:</p>
+  <ul>
+    <li><strong>Memory:</strong> wat de agent <em>weet</em>. Bevindingen, beslissingen en requirements.</li>
+    <li><strong>State:</strong> waar het <em>proces</em> staat. Welke fase bezig is, wat af is, wat nog moet en hoe vaak iets opnieuw is geprobeerd.</li>
+  </ul>
+  <p>Met beide kan een nieuwe sessie precies verder waar de vorige ophield. Dat is <strong>context engineering</strong>: je bepaalt zelf welke informatie de agent bij de start krijgt, in plaats van te hopen dat de chatgeschiedenis er nog is.</p>
+  <table class="stack">
+    <thead><tr><th></th><th>Memory</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>Bevat</td><td>Kennis: conventies, beslissingen, bevindingen</td><td>Procesvoortgang: fase, afgerond, open, pogingen</td></tr>
+      <tr><td>Verandert</td><td>Langzaam, groeit aan</td><td>Bij elke stap</td></tr>
+      <tr><td>In dit lab</td><td><code>state/requirements.md</code></td><td><code>state/execution.json</code></td></tr>
+      <tr><td>Bron van waarheid</td><td colspan="2">De User Story in Azure DevOps. Memory en state zijn afgeleid werk.</td></tr>
+      <tr><td>Vorm</td><td>Vrije tekst, Markdown</td><td>Gestructureerd, bijvoorbeeld JSON</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok">
+    <li>Je hebt <strong>Lab 2</strong> afgerond en werkt in dezelfde workspace. Daar staan al <code>.vscode/mcp.json</code> (server <code>ado-remote-mcp</code>) en <code>.github/skills/user-story-to-requirements/SKILL.md</code>.</li>
+    <li>Je hebt het <strong>work item-ID</strong> van je User Story "Bijlagen toevoegen aan declaratie" bij de hand (bijvoorbeeld <code>142</code>).</li>
+    <li>Je werkt met de standaard <strong>Agent</strong>: die kan lokale bestanden schrijven. De Researcher uit Module 1 kan dat niet. De MCP-server mag read-only blijven: de agent leest alleen uit Azure DevOps.</li>
+    <li>Controleer onder <strong>Open Customizations › Tools</strong> dat <code>ado-remote-mcp</code> aan staat.</li>
+    <li>Een eigen branch met de bestanden uit Lab 2 en een schone werkmap:</li>
+  </ul>
+  <p>Controleer eerst met <code>git status</code> of je nog wijzigingen uit Lab 2 hebt. Commit de bestanden die je wilt bewaren op je huidige branch voordat je verdergaat. Controleer daarbij dat er geen geheimen of persoonsgegevens in staan.</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git switch -c lab-memory
+git status</pre></div>
+</section>
+
+<div class="note"><strong>Plan B:</strong> Kan de Azure DevOps-story niet opnieuw worden opgehaald? Volg voor de nieuwe sessie de lokale fallback in <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Fallbacks.md#lab-3-geen-azure-devops-verbinding-in-de-nieuwe-sessie">Fallbacks</a>.</div>
+
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Leg de state-afspraken vast</h2></header>
+  <p>Je maakt de state niet zelf aan. Je legt alleen vast <em>hoe</em> de state eruitziet en wanneer hij bijgewerkt wordt. De agent maakt het bestand daarna zelf. Maak het instructiebestand <code>.github/instructions/execution-state.instructions.md</code>:</p>
+  <div class="box"><div class="lbl"><span>.github/instructions/execution-state.instructions.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+description: Afspraken voor procesvoortgang (state) bij het uitwerken van User Stories
+applyTo: "**"
+---
+
+# Execution state
+
+Houd de voortgang van elk issue bij in `state/execution.json`.
+
+## Regels
+- Bestaat `state/execution.json` niet, maak het dan aan met het schema hieronder.
+  Vul `issueId` met het ID van de User Story uit Azure DevOps.
+- Lees bij de start van elke sessie eerst `state/execution.json`
+  en de bestanden in `artifacts`.
+- Werk na elke afgeronde fase de state bij: zet de fase in `completed`,
+  haal hem uit `pending`, zet `phase` op de eerste fase in `pending`
+  en voeg nieuwe bestanden toe aan `artifacts`.
+- Mislukt een fase, verhoog dan `retryCount`. Stop na 3 pogingen en meld het.
+- Voeg geen velden toe en verwijder geen velden.
+- Sla resultaten van een fase op in `state/`, bijvoorbeeld
+  `state/requirements.md` of `state/plan.md`.
+
+## Schema
+```json
+{
+  "issueId": 0,
+  "source": "azure-devops",
+  "phase": "research",
+  "completed": [],
+  "pending": ["research", "planning", "implementation", "testing", "review"],
+  "artifacts": [],
+  "retryCount": 0
+}
+```</pre></div>
+  <table class="stack">
+    <thead><tr><th>Veld</th><th>Betekenis</th></tr></thead>
+    <tbody>
+      <tr><td><code>issueId</code></td><td>Het ID van de User Story in Azure DevOps: de koppeling met Lab 2.</td></tr>
+      <tr><td><code>source</code></td><td>Waar het oorspronkelijke werk staat. De story blijft in Azure DevOps de bron van waarheid.</td></tr>
+      <tr><td><code>phase</code></td><td>De fase waar de agent nu in zit.</td></tr>
+      <tr><td><code>completed</code></td><td>Afgeronde fasen.</td></tr>
+      <tr><td><code>pending</code></td><td>Fasen die nog moeten, in volgorde. De eerste is de volgende stap.</td></tr>
+      <tr><td><code>artifacts</code></td><td>Bestanden die de agent heeft gemaakt en die bij deze state horen.</td></tr>
+      <tr><td><code>retryCount</code></td><td>Hoe vaak een fase opnieuw is geprobeerd. Handig om eindeloze lussen te herkennen.</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Zo werkt het ook in de praktijk: je legt het schema en de regels één keer vast, en de agent maakt en onderhoudt de state per issue. Vergelijk het met Module 1: de <strong>rol</strong> staat in de custom agent, de <strong>regels voor de state</strong> staan in de instructies. In grotere opstellingen neemt soms de harness of een orchestrator het bijhouden over.</div>
+</section>
+
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Laat de agent bevindingen en voortgang opslaan</h2></header>
+  <p>Kies de standaard <strong>Agent</strong> in de Agent-keuzelijst. Er bestaat nog geen <code>state/execution.json</code>: de agent moet het zelf aanmaken volgens je afspraken. In de onderzoeksfase haalt hij de story op via de MCP-server en werkt hem uit met de skill uit Lab 2. Vervang <code>142</code> door jouw ID.</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Haal User Story 142 op uit Azure DevOps en werk hem uit tot requirements en acceptatiecriteria. Sla de onderzoeksresultaten op in state/requirements.md. Houd de voortgang bij volgens de afspraken voor execution state: registreer welke stappen zijn afgerond en welke stap hierna uitgevoerd moet worden.</pre></div>
+  <p>Kijk mee: roept de agent <code>wit_work_item</code> aan, laadt hij de skill <code>user-story-to-requirements</code>, en maakt hij <code>state/execution.json</code> aan? Open daarna beide bestanden en controleer of ze kloppen. Bij de verwijzingen (references) in het chatantwoord zie je of je instructiebestand is gebruikt.</p>
+  <details><summary>Zo hoort execution.json er ongeveer uit te zien</summary>
+    <p class="sample">Voorbeeld; de exacte inhoud kan bij jou afwijken.</p>
+    <div class="box"><div class="lbl"><span>state/execution.json</span></div><pre>{
+  "issueId": 142,
+  "source": "azure-devops",
+  "phase": "planning",
+  "completed": ["research"],
+  "pending": ["planning", "implementation", "testing", "review"],
+  "artifacts": ["state/requirements.md"],
+  "retryCount": 0
+}</pre></div>
+  </details>
+  <div class="note">Is <code>research</code> nog niet naar <code>completed</code> verplaatst, of ontbreekt <code>state/requirements.md</code> in <code>artifacts</code>? Corrigeer het nu, met de hand of via de agent. Sessie 2 vertrouwt volledig op dit bestand.</div>
+  <h3>State vastleggen voor overdracht</h3>
+  <p>Een nieuwe chat in dezelfde lokale werkmap kan opgeslagen bestanden ook zonder commit lezen. Werkt de volgende agent vanuit GitHub of een andere kloon, dan moet je de state eerst committen en naar de juiste branch pushen. Controleer vóór het delen dat de bestanden geen geheimen of persoonsgegevens bevatten.</p>
+  <div class="box"><div class="lbl"><span>Terminal in je oefenrepo</span><button class="cp" type="button">Kopieer</button></div><pre>git status
+git add .github/instructions/execution-state.instructions.md state/
+git diff --cached</pre></div>
+  <p>Controleer ook of er geen andere bestanden klaarstaan die je niet wilt committen. Maak pas daarna de commit:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git commit -m "Onderzoek en execution state vastgelegd"</pre></div>
+  <p>Moet de state naar GitHub? Push dan je huidige branch met <code>git push -u origin HEAD</code> en laat de agent diezelfde branch gebruiken. Een commit op deze branch verschijnt niet vanzelf op <code>main</code>.</p>
+</section>
+
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Open een volledig nieuwe chatsessie</h2></header>
+  <ol>
+    <li>Klik in de Chat-weergave op <strong>New Chat</strong> (het plusteken).</li>
+    <li>Controleer dat de chat leeg is: geen eerdere berichten en geen bijgevoegde bestanden.</li>
+    <li>Kies opnieuw de standaard <strong>Agent</strong>.</li>
+  </ol>
+  <p>De agent weet nu niets meer van sessie 1, ook niet welke User Story het was. Het enige wat overblijft, staat in de map <code>state</code>.</p>
+</section>
+
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Laat de agent hervatten</h2></header>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Lees state/execution.json en de bijbehorende artifacts. Bepaal waar het proces is gebleven en ga verder met de eerstvolgende openstaande taak.</pre></div>
+  <p>Let op:</p>
+  <ul>
+    <li>Leest de agent eerst <code>execution.json</code> en daarna <code>requirements.md</code>?</li>
+    <li>Kiest hij de juiste volgende fase (<code>planning</code>), en niet opnieuw onderzoek?</li>
+    <li>Bouwt het plan voort op de FR's en acceptatiecriteria uit <code>requirements.md</code>?</li>
+    <li>Haalt hij de story opnieuw op via MCP? Dat mag als controle, maar is niet nodig: de requirements staan al in de state.</li>
+  </ul>
+  <p><strong>Verwacht resultaat:</strong> de agent kan verder zonder de volledige oorspronkelijke chatgeschiedenis.</p>
+</section>
+
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Controleer de nieuwe state</h2></header>
+  <p>Vraag de agent om aan het eind van de fase de state bij te werken, als hij dat niet zelf deed. Bekijk daarna wat er veranderd is:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git status
+git diff -- state/</pre></div>
+  <p>Nieuwe, nog niet gevolgde bestanden zie je in <code>git status</code>, maar niet in <code>git diff</code>. Open die bestanden om hun inhoud te controleren.</p>
+  <p>Je verwacht dat <code>planning</code> nu bij <code>completed</code> staat, dat er een nieuw artifact is (bijvoorbeeld <code>state/plan.md</code>) en dat <code>implementation</code> de volgende stap is.</p>
+  <p><strong>Voor Lab 4 of een andere agent:</strong> controleer de bijgewerkte state op gevoelige gegevens en commit de nieuwe wijzigingen op je huidige branch. Heb je de instructies nog niet gecommit, dan neem je die ook mee:</p>
+  <div class="box"><div class="lbl"><span>Terminal in je oefenrepo</span><button class="cp" type="button">Kopieer</button></div><pre>git add .github/instructions/execution-state.instructions.md state/
+git diff --cached</pre></div>
+  <p>Controleer wat er klaarstaat voordat je commit. Is er niets veranderd sinds de vorige commit, dan is een nieuwe commit niet nodig. Maak anders de commit:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git commit -m "Planning en execution state vastgelegd"
+git status</pre></div>
+  <p>Maak de branch voor Lab 4 vanuit deze commit; als je teruggaat naar <code>main</code>, moet je de wijzigingen eerst via een merge of pull request naar die branch brengen. Voor een andere kloon of cloudagent moet je de branch ook pushen.</p>
+  <p><strong>Bespreek kort:</strong> hoort de map <code>state</code> in git? Wat gebeurt er als twee collega's tegelijk aan hetzelfde issue werken? En zou je de voortgang ook als comment op de User Story willen zetten? Denk terug aan stap 6 van Lab 2: daarvoor moet de read-only header eraf.</p>
+</section>
+
+<section class="lesson">
+  <h2>Leermoment</h2>
+  <p>Memory bevat kennis; state bevat procesvoortgang. Een JSON-bestand is een eenvoudige vorm van externe persistentie: wat buiten de chat staat, overleeft de chat.</p>
+</section>
+
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Agent maakt geen bestanden aan</td><td>Je zit waarschijnlijk nog in de Researcher of in Ask. Kies de standaard Agent.</td></tr>
+      <tr><td>Agent begint in sessie 2 opnieuw met onderzoek</td><td>Staat <code>research</code> in <code>completed</code>? Is <code>phase</code> bijgewerkt? Corrigeer de state en probeer opnieuw.</td></tr>
+      <tr><td>Agent maakt <code>execution.json</code> niet aan</td><td>Staat het instructiebestand in <code>.github/instructions/</code> en eindigt het op <code>.instructions.md</code>? Controleer de references in het antwoord, of voeg het bestand met <code>#</code> toe aan je prompt.</td></tr>
+      <tr><td>Agent kan de story niet ophalen</td><td>Staat <code>ado-remote-mcp</code> aan en ben je aangemeld? Zie Problemen oplossen in Lab 2.</td></tr>
+      <tr><td>Agent negeert <code>requirements.md</code></td><td>Staat het bestand in <code>artifacts</code>? Noem het anders expliciet in je prompt.</td></tr>
+      <tr><td>JSON is kapot na een update</td><td>VS Code markeert de fout. Laat de agent het bestand valideren, of herstel het met <code>git restore state/execution.json</code>.</td></tr>
+      <tr><td>Agent herschrijft de hele structuur</td><td>Vraag om alleen de bestaande velden bij te werken en geen velden toe te voegen of te verwijderen.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>execution.json volgt exact het afgesproken schema en verwijst naar bestaande artifacts.</li>
+    <li>Een volledig nieuwe chat kiest planning als volgende fase zonder opnieuw bij research te beginnen.</li>
+    <li>Na hervatten zijn completed, pending, phase en artifacts onderling consistent.</li>
+    <li>Je kunt uitleggen welke informatie memory is en welke state.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
+<!-- labnav:bottom:start -->
+<nav class="pager" aria-label="Vorige en volgende lab"><a class="prev" href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html" rel="prev"><small>← Vorige lab</small><strong>2. Azure DevOps MCP</strong></a><a class="next" href="04%20-%20Mini-lab%20Self-correcting%20Agent.html" rel="next"><small>Volgende lab →</small><strong>4. Self-correcting Agent</strong></a></nav>
+<!-- labnav:bottom:end -->
+</main>
+</div>
+</div>
+
+<script>
+{
+  const theme = document.querySelector('#theme');
+  theme.value = document.documentElement.dataset.theme || 'system';
+  theme.addEventListener('change', () => {
+    if (theme.value === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme.value;
+    try {
+      if (theme.value === 'system') localStorage.removeItem('gh600-mini-lab-3-theme');
+      else localStorage.setItem('gh600-mini-lab-3-theme', theme.value);
+    } catch (error) {
+      console.warn('Thema-instelling kon niet worden opgeslagen:', error);
+    }
+  });
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+
+
+</body></html>

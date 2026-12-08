@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-lab 2: Azure DevOps MCP</title>
+<meta name="claude:search" content="Lab-handout voor een GitHub Copilot-training: cursisten verbinden een Copilot-agent in VS Code via de remote Azure DevOps MCP-server met hun Azure DevOps-organisatie. Stap voor stap: User Story aanmaken, mcp.json configureren, verbinding testen, requirements laten afleiden met een Agent Skill en autorisatie verkennen. Rustig ingedeelde werkinstructie met kopieerbare code en prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: stroomschema Azure DevOps → MCP-server → Copilot-agent → requirements
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- labnav:top:start -->
+<style>
+.labbar{border-bottom:1px solid var(--line);background:var(--pan)}
+.labnav{display:flex;align-items:center;gap:6px;padding:10px 0;white-space:nowrap}
+.labnav .home{flex:none;font-weight:700;font-size:14px;color:var(--mut);margin-inline-end:8px}
+.labnav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.labnav a b{color:var(--acc)}
+.labnav a:hover,.labnav a:focus-visible{border-color:var(--acc);outline:none}
+.labnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+.labnav a[aria-current=page] b{color:#fff}
+@media(min-width:900px){.labnav.wrap{max-width:1240px;flex-wrap:wrap;justify-content:center}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 0}
+.pager a{display:block;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.pager a:hover,.pager a:focus-visible{border-color:var(--acc);outline:none}
+.pager small{display:block;color:var(--mut);font-size:14px}
+.pager strong{display:block;font-size:17px;margin-top:2px}
+.pager .next{grid-column:2;text-align:end}
+@media(max-width:600px){.pager{grid-template-columns:1fr}.pager .next{grid-column:1}}
+</style>
+<div class="labbar"><nav class="wrap labnav scroll" aria-label="Mini-labs"><span class="home">GH-600 mini-labs</span><a href="01%20-%20Mini-lab%20Custom%20Agent.html"><b>1</b>Custom Agent</a><a href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html" aria-current="page"><b>2</b>Azure DevOps MCP</a><a href="03%20-%20Mini-lab%20Persistent%20Memory.html"><b>3</b>Persistent Memory</a><a href="04%20-%20Mini-lab%20Self-correcting%20Agent.html"><b>4</b>Self-correcting</a><a href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html"><b>5</b>Software Factory</a><a href="06%20-%20Mini-lab%20Break%20Your%20Agent.html"><b>6</b>Break Your Agent</a><a href="07%20-%20Mini-lab%20Spec-Driven%20Development.html"><b>7</b>Spec-Driven (bonus)</a><a href="oefenexamen.html"><b>E</b>Oefenexamen</a></nav></div>
+<script>{const n=document.querySelector(".labnav"),c=n.querySelector("[aria-current]");n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2}</script>
+<!-- labnav:top:end -->
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.lab-layout{max-width:1140px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,860px);gap:28px;align-items:start}
+.lab-content .wrap{padding-inline:0}
+.tocbar{position:sticky;top:16px;margin-top:clamp(28px,5vw,56px);max-height:calc(100vh - 32px);overflow-y:auto}
+.tocbar details{margin:0;background:var(--pan)}
+.tocbar summary{padding:12px 0}
+.toc{display:grid;gap:6px;padding:0 0 14px}
+.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(max-width:800px){.lab-layout{display:block}.tocbar{position:static;max-height:none;margin-top:16px}.toc{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+</style>
+<div class="lab-layout">
+<aside class="tocbar" aria-label="Inhoud van dit lab">
+  <details open="">
+    <summary>Inhoud van dit lab</summary>
+    <nav class="toc" aria-label="Stappen">
+      <a href="#vooraf">Vooraf</a><a href="#stap-1">1 User Story</a><a href="#stap-2">2 MCP-server</a><a href="#stap-3">3 Test</a><a href="#stap-4">4 Analyse</a><a href="#stap-5">5 Agent Skill</a><a href="#stap-6">6 Autorisatie</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Trainersnotities.md#mini-lab-2-azure-devops-mcp">Trainer</a>
+    </nav>
+  </details>
+</aside>
+<div class="lab-content">
+<header class="wrap hero">
+  <p class="kicker">Module 2 — Tools &amp; Environment</p>
+  <h1>Mini-lab 2: verbind je agent met Azure DevOps</h1>
+  <div class="meta"><span>20 minuten</span><span>MCP</span><span>Tools</span><span>Agent Skills</span><span>Authorization</span></div>
+  <p class="goal"><strong>Doel:</strong> laat een agent zelfstandig een User Story ophalen, analyseren en vertalen naar technische requirements en acceptatiecriteria.</p>
+  <div class="flow" role="img" aria-label="Stroom: Azure DevOps User Story, via MCP-server tools, naar Copilot agent, levert requirements en acceptance criteria">
+    <svg viewBox="0 0 800 120">
+      <path class="ln" d="M180 60H220M380 60H420M580 60H620"></path>
+      <g><rect class="n" x="10" y="20" width="170" height="80" rx="12"></rect><rect class="a" x="10" y="20" width="6" height="80" rx="3"></rect><text x="30" y="55">Azure DevOps</text><text class="s" x="30" y="77">User Story</text></g>
+      <g><rect class="n" x="220" y="20" width="160" height="80" rx="12"></rect><rect class="a" x="220" y="20" width="6" height="80" rx="3"></rect><text x="240" y="55">MCP-server</text><text class="s" x="240" y="77">Tools</text></g>
+      <g><rect class="n" x="420" y="20" width="160" height="80" rx="12"></rect><rect class="a" x="420" y="20" width="6" height="80" rx="3"></rect><text x="440" y="55">Copilot</text><text class="s" x="440" y="77">Agent</text></g>
+      <g><rect class="n" x="620" y="20" width="170" height="80" rx="12"></rect><rect class="a" x="620" y="20" width="6" height="80" rx="3"></rect><text x="640" y="55">Requirements</text><text class="s" x="640" y="77">&amp; Acceptance Criteria</text></g>
+    </svg>
+    <div class="flowm"><div><b>Azure DevOps</b>User Story</div><i>↓</i><div><b>MCP-server</b>Tools</div><i>↓</i><div><b>Copilot</b>Agent</div><i>↓</i><div><b>Requirements</b>&amp; Acceptance Criteria</div></div>
+  </div>
+</header>
+
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+</style>
+<main class="wrap">
+
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok">
+    <li>VS Code met GitHub Copilot, aangemeld met je Copilot-licentie.</li>
+    <li>Copilot Chat staat in <strong>Agent</strong>-modus (niet Ask of Edit). De Azure DevOps MCP-server werkt alleen in agent-modus.</li>
+    <li>Je cursistaccount in de Skills4-IT-tenant (Microsoft Entra ID) heeft toegang tot organisatie <code>skills4-it-training</code> en project <code>Declaratiedesk</code>.</li>
+    <li>Een lege map of je lab-repository geopend in VS Code.</li>
+  </ul>
+  <div class="note">Werk je verder met de app uit Lab 1? Gebruik dezelfde oefenrepo. Heb je die nog niet, dan vind je de <a href="01%20-%20Mini-lab%20Custom%20Agent.html#vooraf">download en installatie bij Lab 1</a>. Voor dit lab is ook een lege map voldoende.</div>
+</section>
+
+<div class="note"><strong>Plan B:</strong> Azure DevOps is niet beschikbaar? Gebruik de offline story en route uit <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Fallbacks.md#lab-2-azure-devops-of-mcp-niet-beschikbaar">Fallbacks</a>.</div>
+
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Maak een User Story in Azure DevOps</h2></header>
+  <p>Ga naar <code>dev.azure.com/skills4-it-training</code> › project <strong>Declaratiedesk</strong> › <strong>Boards › Work items › New work item › User Story</strong>.</p>
+  <table class="stack">
+    <thead><tr><th>Veld</th><th>Waarde</th></tr></thead>
+    <tbody>
+      <tr><td>Work item type</td><td>User Story</td></tr>
+      <tr><td>Titel</td><td>[jouw initialen] Bijlagen toevoegen aan declaratie</td></tr>
+      <tr><td>Description</td><td>Als medewerker van Achmea wil ik een bonnetje toevoegen aan mijn declaratie, zodat mijn declaratie gecontroleerd kan worden.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Acceptance criteria</strong> (in het veld Acceptance Criteria):</p>
+  <ul>
+    <li>PDF, JPG en PNG worden ondersteund.</li>
+    <li>Maximale bestandsgrootte is 5 MB.</li>
+    <li>Ongeldige bestanden worden geweigerd.</li>
+    <li>De gebruiker ontvangt een duidelijke foutmelding.</li>
+  </ul>
+  <div class="note">Sla op en noteer het <strong>work item-ID</strong> (bijvoorbeeld <code>#142</code>). Dat heb je in stap 4 nodig. De initialen in de titel voorkomen dat je de story van een medecursist ophaalt.</div>
+</section>
+
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Configureer de Azure DevOps MCP-server</h2></header>
+  <p>Maak in je workspace het bestand <code>.vscode/mcp.json</code> aan:</p>
+  <div class="box"><div class="lbl"><span>.vscode/mcp.json</span><button class="cp" type="button">Kopieer</button></div><pre>{
+  "servers": {
+    "ado-remote-mcp": {
+      "url": "https://mcp.dev.azure.com/skills4-it-training",
+      "type": "http",
+      "headers": {
+        "X-MCP-Toolsets": "wit",
+        "X-MCP-Readonly": "true"
+      }
+    }
+  },
+  "inputs": []
+}</pre></div>
+  <ul>
+    <li><code>url</code> bevat alleen de organisatienaam, niet de volledige Azure DevOps-URL. In je eigen omgeving vervang je <code>skills4-it-training</code> door jouw organisatie.</li>
+    <li><code>X-MCP-Toolsets: wit</code> stelt alleen de work item-tools beschikbaar. Minder tools betekent een gerichtere agent.</li>
+    <li><code>X-MCP-Readonly: true</code> verbergt alle schrijf-tools. Die gebruik je in stap 6.</li>
+  </ul>
+  <div class="note">Microsoft adviseert de <strong>remote</strong> MCP-server boven de lokale: Azure DevOps host en update hem, en je hebt geen Node.js nodig. Voorwaarde is een organisatie die gekoppeld is aan Microsoft Entra ID; losse Microsoft-account-organisaties worden niet ondersteund.</div>
+</section>
+
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Test de verbinding</h2></header>
+  <ol>
+    <li>Open <code>mcp.json</code> en klik op <strong>Start</strong> boven de serverregel.</li>
+    <li>Meld je aan met je Microsoft Entra-cursistaccount wanneer VS Code daarom vraagt.</li>
+    <li>Voer in Copilot Chat (Agent-modus) uit:</li>
+  </ol>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Toon alle Azure DevOps-projecten waartoe ik toegang heb.</pre></div>
+  <p>Controleer daarna welke tools de agent heeft: klik in de titelbalk van de Chat-weergave op <strong>Open Customizations</strong> (of voer <strong>Chat: Open Customizations</strong> uit via het Command Palette) en open het tabblad <strong>Tools</strong>. Onder <strong>Workspace</strong> staat <code>ado-remote-mcp</code> (uit <code>.vscode/mcp.json</code>) met een schakelaar; klap de groep open om de losse tools te zien. Met de read-only work item-configuratie verwacht je deze zeven:</p>
+  <table class="stack">
+    <thead><tr><th>Tool</th><th>Wat het doet</th></tr></thead>
+    <tbody>
+      <tr><td><code>core_list_projects</code></td><td>Projecten in de organisatie tonen</td></tr>
+      <tr><td><code>core_list_project_teams</code></td><td>Teams in een project tonen</td></tr>
+      <tr><td><code>wit_work_item</code></td><td>Work item(s) lezen, met een <code>action</code> zoals <code>get</code>, <code>get_batch</code> of <code>my</code></td></tr>
+      <tr><td><code>wit_query</code></td><td>Opgeslagen queries ophalen en uitvoeren</td></tr>
+      <tr><td><code>wit_backlog</code></td><td>Backlogniveaus en hun work items lezen</td></tr>
+      <tr><td><code>search_workitem</code></td><td>Volledige tekst doorzoeken in work items</td></tr>
+      <tr><td><code>wit_work_item_attachment</code></td><td>Een bijlage van een work item downloaden</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Geen enkele tool met <code>_write</code> in de naam? Klopt: die zijn verborgen door de read-only header. Zie je er meer dan zeven, controleer dan de headers in <code>mcp.json</code>.</div>
+</section>
+
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Laat de agent de story ophalen en analyseren</h2></header>
+  <p>Vervang <code>142</code> door jouw work item-ID.</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Haal User Story 142 op uit Azure DevOps. Analyseer de story en de acceptance criteria en vertaal ze naar technische requirements voor een web-API en frontend. Benoem onduidelijkheden en ontbrekende randgevallen als open vragen.</pre></div>
+  <p>Let op wat de agent doet:</p>
+  <ul>
+    <li>Welke tool roept hij aan, en met welke parameters? Klap de tool-aanroep in de chat open.</li>
+    <li>Vraagt VS Code om bevestiging voordat de tool draait?</li>
+    <li>Komt elke requirement terug op een acceptance criterium, of verzint de agent er iets bij?</li>
+  </ul>
+</section>
+
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Maak er een herbruikbare Agent Skill van</h2></header>
+  <p>Een prompt typ je elke keer opnieuw; een Agent Skill legt de werkwijze vast in je repository. Copilot laadt de skill zelf zodra je vraag past bij de beschrijving.</p>
+  <div class="box"><div class="lbl"><span>.github/skills/user-story-to-requirements/SKILL.md</span><button class="cp" type="button">Kopieer</button></div><pre>---
+name: user-story-to-requirements
+description: Vertaalt een Azure DevOps User Story naar technische requirements en testbare acceptatiecriteria. Gebruik dit wanneer een gebruiker vraagt een user story of work item te analyseren, uit te werken of om te zetten naar requirements.
+---
+
+# User Story naar requirements
+
+1. Haal het work item op met de Azure DevOps MCP-tools (wit_work_item, action get).
+   Gebruik titel, beschrijving en het veld Acceptance Criteria.
+2. Lever de uitkomst in deze vaste opbouw:
+   - **Samenvatting**: één zin, in gewone taal.
+   - **Functionele requirements**: genummerd FR-1, FR-2, ...
+   - **Niet-functionele requirements**: NFR-1, ... (beveiliging, prestaties, toegankelijkheid).
+   - **Acceptatiecriteria**: in Given / When / Then, één per scenario,
+     inclusief de foutscenario's.
+   - **Traceerbaarheid**: tabel met elk oorspronkelijk criterium en de FR/NFR die het dekt.
+   - **Open vragen**: alles wat de story niet beslist.
+3. Verzin geen eisen die niet uit de story volgen. Zet aannames bij Open vragen.
+4. Schrijf in het Nederlands, tenzij de story in het Engels is.</pre></div>
+  <p>Open een <strong>nieuwe</strong> chat en vraag alleen:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Werk User Story 142 uit.</pre></div>
+  <p>Controleer in de chat dat de skill is geladen en dat het resultaat de vaste opbouw volgt.</p>
+  <div class="note">De mapnaam moet gelijk zijn aan <code>name</code> in de frontmatter. Verschijnt de skill niet, controleer dan in oudere VS Code-versies de instelling <code>chat.useAgentSkills</code>.</div>
+  <details><summary>Zo ziet een goed resultaat er ongeveer uit</summary>
+    <p class="sample">Voorbeelduitvoer, verkort; die van jou wijkt af.</p>
+    <p><strong>FR-1</strong> De gebruiker kan bij een declaratie één of meer bijlagen uploaden.<br><strong>FR-2</strong> Het systeem accepteert alleen PDF, JPG en PNG, gecontroleerd op bestandsinhoud (MIME-type), niet alleen op extensie.<br><strong>FR-3</strong> Bestanden groter dan 5 MB worden geweigerd, zowel in de frontend als in de API.<br><strong>NFR-1</strong> Uploads worden op malware gescand voordat ze opgeslagen worden.</p>
+    <p><strong>Given</strong> een declaratie in concept <strong>When</strong> de gebruiker een PNG van 6 MB uploadt <strong>Then</strong> wordt het bestand geweigerd en ziet de gebruiker “Dit bestand is groter dan 5 MB.”</p>
+    <p><strong>Open vragen:</strong> hoeveel bijlagen per declaratie? Mag een bijlage na indienen nog vervangen worden? Telt 5 MB per bestand of per declaratie?</p>
+  </details>
+</section>
+
+<section class="step" id="stap-6">
+  <header><div class="num">6</div><h2>Autorisatie: wie mag wat?</h2></header>
+  <p>Vraag de agent om iets terug te schrijven:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>Voeg de open vragen als comment toe aan User Story 142.</pre></div>
+  <p>Dat lukt niet: de schrijf-tools zijn niet beschikbaar. Haal nu <code>"X-MCP-Readonly": "true"</code> weg uit <code>mcp.json</code>, herstart de server en probeer opnieuw. VS Code vraagt nu om bevestiging voordat <code>wit_work_item_comment_write</code> draait.</p>
+  <p>Drie lagen bepalen samen wat de agent kan:</p>
+  <table class="stack">
+    <thead><tr><th>Laag</th><th>Wat het regelt</th><th>Waar</th></tr></thead>
+    <tbody>
+      <tr><td>Jouw Azure DevOps-rechten</td><td>De agent handelt namens jou (delegated). Wat jij niet mag, mag de agent ook niet.</td><td>Project- en organisatie-instellingen</td></tr>
+      <tr><td>OAuth-scopes</td><td>Welke soorten acties de client mag, zoals <code>wit.read</code> of <code>wit.write</code>.</td><td>Microsoft Entra ID</td></tr>
+      <tr><td>Tool-headers</td><td>Welke tools zichtbaar zijn voor de agent. Ze verlenen geen extra rechten.</td><td><code>mcp.json</code></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Bespreek kort:</strong> welke instelling zou jij in je eigen team als standaard kiezen, en wie in jullie organisatie beheert de Entra-kant?</p>
+</section>
+
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td>Server not found</td><td>Controleer de URL: <code>https://mcp.dev.azure.com/&lt;organisatie&gt;</code>, alleen de naam, en <code>"type": "http"</code>.</td></tr>
+      <tr><td>Aanmelden mislukt</td><td>Meld je aan met je cursistaccount, niet met een privé- of klantaccount. Controleer of je lid bent van de organisatie.</td></tr>
+      <tr><td>Verbinding geweigerd</td><td>Bedrijfsnetwerk, proxy of VPN blokkeert <code>mcp.dev.azure.com</code>. Probeer zonder VPN of via een hotspot.</td></tr>
+      <tr><td>Wel verbinding, geen data</td><td>Je hebt geen toegang tot het project, of het ID klopt niet.</td></tr>
+      <tr><td>Agent gebruikt de tools niet</td><td>Staat Chat in Agent-modus? Staan de tools aan onder <strong>Open Customizations › Tools</strong>? Je kunt een tool ook direct noemen met <code>#</code> in de chatinvoer.</td></tr>
+      <tr><td>Tools ontbreken</td><td>Controleer de headers. <code>X-MCP-Toolsets</code> en <code>X-MCP-Tools</code> niet combineren.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li>De User Story is via MCP opgehaald en elk technisch requirement is herleidbaar tot een criterium.</li>
+    <li>De herbruikbare skill levert dezelfde vaste opbouw in een nieuwe chat.</li>
+    <li>Schrijven faalt in read-only modus en is alleen mogelijk nadat tools én eigen rechten dat toestaan.</li>
+    <li>Onzekerheden en ontbrekende randgevallen zijn open vragen, geen verzonnen eisen.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Eindcheck.md">de eindcheck van de reeks</a>.</p>
+</section>
+<!-- labnav:bottom:start -->
+<nav class="pager" aria-label="Vorige en volgende lab"><a class="prev" href="01%20-%20Mini-lab%20Custom%20Agent.html" rel="prev"><small>← Vorige lab</small><strong>1. Custom Agent</strong></a><a class="next" href="03%20-%20Mini-lab%20Persistent%20Memory.html" rel="next"><small>Volgende lab →</small><strong>3. Persistent Memory</strong></a></nav>
+<!-- labnav:bottom:end -->
+</main>
+</div>
+</div>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+
+
+</body></html>

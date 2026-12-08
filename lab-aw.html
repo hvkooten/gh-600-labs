@@ -64,6 +64,7 @@ Label en comment op het issue</div>
     </div>
 
     <div class="callout info">
+      <p><strong>Let op:</strong> deze demo is niet lokaal beschikbaar. Het script kan een harde reset uitvoeren en werkt met GitHub-rechten en een geheim; zie SITE-LOCAL-CHANGES.md voordat je het gebruikt.</p>
       <strong>De hele flow in één keer laten zien: <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/downloads/agentic-workflow-demo.zip" download="">agentic-workflow-demo.zip</a> (7 kB)</strong>
       <p>Wil je de flow demonstreren of snel zelf zien werken? De zip bevat de workflow uit stap 2, de twee testissues uit stap 4 en 5, en een script <code>demo.sh</code>. Het script doet stap 1 tot en met 5 achter elkaar: inloggen, <code>gh aw</code> installeren, labels aanmaken, compileren, het geheim zetten, pushen (of een PR openen als er een ruleset op <code>main</code> staat), en daarna beide issues aanmaken en de runs volgen. Het pauzeert op elk moment dat je wilt laten zien. Draai het in een Codespace op je repo, vanaf <code>main</code>:</p>
       <div class="code"><span class="label">Codespace, Linux, macOS of WSL</span><pre><code>curl -LO https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/downloads/agentic-workflow-demo.zip

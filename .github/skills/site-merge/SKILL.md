@@ -16,8 +16,14 @@ description: Integreer bovenstroomse sitewijzigingen zorgvuldig en houd lokale a
    stylesheet-/scriptverwijzingen en navigatie aan de lokale structuur aan.
    Gebruik bestaande gedeelde assets zoals `lab-files/js/app.js` en
    `lab-files/css/styles.css` in plaats van upstream-hashbestanden te kopiëren.
-   Inspecteer archieven zonder code uit te voeren. Voeg een doel niet toe als
-   een concrete veiligheids-, privacy-, ontbrekende-afhankelijkheids- of
+   ZIP-bestanden zijn een expliciete uitzondering: als er geen reeds
+   vastgestelde concrete veiligheids- of privacyblokkade is, kopieer de ruwe
+   runbron rechtstreeks naar het doel en overschrijf een bestaand doel zonder
+   inhoudelijke vergelijking. Pak ZIP's niet uit, open of voer ze niet uit;
+   controleer alleen bronpad en hash. Verwijder een reeds vastgestelde blocker
+   niet op basis van deze kopieerregel; registreer de aanbevolen veilige
+   deblokkade-opties. Voeg een ander doel niet toe als een concrete
+   veiligheids-, privacy-, ontbrekende-afhankelijkheids- of
    bestemmingsblokkade dit onwerkbaar maakt; registreer het dan als blocker.
 3. Bij `onbekende-basis`: er is geen betrouwbare eerdere bronversie. Vergelijk
    bron en lokale versie inhoudelijk, documenteer lokale afwijkingen en behoud

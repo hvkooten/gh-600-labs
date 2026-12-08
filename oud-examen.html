@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="nl"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Examenvoorbereiding GH-600 | GH-600 Agent Lab</title>
+  <meta name="description" content="Examenvoorbereiding GH-600: de belangrijkste feiten en examenvallen per domein, met links naar oefenexamen en officiële documentatie.">
+  <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html">
+  <link rel="icon" href="./lab-files/images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="./lab-files/css/fonts.css">
+  <link rel="stylesheet" href="./lab-files/css/styles.css">
+  <script src="./lab-files/js/app.js" defer=""></script>
+</head>
+<body data-lab="oud-examen">
+<div class="layout">
+  <aside class="sidebar" aria-label="Labs"></aside>
+  <main>
+    <div class="eyebrow">Examenvoorbereiding</div>
+    <h1>GH-600: wat je moet kunnen herkennen</h1>
+    <p class="lead">Het examen vraagt meer dan definities. Je krijgt YAML, Markdown, CLI-uitvoer, PR-tijdlijnen en logregels te zien en moet zeggen wat er gebeurt of wat er ontbreekt. Alles hieronder heb je in de labs zelf gebouwd of gezien.</p>
+
+    <table>
+      <tbody><tr><th>Domein</th><th>Gewicht</th><th>Lab</th></tr>
+      <tr><td>Agentarchitectuur en SDLC-processen</td><td>15–20%</td><td><a href="lab-1.html">1</a></td></tr>
+      <tr><td>Tool use en interactie met de omgeving</td><td>20–25%</td><td><a href="lab-2.html">2</a></td></tr>
+      <tr><td>Geheugen, state en uitvoering</td><td>10–15%</td><td><a href="lab-3.html">3</a></td></tr>
+      <tr><td>Evaluatie, foutanalyse en tuning</td><td>15–20%</td><td><a href="lab-4.html">4</a></td></tr>
+      <tr><td>Multi-agentcoördinatie</td><td>15–20%</td><td><a href="lab-5.html">5</a></td></tr>
+      <tr><td>Guardrails en verantwoording</td><td>10–15%</td><td><a href="lab-6.html">6</a></td></tr>
+    </tbody></table>
+
+    <h2>Elk examenonderdeel: waar oefen je het?</h2>
+    <p>De studiegids van Microsoft deelt de zes domeinen op in achttien onderdelen. Hieronder zie je per onderdeel waar je het in de labs doet. Wat in de training alleen kort aan bod komt, lees je na in de drie Learn-modules onderaan deze pagina.</p>
+    <table class="dekking">
+      <tbody><tr><th>Onderdeel uit de studiegids</th><th>Waar</th></tr>
+      <tr><th colspan="2">1. Agentarchitectuur en SDLC-processen</th></tr>
+      <tr><td>Agents in de SDLC: stappen, antipatronen, input, output en succescriteria</td><td><a href="lab-1.html">Lab 1</a> stap 1–3</td></tr>
+      <tr><td>Plannen, redeneren en handelen scheiden; een gestructureerd plan valideren en pas na goedkeuring uitvoeren</td><td><a href="lab-3.html">Lab 3</a> stap 1, 2 en 4</td></tr>
+      <tr><td>Observability en controle: mate van autonomie, inspecteerbare artifacts, menselijke tussenkomst zonder vertraging</td><td><a href="lab-1.html">Lab 1</a> stap 4, <a href="lab-6.html">lab 6</a></td></tr>
+      <tr><th colspan="2">2. Tool use en interactie met de omgeving</th></tr>
+      <tr><td>Tools kiezen en configureren, met permissies</td><td><a href="lab-2.html">Lab 2</a> stap 3</td></tr>
+      <tr><td>MCP-servers: toevoegen aan een agent, de remote GitHub MCP-server, registries en allowlists</td><td><a href="lab-2.html">Lab 2</a> verdieping, <a href="lab-mcp.html">bonuslab MCP</a></td></tr>
+      <tr><td>Agents in de ontwikkelomgeving: context, scope per repo en branch, aanroepen vanuit CI, zelf branches en PR's maken</td><td><a href="lab-2.html">Lab 2</a> stap 5–6, <a href="lab-5.html">lab 5</a> stap 2–3, <a href="lab-aw.html">bonuslab Agentic Workflows</a></td></tr>
+      <tr><td>Veilig uitvoeren: foutafhandeling, retries, rollback, escalatie, traceerbaarheid</td><td><a href="lab-5.html">Lab 5</a> stap 1, 4 en 6, <a href="lab-6.html">lab 6</a> stap 5</td></tr>
+      <tr><th colspan="2">3. Geheugen, state en uitvoering</th></tr>
+      <tr><td>Geheugenstrategie: kort, lang of extern; afbakenen; verlopen, opschonen en resetten</td><td><a href="lab-3.html">Lab 3</a> kern</td></tr>
+      <tr><td>State vastleggen als artifact, hervatten zonder herhalen, drift opsporen</td><td><a href="lab-3.html">Lab 3</a> stap 2–4 en verdieping</td></tr>
+      <tr><td>Continuïteit tussen tools: state delen, conflicterende en verouderde context voorkomen</td><td><a href="lab-3.html">Lab 3</a>, <a href="lab-4.html">lab 4</a> stap 2</td></tr>
+      <tr><th colspan="2">4. Evaluatie, foutanalyse en tuning</th></tr>
+      <tr><td>Succescriteria en evaluatiesignalen, ook uit automatische scans</td><td><a href="lab-1.html">Lab 1</a> stap 3, <a href="lab-4.html">lab 4</a> stap 1–2</td></tr>
+      <tr><td>Fouten analyseren met logs, plannen, traces en artifacts; oorzaken classificeren</td><td><a href="lab-4.html">Lab 4</a> stap 3–4</td></tr>
+      <tr><td>Bijsturen: instructies, workflows, geheugen en tools</td><td><a href="lab-4.html">Lab 4</a> stap 4–5</td></tr>
+      <tr><th colspan="2">5. Multi-agentcoördinatie</th></tr>
+      <tr><td>Orchestratiepatroon, isolatie bij parallel werk, conflicten tussen agents</td><td><a href="lab-5.html">Lab 5</a> stap 1, 3 en 6</td></tr>
+      <tr><td>Observability: artifacts voor review en audit, beslissingen en overdrachten vastleggen, achteraf analyseren</td><td><a href="lab-5.html">Lab 5</a> stap 3, <a href="lab-7.html">lab 7</a> stap 4</td></tr>
+      <tr><td>Mislukte, halve of vastgelopen runs herkennen en herstellen</td><td><a href="lab-5.html">Lab 5</a> stap 4 en 6</td></tr>
+      <tr><td>Levenscyclus: agents toevoegen, vervangen en uitfaseren met behoud van audit</td><td><a href="lab-5.html">Lab 5</a> stap 6</td></tr>
+      <tr><th colspan="2">6. Guardrails en verantwoording</th></tr>
+      <tr><td>Autonomieniveaus op basis van risico</td><td><a href="lab-1.html">Lab 1</a> stap 4</td></tr>
+      <tr><td>Guardrails en mens-in-de-lus: blokkeren, least privilege, gecontroleerde paden, geen overbodige goedkeuringen</td><td><a href="lab-6.html">Lab 6</a> stap 1–5</td></tr>
+    </tbody></table>
+
+    <h2>Vijfentwintig feiten die vaak fout gaan</h2>
+    <ol>
+      <li>In een custom agent is alleen <code>description</code> verplicht, niet <code>name</code>.</li>
+      <li><code>tools</code> weglaten of <code>["*"]</code> = alle tools, ook MCP. <code>[]</code> = geen tools.</li>
+      <li><code>search</code> zoekt in de repo, niet op internet. <code>web</code> werkt niet in de cloud agent.</li>
+      <li>Een andere custom agent aanroepen vraagt de tool <code>agent</code> (aliassen <code>custom-agent</code>, <code>Task</code>).</li>
+      <li><code>mcp-servers</code> = YAML in de agent-frontmatter. <code>mcpServers</code> = JSON-configuratie.</li>
+      <li>MCP-type: <code>command</code> + <code>args</code> → <code>local</code>/<code>stdio</code>. Top-level <code>url</code> → <code>http</code> (of <code>sse</code>).</li>
+      <li>Geheimen voor MCP in de cloud agent: Agents secrets met het voorvoegsel <code>COPILOT_MCP_</code>.</li>
+      <li>De GitHub MCP-server staat standaard aan, alleen-lezen en beperkt tot de repo.</li>
+      <li><code>copilot-setup-steps.yml</code>: de job heet exact <code>copilot-setup-steps</code>, het bestand staat op de standaardbranch en <code>timeout-minutes</code> is maximaal 59.</li>
+      <li>Copilot CLI in CI: <code>-p</code> voor niet-interactief, <code>--no-ask-user</code> tegen hangen, tools vooraf vrijgeven met <code>--allow-tool</code>. Deny wint altijd, ook met <code>--allow-all</code>. Lezen, zoeken en alleen-lezen-shellcommando's mogen standaard zonder vragen. Bewerken, destructieve commando's en URL's vragen toestemming.</li>
+      <li>CLI-authenticatie in Actions: <code>COPILOT_GITHUB_TOKEN</code> met een fine-grained PAT met <em>Copilot Requests</em>. Een klassiek PAT werkt niet.</li>
+      <li><code>/delegate</code> = naar de cloud agent. <code>/fleet</code> = parallelle subagents. <code>--autopilot</code> = lokaal doorwerken.</li>
+      <li>Hervatten: <code>--continue</code> (laatste) of <code>--resume</code>. State staat in <code>~/.copilot/session-state/</code>, logs in <code>~/.copilot/logs/</code>.</li>
+      <li>Sessiestate ≠ Copilot Memory. Overdracht aan mensen en andere agents gaat via een bestand, PR of artifact.</li>
+      <li><code>needs</code> = volgorde. Artifacts = bestanden doorgeven. <code>$GITHUB_OUTPUT</code> = waarden doorgeven. <code>fail-fast: false</code> = matrix loopt door.</li>
+      <li><code>concurrency</code> met <code>${{ github.workflow }}-${{ github.head_ref || github.run_id }}</code> en <code>cancel-in-progress: true</code> = alleen de laatste run per PR telt. <code>queue: max</code> = alles op volgorde, en niet te combineren met <code>cancel-in-progress</code>.</li>
+      <li>Hooks: <code>.github/hooks/*.json</code>, <code>preToolUse</code> geeft <code>permissionDecision</code> <code>allow</code>/<code>deny</code>/<code>ask</code>. In de cloud agent wordt <code>ask</code> een <code>deny</code> en telt alleen <code>bash</code>, niet <code>powershell</code>.</li>
+      <li>Toolnamen in hooks: <code>view</code>, <code>grep</code>, <code>glob</code>, <code>edit</code>, <code>create</code>, <code>bash</code>, <code>task</code>, <code>web_fetch</code>. <code>toolArgs</code> is een JSON-string.</li>
+      <li>Workflows draaien niet na een push van Copilot: <strong>Approve and run workflows</strong>. Wie Copilot de taak gaf, mag die PR niet zelf goedkeuren.</li>
+      <li>Wie verwijderde een artifact? Het audit log, gebeurtenis <code>artifact.destroy</code>.</li>
+      <li>MCP-servers toestaan: aanbevolen is een allowlist in <code>managed-settings.json</code> (<code>allowedMcpServers</code>). De MCP-registry met <em>Registry only</em> is preview en geldt niet voor de cloud agent. Een MCP-allowlist ≠ de firewall-allowlist.</li>
+      <li>Copilot Memory: repofeiten gelden alleen in die repo, verlopen standaard na 90 dagen (instelbaar 7–180) en worden vóór gebruik tegen de huidige branch gecontroleerd.</li>
+      <li>Agentic workflow: Markdown in <code>.github/workflows/</code>, <code>gh aw compile</code> maakt de <code>.lock.yml</code>. De agent-job schrijft niet zelf; dat doen de <code>safe-outputs</code>.</li>
+      <li>Vastgelopen cloud agent: <strong>View session</strong>, eventueel <strong>Stop session</strong> (gepushte commits blijven), dan opnieuw toewijzen. Een sessie die in Actions vastzit, stopt na een uur.</li>
+      <li>Terugdraaien doe je met een revert-PR, door dezelfde review en checks. Een custom agent vervang je via PR's naast elkaar, en de Git-geschiedenis houdt bij welke versie wat deed.</li>
+    </ol>
+
+    <h2>Oefenen</h2>
+    <div class="labs">
+      <a class="lab-card" href="oefenexamen.html"><span class="when">GH-600 Agent Lab</span><h3>Mini-oefenexamen GH-600</h3><p>23 vragen in examenstijl over alle zes domeinen, met uitleg per optie en een exam readiness dashboard.</p></a>
+      <a class="lab-card" href="https://www.skills4-it.nl/oefenexamens/gh-600/" target="_blank" rel="noopener"><span class="when">Skills4-IT</span><h3>Oefenexamen GH-600</h3><p>Oefenvragen in examenstijl, in het Engels, met uitleg bij elk antwoord.</p></a>
+      <a class="lab-card" href="https://www.skills4-it.nl/github-examens/gh-600-agentic-ai-developer/" target="_blank" rel="noopener"><span class="when">Skills4-IT</span><h3>Alles over het examen</h3><p>Opbouw, aanmelden, duur en tips voor GH-600.</p></a>
+      <a class="lab-card" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600" target="_blank" rel="noopener"><span class="when">Microsoft Learn</span><h3>Officiële studiegids</h3><p>De vaardigheden per domein. Dit is de bron waarop het examen is gebaseerd.</p></a>
+      <a class="lab-card" href="https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/" target="_blank" rel="noopener"><span class="when">Microsoft Learn · module 1</span><h3>Foundations of Agentic AI in GitHub</h3><p>Plan, act, evaluate; GitHub als system of record; het contributor-model. Past bij lab 1.</p></a>
+      <a class="lab-card" href="https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/" target="_blank" rel="noopener"><span class="when">Microsoft Learn · module 2</span><h3>Designing Agent Architecture and SDLC Integration</h3><p>Taken afbakenen, plan los van uitvoering, PR-governance met CODEOWNERS en environments. Past bij lab 1, 3 en 6.</p></a>
+      <a class="lab-card" href="https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/" target="_blank" rel="noopener"><span class="when">Microsoft Learn · module 3</span><h3>Tooling, MCP, and Agent Execution Environments</h3><p>MCP-registries en allowlists, uitvoeringsgrenzen, en een oefening met GitHub Agentic Workflows. Past bij lab 2, de bonuslab MCP en de bonuslab Agentic Workflows.</p></a>
+      <a class="lab-card" href="https://docs.github.com/en/copilot/reference/custom-agents-configuration" target="_blank" rel="noopener"><span class="when">GitHub Docs</span><h3>Referentie custom agents</h3><p>Frontmatter, tool-aliassen en MCP in agents.</p></a>
+      <a class="lab-card" href="https://docs.github.com/en/copilot/reference/hooks-configuration" target="_blank" rel="noopener"><span class="when">GitHub Docs</span><h3>Referentie hooks</h3><p>Events, invoer en uitvoer, en het gedrag in de cloud agent.</p></a>
+      <a class="lab-card" href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference" target="_blank" rel="noopener"><span class="when">GitHub Docs</span><h3>Referentie Copilot CLI</h3><p>Alle vlaggen en slash-commando's.</p></a>
+    </div>
+
+    <div class="callout warn"><strong>Let op:</strong> GitHub Copilot verandert snel. De feiten op deze pagina zijn gecontroleerd in de GitHub-documentatie op 5 december 2026. Twijfel je bij het leren, ga dan uit van de officiële documentatie.</div>
+
+    <nav class="pager" aria-label="Verder"><a href="./examen.html">← Examenvoorbereiding</a><a href="./oefenexamen.html">Mini-oefenexamen →</a></nav>
+  </main>
+</div>
+
+
+</body></html>

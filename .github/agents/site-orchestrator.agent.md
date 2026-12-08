@@ -16,7 +16,12 @@ aanpassen en bestaande lokale aanpassingen behouden. Bestaande bestanden met
 een onbekende basis blijven inhoudelijk te vergelijken. Eis dat elk nieuw doel
 in de repo staat of als blocker is vastgelegd. Laat blockers in
 `SITE-LOCAL-CHANGES.md` opsommen met de aanbevolen deblokkade-optie eerst en
-alternatieven daarna. Laat de verifier onafhankelijk beoordelen. Geef
+alternatieven daarna. Laat ZIP-bestanden zonder bestaande concrete
+veiligheids-/privacyblocker rechtstreeks met de runbron overschrijven; vergelijk
+hun inhoud niet en pak ze niet uit of voer ze niet uit. Laat de verifier alleen
+aanwezigheid en hash van ZIP-bestanden controleren en laat bekende blockers
+staan.
+Laat de verifier onafhankelijk beoordelen. Geef
 bevindingen terug aan de integrator en herhaal verificatie maximaal drie keer.
 Stop bij blokkades, onbekende verschillen die niet veilig zijn op te lossen,
 toegangswijzigingen of uitblijvende voortgang en rapporteer ze expliciet.

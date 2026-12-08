@@ -14,7 +14,11 @@ description: Orkestreer een begrensde download-vergelijk-merge-controlelus voor 
    verschillen automatisch bronwijzigingen zijn. Laat alle nieuwe
    upstream-doelbestanden standaard toevoegen nadat ze op inhoud, veiligheid
    en afhankelijkheden zijn gecontroleerd; pas lokale paden en verwijzingen
-   aan. Vereis dat elk nieuw doel is geïntegreerd of als blocker is vastgelegd.
+   aan. Overschrijf ZIP-bestanden zonder bekende concrete veiligheids- of
+   privacyblocker rechtstreeks met de runbron; vergelijk, open, pak of voer de
+   inhoud niet uit. Behoud bekende blockers en vraag om een veilige
+   deblokkade-optie. Vereis dat elk nieuw doel is geïntegreerd of als blocker
+   is vastgelegd.
    Vraag om een blockerlijst met de best voorgestelde deblokkade-optie eerst,
    gevolgd door alternatieven.
 3. Geef run-id, wijzigingen en lokale afwijkingen aan `site-verifier`. Vraag om

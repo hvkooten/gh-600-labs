@@ -1,5 +1,141 @@
 # Te behouden lokale aanpassingen
 
+## Vervolg run 2026-12-08T12-26-36-703Z-6032
+
+Deze actuele status gaat vóór de historische runnotities hieronder. Geen basis
+geaccepteerd. `comparison.json` en `local-changes.json` blijven de momentopname
+van vóór de integratie; hun `nieuw-bovenstrooms` betekent niet dat het doel nog
+ontbreekt.
+
+### Toegevoegd en lokale keuzes
+
+- `labstijl.css`: eigen stylesheet voor de andere labstijl, niet dezelfde
+  stylesheet als `lab-files/css/styles.css`; geen gehashte kopie.
+- `lab-eigenwerk.html`: eigen stylesheet en gedeelde `./lab-files/js/app.js`;
+  de gegevenspoort is niet geactiveerd. Statische pager en menu-item toegevoegd.
+- `01 - Mini-lab Custom Agent.html`, `02 - Mini-lab Azure DevOps MCP.html`,
+  `03 - Mini-lab Persistent Memory.html`,
+  `04 - Mini-lab Self-correcting Agent.html`,
+  `05 - Mini-lab Agentic Software Factory.html`,
+  `06 - Mini-lab Break Your Agent.html` en
+  `07 - Mini-lab Spec-Driven Development.html`: onderlinge navigatie blijft
+  lokaal; links naar de drie uitgesloten docs blijven online. De links naar de
+  geblokkeerde starter-app zijn vervangen door een beschikbaarheidsmelding.
+- `oefenexamen.html`: lokaal oefenexamen met browseropslag; verwijzing naar
+  `oud-examen.html` blijft lokaal.
+- `oud-examen.html`: gebruikt gedeelde `./lab-files/css/styles.css`,
+  `./lab-files/css/fonts.css`, `./lab-files/js/app.js` en de lokale favicon
+  `./lab-files/images/favicon.png`; geen gegevenspoort. Eigen menu-identiteit
+  en statische pager voorkomen verwarring met `examen.html`.
+- `app/styles.css` en `app/lab.css`: losse, geïnspecteerde stylesheets zonder
+  actieve afhankelijkheden; de app zelf blijft geblokkeerd.
+- `gh600-starterkit-v1.4.zip`, `downloads/starterkit-mini-lab-5.zip`,
+  `downloads/starterkit-mini-lab-6.zip` en
+  `downloads/software-factory-kit.zip`: toegevoegd, byte-identiek aan de ruwe
+  runbron. `.gitignore` laat uitsluitend deze drie `downloads/`-bestanden toe.
+- `index.html` heeft nu kaarten voor de mini-labs en beide examens; de al
+  kapotte appkaart vermeldt de blokkade. `lab-files/js/app.js` bevat de nieuwe
+  menu-items buiten de bestaande pagerreeks. `lab-sf.html` biedt de lokale
+  software-factory-kit aan; `lab-aw.html` waarschuwt voor de geblokkeerde demo.
+  De bestaande voltooi-, voortgangs-, tabel- en overlaylogica blijft behouden.
+- Voor de mini-labs, het werkblad en het oefenexamen zijn de onbruikbare
+  downloadkopie-fontpaden vervangen door de oorspronkelijke online Google
+  Fonts-URL. De fonts en de uitgesloten docs zijn niet offline beschikbaar.
+  Geen upstream-hashbestand voor de gedeelde JS of CSS is gekopieerd.
+
+### Blockers en aanbevolen deblokkade
+
+1. **`app/index.html` en `app/lab-start.js`** — Aanbevolen: lever de
+   complete, goedgekeurde bron van `app/code/api.js` en `app/app.js`, beoordeel
+   de formulieren en alle gegevensstromen en test daarna de volledige app.
+   Alternatief: maak met toestemming een afzonderlijke, lokaal werkende demo
+   zonder persoonsgegevens. Tot die tijd ontbreken de app en de werking van de
+   formulierroute; alleen de twee inerte stylesheets zijn toegevoegd.
+2. **`downloads/mijn-declaratie-mini-labs.zip`** — Aanbevolen: vraag een
+   gecorrigeerde en goedgekeurde starterkit waarin de server alleen op
+   loopback luistert en padgrenzen veilig controleert; beoordeel de gewijzigde
+   dataflow vóór publicatie. Bij eerdere passieve inspectie bleek dat de
+   server zonder host luistert en een padcontrole met `startsWith(ROOT)`
+   gebruikt, die een gelijknamige sibling niet betrouwbaar uitsluit.
+   Alternatief: een goedgekeurde bestaande oefenrepo gebruiken of een veilig
+   vervangend pakket laten leveren. Gevolg: deze ZIP en de downloadknoppen
+   ontbreken lokaal; mini-labs blijven leesbaar maar hebben een oefenrepo
+   nodig.
+3. **`downloads/agentic-workflow-demo.zip`** — Aanbevolen: vraag een veilige,
+   goedgekeurde demo zonder `git reset --hard` en met expliciete bevestiging
+   voor repositorymutaties en gebruik van GitHub-rechten/geheimen.
+   Alternatief: de handmatige stappen van lab W uitvoeren na afzonderlijke
+   beoordeling. Eerdere passieve inspectie vond een script met harde reset,
+   push, externe extensie en het zetten van een token. Gevolg: de ZIP is niet
+   lokaal gepubliceerd; de bestaande online verwijzing en instructies zijn
+   behouden met een waarschuwing. Geen daarvan is uitgevoerd.
+4. **Onbekende basis en inhoudelijke verschillen** — Aanbevolen: beoordeel de
+   17 afwijkende bestaande tekstdoelen inhoudelijk met eigenaar/trainer, vooral
+   de stap- en opslagsemantiek van lab 6 en 7, en test eventuele keuzes.
+   Alternatief: behoud de lokale versies als expliciet goedgekeurde afwijking.
+   Zonder die keuze blijven de eerder hieronder genoemde verschillen en
+   basisacceptatie open. De twee identieke PNG's en lokaal-only bestanden blijven
+   behouden.
+5. **Drie uitgesloten docs** — Aanbevolen: laat de eigenaar een goedgekeurde
+   toegankelijke bron leveren voor `Trainersnotities.md`, `Eindcheck.md` en
+   `Fallbacks.md`; alternatief: online links behouden. Voor volledige offline
+   werking is toestemming en beschikbaarheid nodig; eerdere HTTP 403 wordt
+   niet omzeild.
+### ZIP-herkomst en controlegrens
+
+De ruwe bronnen staan onder `raw/origin/online-leeromgeving/gh-600-lab/` in
+deze run. SHA-256 uit het manifest en de vergelijking:
+
+| Doel | SHA-256 | Status |
+| --- | --- | --- |
+| `gh600-starterkit-v1.4.zip` | `f3088ad5674f48b1053914c67de64123b03f12c1be623f1c973fa83b7bcabf48` | toegevoegd |
+| `downloads/mijn-declaratie-mini-labs.zip` | `47249fa2774d0ebca8e5fd9668828313ab9b4c1fccaa7eb2072f01dc5310e614` | blocker |
+| `downloads/starterkit-mini-lab-5.zip` | `5a2bd1773791f7a196a935e6e413dfaed691703ce49f52ed6dc27558003135f9` | toegevoegd |
+| `downloads/starterkit-mini-lab-6.zip` | `d04f8784adfc0780d33859269edb633bd7a0fbb6622606d54bb2e4dec2cd45f1` | toegevoegd |
+| `downloads/agentic-workflow-demo.zip` | `b794e8d475a4a3427fb44fac2a0a4b200fa85ba2ab98b0801dc59e2fbdbfe405` | blocker |
+| `downloads/software-factory-kit.zip` | `dd68c29fd0ec732e2cd1e3920a7a1ea4c006874a571928e5d071589c274d02f1` | toegevoegd |
+
+Vóór de latere gebruikersinstructie om ZIP-inhoud niet te inspecteren zijn de
+inhoudsopgaven en onderdelen passief in geheugen bekeken, inclusief een scan op
+verdachte paden, binaire bestanden en geheimsignalen; dat was geen volledige
+inhoudelijke audit. Na die instructie is geen verdere inhoudsinspectie gedaan.
+ZIP's zijn niet uitgepakt of uitgevoerd. De hashvalidatie bevestigt dat de vier
+toegevoegde ZIP's byte-identiek zijn aan hun ruwe runbron; dit was geen
+inhoudelijke vergelijking. De twee concrete risico's hierboven blijven
+blockers.
+
+### Verificatie en beperkingen
+
+- `npm run site:test`: 20 geslaagd. `npm run site:verify --
+  2026-12-08T12-26-36-703Z-6032`: 296 verwijzingen, nul fouten, drie uitgesloten
+  docs, 21 externe verwijzingen; dit verifieert de downloadkopie.
+- Lokale nieuwe pagina's: statische verwijzingen en fragmenten, syntaxis van
+  inline scripts en UTF-8 gecontroleerd. Dynamische menu's op start, werkblad
+  en oud examen gecontroleerd. In jsdom zijn alle nieuwe pagina's geladen en
+  zijn antwoord, feedback, opslag, herladen en reset van het oefenexamen
+  gecontroleerd; geen externe diensten of formulieren gebruikt.
+- De onafhankelijke verifier controleerde alle 21 nieuwe doelen: 17 zijn
+  aanwezig en de app-entrypoints plus twee bekende risicovolle ZIP's zijn
+  expliciet geblokkeerd. De vier toegevoegde ZIP-hashes komen overeen met de
+  ruwe runbron; er is geen ZIP geopend, vergeleken, uitgepakt of uitgevoerd.
+- De actuele site heeft 27 HTML-pagina's, 1.142 verwijzingen en 105
+  fragmentverwijzingen gecontroleerd. Er zijn geen nieuwe ontbrekende
+  verwijzingen, JavaScript-excepties, syntaxisfouten of verdachte Unicode
+  gevonden. `oud-examen.html` gebruikt de lokale PNG-favicon; die retourneert
+  HTTP 200 en decodeert als PNG. `git diff --check` slaagt.
+- Browsercontrole via lokale HTTP, met externe verzoeken geblokkeerd: de elf
+  bestaande labs, lab-4-tabel, mobiel menu en oefenexamen met alle 60 vragen,
+  feedback, opslag, herladen en reset zijn gecontroleerd. Geen formulieren
+  ingediend en geen niet-GET-verzoeken gedaan.
+- **Bestaande ontbrekende doelen:** `index.html`, `lab-3.html` en
+  `gh600-lab-guide.html` verwijzen nog naar `../../favicon.ico`;
+  `GH-600 Agent Lab.html` verwijst naar drie ontbrekende assets in
+  `GH-600 Agent lab-files/`. Deze zijn niet door deze integratie veroorzaakt.
+- Niet volledig gecontroleerd: alle externe doeladressen, volledige offline-
+  en toegankelijkheidstests en de inhoud van onbekende-basisverschillen.
+  Google Fonts, externe favicons en de drie uitgesloten docs blijven online
+  afhankelijk. De bestaande blockers verhinderen basisacceptatie.
+
 Dit is het behoudscontract voor de site-update. De integrator vergelijkt elk
 relevant onderdeel met de nieuwe bron en behoudt het lokale gedrag; de verifier
 controleert het resultaat vóór acceptatie. Bij een conflict of ontbrekend

@@ -16,6 +16,11 @@ build/
 develop-eggs/
 dist/
 downloads/
+!/downloads/
+/downloads/*
+!/downloads/starterkit-mini-lab-5.zip
+!/downloads/starterkit-mini-lab-6.zip
+!/downloads/software-factory-kit.zip
 eggs/
 .eggs/
 lib/

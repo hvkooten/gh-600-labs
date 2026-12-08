@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-lab 7 (bonus): Spec-Driven Development</title>
+<meta name="claude:search" content="Lab-handout voor een GitHub Copilot-training: cursisten bouwen een feature in de app Mijn Declaratie met Spec-Driven Development en GitHub Spec Kit. Stap voor stap: constitution met North Star vastleggen, de feature specificeren, open vragen dichtzetten met clarify, plan en taken laten maken, implementeren en terugtraceren naar de spec. Rustig ingedeelde werkinstructie met kopieerbare commando's en prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustige, precieze werkinstructie voor een technische training
+   IDEA: een geprinte lab-kaart uit een trainingsmap, met genummerde stappen en een stroomschema bovenaan
+   PICTURE: constitution → specify → clarify → plan + tasks → mens keurt goed → implement, met een terugkoppeling "eerst de spec aanpassen"
+   COLOUR and TYPE: steen, zwart, baksteenrood accent, witte panelen; Schibsted Grotesk
+   LAYOUT: één kolom tot 860px, stappen als genummerde panelen, tabellen strak gelijnd */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151412,#ece8e2);--mut:light-dark(#5d5952,#a8a29a);--pan:light-dark(#fff,#211f1c);--line:light-dark(#d3cec6,#3a3631);--acc:light-dark(#c8371e,#ec6a4f);--code:light-dark(#1b1a18,#0f0e0d);--codeink:#efe9e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,30px)}h3{font-size:18px;margin:18px 0 0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:light-dark(#efece7,#2c2925);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- labnav:top:start -->
+<style>
+.labbar{border-bottom:1px solid var(--line);background:var(--pan)}
+.labnav{display:flex;align-items:center;gap:6px;padding:10px 0;white-space:nowrap}
+.labnav .home{flex:none;font-weight:700;font-size:14px;color:var(--mut);margin-inline-end:8px}
+.labnav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.labnav a b{color:var(--acc)}
+.labnav a:hover,.labnav a:focus-visible{border-color:var(--acc);outline:none}
+.labnav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+.labnav a[aria-current=page] b{color:#fff}
+@media(min-width:900px){.labnav.wrap{max-width:1240px;flex-wrap:wrap;justify-content:center}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 0}
+.pager a{display:block;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.pager a:hover,.pager a:focus-visible{border-color:var(--acc);outline:none}
+.pager small{display:block;color:var(--mut);font-size:14px}
+.pager strong{display:block;font-size:17px;margin-top:2px}
+.pager .next{grid-column:2;text-align:end}
+@media(max-width:600px){.pager{grid-template-columns:1fr}.pager .next{grid-column:1}}
+</style>
+<div class="labbar"><nav class="wrap labnav scroll" aria-label="Mini-labs"><span class="home">GH-600 mini-labs</span><a href="01%20-%20Mini-lab%20Custom%20Agent.html"><b>1</b>Custom Agent</a><a href="02%20-%20Mini-lab%20Azure%20DevOps%20MCP.html"><b>2</b>Azure DevOps MCP</a><a href="03%20-%20Mini-lab%20Persistent%20Memory.html"><b>3</b>Persistent Memory</a><a href="04%20-%20Mini-lab%20Self-correcting%20Agent.html"><b>4</b>Self-correcting</a><a href="05%20-%20Mini-lab%20Agentic%20Software%20Factory.html"><b>5</b>Software Factory</a><a href="06%20-%20Mini-lab%20Break%20Your%20Agent.html"><b>6</b>Break Your Agent</a><a href="07%20-%20Mini-lab%20Spec-Driven%20Development.html" aria-current="page"><b>7</b>Spec-Driven (bonus)</a><a href="oefenexamen.html"><b>E</b>Oefenexamen</a></nav></div>
+<script>{const n=document.querySelector(".labnav"),c=n.querySelector("[aria-current]");n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2}</script>
+<!-- labnav:top:end -->
+
+<style>
+.hero{padding:clamp(28px,5vw,56px) 0 20px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.goal{font-size:18px;margin:18px 0 0;max-width:62ch}
+.flow{background:var(--pan);border:1px solid var(--line);border-radius:14px;margin:26px 0 0;padding:18px}
+.flow svg{display:block;width:100%;height:auto}
+.flow .n{fill:var(--bg);stroke:var(--line)}.flow .a{fill:var(--acc)}.flow .st{fill:var(--acc)}.flow text{fill:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif}.flow .s{fill:var(--mut);font-weight:400;font-size:13px}.flow .w{fill:#fff}.flow .ws{fill:#fff;opacity:.85;font-weight:400;font-size:13px}.flow .ln{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.flow .bk{stroke:var(--acc);stroke-width:2;fill:none}.flow .hd{fill:var(--acc)}
+.flow .gate{fill:var(--pan);stroke:var(--acc);stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.flowm{display:none}
+@media(max-width:600px){.flow svg{display:none}.flowm{display:grid;gap:6px}.flowm div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.flowm div.k{background:var(--acc);color:#fff;border-color:var(--acc)}.flowm div.g{border:2px dashed var(--acc);background:var(--pan)}.flowm b{display:block}.flowm i{font-style:normal;color:var(--acc);text-align:center}}
+.lab-layout{max-width:1140px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,860px);gap:28px;align-items:start}
+.lab-content .wrap{padding-inline:0}
+.tocbar{position:sticky;top:16px;margin-top:clamp(28px,5vw,56px);max-height:calc(100vh - 32px);overflow-y:auto}
+.tocbar details{margin:0;background:var(--pan)}
+.tocbar summary{padding:12px 0}
+.toc{display:grid;gap:6px;padding:0 0 14px}
+.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+@media(max-width:800px){.lab-layout{display:block}.tocbar{position:static;max-height:none;margin-top:16px}.toc{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+</style>
+<div class="lab-layout">
+<aside class="tocbar" aria-label="Inhoud van dit lab">
+  <details open="">
+    <summary>Inhoud van dit lab</summary>
+    <nav class="toc" aria-label="Stappen">
+      <a href="#waarom">Waarom een spec?</a><a href="#vooraf">Vooraf</a><a href="#stap-1">1 Spec Kit</a><a href="#stap-2">2 Constitution</a><a href="#stap-3">3 Specify</a><a href="#stap-4">4 Clarify</a><a href="#stap-5">5 Plan</a><a href="#stap-6">6 Implement</a><a href="#stap-7">7 Controleer</a><a href="#handmatig">Handmatige route</a><a href="#problemen">Problemen</a><a href="#klaar">Klaar?</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Trainersnotities.md#mini-lab-7-bonus-spec-driven-development">Trainer</a>
+    </nav>
+  </details>
+</aside>
+<div class="lab-content">
+<header class="wrap hero">
+  <p class="kicker">Bonus — Spec-Driven Development</p>
+  <h1>Mini-lab 7 (bonus): bouw een feature vanuit een spec</h1>
+  <div class="meta"><span>45 minuten</span><span>Spec-Driven Development</span><span>GitHub Spec Kit</span><span>Constitution</span></div>
+  <p class="goal"><strong>Doel:</strong> laat Copilot een feature bouwen vanuit een vastgelegde constitution, spec, plan en takenlijst, in plaats van vanuit één prompt. Je gebruikt de app <strong>Mijn Declaratie</strong>, de testloop uit <strong>Lab 4</strong> en de menselijke goedkeuring uit <strong>Lab 5</strong>.</p>
+  <div class="flow" role="img" aria-label="Spec-Driven Development: de constitution legt het waarom en de principes vast, specify beschrijft wat er gebouwd wordt, clarify zet open vragen dicht, plan en tasks bepalen hoe en in welke stappen, een mens keurt het plan goed, daarna bouwt implement met tests. Wil je iets anders, dan pas je eerst de spec aan.">
+    <svg viewBox="-6 0 912 196">
+      <path class="ln" d="M148 74H188M336 74H376M524 74H564M712 74H716M748 74H752"></path>
+      <g><path class="gate" d="M732 58L748 74L732 90L716 74Z"></path><text class="s" x="732" y="22" text-anchor="middle">mens keurt goed</text></g>
+      <path class="bk" d="M826 114V156H262V122"></path><path class="hd" d="M256 124l6-10 6 10z"></path>
+      <rect x="404" y="144" width="276" height="24" rx="12" fill="var(--pan)"></rect>
+      <text class="s" x="542" y="161" text-anchor="middle">iets anders willen? eerst de spec aanpassen</text>
+      <g><rect class="n" x="0" y="34" width="148" height="80" rx="12"></rect><rect class="a" x="0" y="34" width="6" height="80" rx="3"></rect><text x="18" y="69">Constitution</text><text class="s" x="18" y="91">waarom · principes</text></g>
+      <g><rect class="n" x="188" y="34" width="148" height="80" rx="12"></rect><rect class="a" x="188" y="34" width="6" height="80" rx="3"></rect><text x="206" y="69">Specify</text><text class="s" x="206" y="91">wat · user stories</text></g>
+      <g><rect class="n" x="376" y="34" width="148" height="80" rx="12"></rect><rect class="a" x="376" y="34" width="6" height="80" rx="3"></rect><text x="394" y="69">Clarify</text><text class="s" x="394" y="91">open vragen dicht</text></g>
+      <g><rect class="n" x="564" y="34" width="148" height="80" rx="12"></rect><rect class="a" x="564" y="34" width="6" height="80" rx="3"></rect><text x="582" y="69">Plan + Tasks</text><text class="s" x="582" y="91">hoe · in stappen</text></g>
+      <g><rect class="st" x="752" y="34" width="148" height="80" rx="12"></rect><text class="w" x="770" y="69">Implement</text><text class="ws" x="770" y="91">tests eerst · groen</text></g>
+    </svg>
+    <div class="flowm"><div><b>Constitution</b>waarom · principes</div><i>↓</i><div><b>Specify</b>wat · user stories</div><i>↓</i><div><b>Clarify</b>open vragen dicht</div><i>↓</i><div><b>Plan + Tasks</b>hoe · in stappen</div><i>↓</i><div class="g"><b>Mens keurt goed</b>pas daarna wordt er gebouwd</div><i>↓</i><div class="k"><b>Implement</b>tests eerst · groen · iets anders willen? eerst de spec aanpassen</div></div>
+  </div>
+</header>
+
+<style>
+main{padding-bottom:56px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.step header{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;transform:translateY(-4px)}
+.step p{margin:10px 0}.step ul,.step ol{margin:10px 0;padding-left:22px}.step li{margin:4px 0}
+.box{position:relative;margin:14px 0}
+.box .lbl{display:flex;justify-content:space-between;align-items:center;background:light-dark(#2a2825,#1c1a18);color:#cfc8bf;font-size:13px;padding:6px 6px 6px 14px;border-radius:10px 10px 0 0}
+.box pre{margin:0;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:0 0 10px 10px;line-height:1.55;white-space:pre}
+.box.prompt pre{white-space:pre-wrap;font-family:"Schibsted Grotesk",sans-serif;font-size:15.5px}
+.cp{font:600 13px "Schibsted Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6b655d;border-radius:7px;padding:0 12px;min-height:34px;cursor:pointer}
+.cp:hover,.cp:focus-visible{border-color:var(--acc);outline:none}
+.note{border-left:4px solid var(--acc);background:light-dark(#f6f3ef,#2a2622);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15.5px}
+.ok{list-style:none;padding-left:0!important}.ok li{padding-left:28px;position:relative}.ok li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--acc);border-radius:4px}
+.sample{font-size:13px;color:var(--mut);margin:4px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:14px 0;background:light-dark(#faf8f5,#1c1a18)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.lesson{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(18px,3vw,28px);margin:18px 0 0}
+.lesson h2{color:var(--bg)}.lesson p{margin:10px 0 0;font-size:18px;max-width:60ch}.lesson p.small{font-size:16px;opacity:.85}
+.res{white-space:nowrap;font-weight:600}.res.y{color:light-dark(#2d6a3e,#7cc48f)}.res.n{color:var(--acc)}
+</style>
+<main class="wrap">
+
+<section class="step" id="waarom">
+  <header><div class="num">i</div><h2>Eerst: waarom een spec?</h2></header>
+  <p>Tot nu toe gaf je Copilot een opdracht in een prompt. De agent vult alles wat je niet zegt zelf in, en die aannames zie je pas terug in de code. Een volgende chat weet er niets meer van.</p>
+  <p>Bij <strong>Spec-Driven Development</strong> (SDD) staat de <strong>specificatie</strong> centraal. Je legt eerst vast wat je wilt en waarom, en pas daarna laat je de agent het hoe uitwerken. De spec is de <strong>bron van waarheid</strong>: de code volgt de spec, niet andersom. <strong>GitHub Spec Kit</strong> is een open-source toolkit die dat werk in vaste stappen giet. Elke stap is een commando in Copilot Chat:</p>
+  <table class="stack">
+    <thead><tr><th>Stap</th><th>Wat het vastlegt</th><th>Ken je al uit</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Constitution</strong></td><td>De principes die voor elke feature gelden: het waarom, de architectuur en de kwaliteitseisen</td><td>De afspraken in de README van Mijn Declaratie</td></tr>
+      <tr><td><strong>Specify</strong></td><td>Wat er gebouwd wordt en waarom: user stories, acceptatiescenario's, eisen, succescriteria. Geen techniek.</td><td>User Story en acceptatiecriteria (Lab 2)</td></tr>
+      <tr><td><strong>Clarify</strong></td><td>Open vragen in de spec dichtzetten, met jouw antwoorden</td><td>De open vragen uit Lab 2</td></tr>
+      <tr><td><strong>Plan + Tasks</strong></td><td>Hoe het gebouwd wordt, opgeknipt in geordende taken</td><td>De Planner en de goedkeuring (Lab 5)</td></tr>
+      <tr><td><strong>Analyze</strong></td><td>Controleren of constitution, spec, plan en taken elkaar niet tegenspreken (alleen lezen)</td><td>De Reviewer (Lab 5)</td></tr>
+      <tr><td><strong>Implement</strong></td><td>De taken uitvoeren</td><td>De testloop (Lab 4)</td></tr>
+    </tbody>
+  </table>
+  <h3>Het waarom: een North Star</h3>
+  <p>Een spec zegt wat je bouwt, maar niet waarom juist dit. Daarvoor zet je een <strong>North Star</strong> in de constitution: één meetbaar doel waar elke feature aan moet bijdragen. Voor Mijn Declaratie:</p>
+  <ul>
+    <li><strong>North Star:</strong> het aantal declaraties per maand dat binnen 7 dagen na de uitgave compleet is ingediend.</li>
+    <li><strong>Tegenmetric:</strong> concepten die ouder worden dan 90 dagen zonder ingediend te zijn. Dat is geld dat een medewerker misloopt; dit getal moet naar nul.</li>
+  </ul>
+  <p>De feature in dit lab werkt direct op die tegenmetric: een <strong>verloopwaarschuwing</strong> bij concepten die de grens van 90 dagen naderen.</p>
+  <div class="note"><strong>Afspraak versus grens.</strong> Constitution, spec en plan zijn tekst die het model probeert te volgen: afspraken. Pas tests maken er een harde grens van. Daarom staat "elke regel heeft een test" in de constitution, en controleer je in stap 5 of de takenlijst ook echt tests bevat.</div>
+</section>
+
+<section class="step" id="vooraf">
+  <header><div class="num">0</div><h2>Vooraf</h2></header>
+  <ul class="ok">
+    <li>Je werkt in je eigen lab-repo met <strong>Mijn Declaratie</strong>. <code>npm test</code> slaagt.</li>
+    <li>In Copilot Chat staat de standaard <strong>Agent</strong> geselecteerd.</li>
+    <li><strong>Python 3.11 of hoger</strong> en <strong>uv</strong> zijn geïnstalleerd. Controleer met <code>python --version</code> en <code>uv --version</code>. Lukt dat niet, volg dan de <a href="#handmatig">handmatige route</a>.</li>
+    <li>De <code>specify</code>-CLI van Spec Kit is geïnstalleerd (zie hieronder). Vaak heeft je trainer dat al gedaan.</li>
+    <li>Een eigen branch en een schone werkmap:</li>
+  </ul>
+  <div class="note">Gebruik de oefenrepo uit de vorige labs. De <a href="01%20-%20Mini-lab%20Custom%20Agent.html#vooraf">starter-app en installatie staan bij Lab 1</a>; pak hem niet opnieuw uit over bestaand werk. De app bevat Spec Kit niet: installeer die hieronder of volg de handmatige route.</div>
+  <div class="box"><div class="lbl"><span>Terminal: Spec Kit installeren (eenmalig)</span><button class="cp" type="button">Kopieer</button></div><pre>uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+specify version</pre></div>
+  <div class="box"><div class="lbl"><span>Terminal: branch voor dit lab</span><button class="cp" type="button">Kopieer</button></div><pre>git switch main
+git switch -c lab-sdd
+git status</pre></div>
+  <div class="note"><strong>Plan B:</strong> lukt de installatie niet binnen vijf minuten, gebruik dan de <a href="#handmatig">handmatige route</a>. Je doorloopt dezelfde stappen met gewone prompts. Zie ook <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Fallbacks.md#lab-7-spec-kit-niet-beschikbaar">Fallbacks</a>.</div>
+</section>
+
+<section class="step" id="stap-1">
+  <header><div class="num">1</div><h2>Zet Spec Kit in je repo</h2></header>
+  <p>Je voegt Spec Kit toe aan een bestaand project. Run het commando in de root van je repo, in de terminal van VS Code:</p>
+  <div class="box"><div class="lbl"><span>Terminal: Windows (PowerShell)</span><button class="cp" type="button">Kopieer</button></div><pre>specify init --here --force --integration copilot --script ps</pre></div>
+  <div class="box"><div class="lbl"><span>Terminal: macOS of Linux</span><button class="cp" type="button">Kopieer</button></div><pre>specify init --here --force --integration copilot --script sh</pre></div>
+  <div class="note"><code>--here</code> installeert in de huidige map. <code>--force</code> is nodig omdat de map niet leeg is; het kan bestanden vervangen op paden die Spec Kit zelf beheert. Daarom begin je met een schone werkmap: met <code>git status</code> zie je precies wat er is veranderd.</div>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git status</pre></div>
+  <p>Kijk mee:</p>
+  <ul>
+    <li>Er is een map <code>.specify/</code> bijgekomen met scripts en projectbestanden van Spec Kit.</li>
+    <li>Onder <code>.github/skills/</code> staan nieuwe mappen <code>speckit-…</code>, elk met een <code>SKILL.md</code>. Open er één: het is een uitgebreide, goed geschreven instructie. Spec Kit is dus vooral vakmanschap in tekst.</li>
+    <li>Zie je bestanden uit eerdere labs als <strong>gewijzigd</strong>, zoals agents of skills? Bekijk ze met <code>git diff</code> voordat je verdergaat.</li>
+  </ul>
+  <p>Typ in Copilot Chat <code>/speckit</code>. <strong>Verwacht resultaat:</strong> je ziet de commando's <code>/speckit-constitution</code>, <code>/speckit-specify</code>, <code>/speckit-clarify</code>, <code>/speckit-plan</code>, <code>/speckit-tasks</code>, <code>/speckit-analyze</code> en <code>/speckit-implement</code>.</p>
+  <div class="note">In de documentatie van Spec Kit staan de commando's als <code>/speckit.specify</code>, met een punt. Copilot gebruikt standaard skills, en die heten <code>/speckit-specify</code>, met een streepje. Het zijn dezelfde commando's.</div>
+  <p>Leg het vertrekpunt vast:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add -A
+git commit -m "Spec Kit toegevoegd"</pre></div>
+</section>
+
+<section class="step" id="stap-2">
+  <header><div class="num">2</div><h2>Leg de constitution vast</h2></header>
+  <p>De constitution geldt voor elke feature die nog komt. Je geeft de North Star en de bestaande afspraken uit de README mee. Plak in Copilot Chat:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>/speckit-constitution Mijn Declaratie is een app waarmee medewerkers onkosten vastleggen en indienen.
+
+North Star: het aantal declaraties per maand dat binnen 7 dagen na de uitgave compleet is ingediend.
+Tegenmetric: concepten die ouder worden dan 90 dagen zonder ingediend te zijn. Die moet naar nul.
+
+Principes:
+1. Bedrijfsregels (limieten, termijnen, keuzelijsten) staan alleen in public/js/config.js.
+2. Validatie en rekenregels zijn pure functies zonder DOM.
+3. De lagen blijven gescheiden: declaraties.js kent geen DOM, ui.js kent geen bedrijfsregels, app.js verbindt ze.
+4. Elke bedrijfsregel heeft een geautomatiseerde test. Tests worden vóór de implementatie geschreven en gebruiken een vaste datum voor vandaag.
+5. Geen frameworks en geen npm-dependencies: vanilla HTML, CSS en JavaScript met ES-modules.
+6. Toegankelijk en in begrijpelijk Nederlands: elk veld een label, meldingen via aria-live.
+
+Elke feature beschrijft in zijn succescriteria hoe hij bijdraagt aan de North Star of de tegenmetric.</pre></div>
+  <p>Kijk mee:</p>
+  <ul>
+    <li>Schrijft de agent naar <code>.specify/memory/constitution.md</code>?</li>
+    <li>Staan de North Star en de tegenmetric erin, en is principe 4 als harde eis geformuleerd (bijvoorbeeld met MUST of "moet")?</li>
+    <li>Heeft de constitution een versienummer en een datum gekregen?</li>
+  </ul>
+  <p><strong>Verwacht resultaat:</strong> een ingevulde <code>.specify/memory/constitution.md</code> met de zes principes, de North Star en de tegenmetric.</p>
+  <div class="note">Waarom de README overnemen? Die afspraken stonden er al, maar een agent leest ze alleen als iemand hem ernaar verwijst. In de constitution leest elk Spec Kit-commando ze automatisch mee.</div>
+</section>
+
+<section class="step" id="stap-3">
+  <header><div class="num">3</div><h2>Specificeer de feature</h2></header>
+  <p>Beschrijf <strong>wat</strong> en <strong>waarom</strong>, niet hoe. Noem geen bestanden, functies of techniek: dat komt in stap 5.</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>/speckit-specify Als medewerker wil ik bij een concept-declaratie zien hoeveel dagen ik nog heb om hem in te dienen, zodat ik geen onkosten misloop door de grens van 90 dagen. Een uitgave mag maximaal 90 dagen oud zijn.</pre></div>
+  <p>Spec Kit maakt een featuremap, bijvoorbeeld <code>specs/001-verloopwaarschuwing/</code>; de naam kiest de agent. Daarin staan <code>spec.md</code> en een kwaliteitschecklist <code>checklists/requirements.md</code>. Open <code>spec.md</code> en kijk mee:</p>
+  <ul>
+    <li>Zijn er user stories met een prioriteit (P1, P2 …) en acceptatiescenario's in de vorm Gegeven / Als / Dan?</li>
+    <li>Zijn de eisen genummerd (FR-001 …) en de succescriteria ook (SC-001 …)?</li>
+    <li>Verwijst een succescriterium naar de tegenmetric uit je constitution?</li>
+    <li>Staan er markeringen <code>[NEEDS CLARIFICATION: …]</code> in? Spec Kit zet er maximaal drie, alleen waar geen redelijke standaard bestaat.</li>
+  </ul>
+  <p><strong>Verwacht resultaat:</strong> een <code>spec.md</code> zonder techniek, met scenario's, eisen en succescriteria.</p>
+  <div class="note">Stelt de agent al tijdens <code>/speckit-specify</code> vragen, met opties A, B, C? Beantwoord ze met de antwoordkaart uit stap 4.</div>
+</section>
+
+<section class="step" id="stap-4">
+  <header><div class="num">4</div><h2>Zet open vragen dicht met clarify</h2></header>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>/speckit-clarify</pre></div>
+  <p>De agent stelt maximaal vijf vragen, één tegelijk, elk met een aanbevolen antwoord. De vragen formuleert het model zelf, dus ze verschillen per groep. Antwoord met deze <strong>antwoordkaart</strong>, zodat iedereen op dezelfde spec uitkomt:</p>
+  <table class="stack">
+    <thead><tr><th>Gaat de vraag over …</th><th>Antwoord</th></tr></thead>
+    <tbody>
+      <tr><td>vanaf wanneer je waarschuwt</td><td>Vanaf 14 dagen vóór de grens: de uitgave is 76 dagen of ouder.</td></tr>
+      <tr><td>waarvan je de dagen telt</td><td>Vanaf de datum van de uitgave, niet vanaf het moment van aanmaken.</td></tr>
+      <tr><td>of dag 90 nog mag</td><td>Ja. Tot en met 90 dagen mag, net als bij het aanmaken. Vanaf dag 91 is het concept verlopen.</td></tr>
+      <tr><td>een verlopen concept</td><td>Kan niet meer worden ingediend, ook niet via de gegevenslaag. Het toont "Verlopen" en kan alleen nog worden verwijderd.</td></tr>
+      <tr><td>de tekst van de melding</td><td>"Nog 14 dagen om in te dienen" … "Nog 1 dag om in te dienen"; op dag 90: "Laatste dag om in te dienen".</td></tr>
+      <tr><td>ingediende declaraties</td><td>Krijgen geen melding.</td></tr>
+      <tr><td>iets anders, zoals e-mail of notificaties</td><td>Nee, alleen een melding in de lijst. Kies anders het aanbevolen antwoord, als dat niet botst met de constitution.</td></tr>
+    </tbody>
+  </table>
+  <p>Kijk daarna in <code>spec.md</code>: onder <code>## Clarifications</code> staat per vraag "Q: … → A: …", en de eisen en scenario's zijn bijgewerkt.</p>
+  <h3>Laat het verschil zien</h3>
+  <p>Open <code>public/js/declaraties.js</code> en zoek de functie <code>dienIn</code>. Controleert die de datum van de uitgave?</p>
+  <p>Nee: een concept van 120 dagen oud kan vandaag gewoon worden ingediend. De regel van 90 dagen wordt alleen bij het aanmaken gecontroleerd. Een losse prompt "toon een verloopwaarschuwing" had een melding gebouwd en dit gat laten zitten. De vraag "wat gebeurt er met een verlopen concept?" maakt het zichtbaar, voordat er één regel code is geschreven.</p>
+  <p><strong>Verwacht resultaat:</strong> een spec met een sectie <code>## Clarifications</code> en zonder overgebleven <code>[NEEDS CLARIFICATION]</code>-markeringen.</p>
+</section>
+
+<section class="step" id="stap-5">
+  <header><div class="num">5</div><h2>Laat een plan en taken maken, en keur ze goed</h2></header>
+  <p>Nu pas komt het hoe. Geef de technische context mee:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>/speckit-plan Gebruik de bestaande structuur van Mijn Declaratie: vanilla JavaScript met ES-modules, geen nieuwe dependencies, tests met de ingebouwde test runner van Node via npm test. Nieuwe termijnen komen als constante in public/js/config.js. Hergebruik bestaande bestanden; maak geen nieuwe app of nieuwe map voor de code.</pre></div>
+  <p>Het plan staat in <code>plan.md</code> in je featuremap. Afhankelijk van de feature komen er ook <code>research.md</code>, <code>data-model.md</code> en <code>quickstart.md</code> bij. Lees het plan en <strong>keur het goed</strong>, net als in Lab 5. Controleer:</p>
+  <ul class="ok">
+    <li>Er komt geen npm-package bij.</li>
+    <li>De waarschuwingstermijn (14 dagen) komt als constante in <code>config.js</code>; de 90 dagen komen uit de bestaande <code>MAX_OUDERDOM_DAGEN</code>.</li>
+    <li>De rekenregel is een pure functie zonder DOM; <code>ui.js</code> toont alleen de uitkomst.</li>
+    <li><code>dienIn</code> weigert een verlopen concept, en dat wordt getest.</li>
+    <li>Er is een "Constitution Check" en die is zonder overtredingen.</li>
+  </ul>
+  <p>Klopt iets niet? Zeg het in de chat en laat het plan aanpassen. Daarna:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>/speckit-tasks</pre></div>
+  <p>Open <code>tasks.md</code>. De taken zijn genummerd (T001 …), gegroepeerd per user story, en <code>[P]</code> betekent: kan parallel. <strong>Staan de tests vóór de implementatie?</strong></p>
+  <div class="note">Het takensjabloon van Spec Kit neemt tests alleen op als de spec of jij erom vraagt. Staat principe 4 goed in de constitution, dan komen ze er vanzelf in. Ontbreken ze toch, dan zie je hier hoe een afspraak kan wegvallen. Vraag dan: "Neem tests op vóór de implementatie, zoals principe 4 van de constitution vereist."</div>
+  <p>Laat tot slot alles op samenhang controleren. Dit commando wijzigt niets:</p>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>/speckit-analyze</pre></div>
+  <p><strong>Verwacht resultaat:</strong> een goedgekeurd <code>plan.md</code>, een <code>tasks.md</code> met tests vóór de implementatie, en een analyse zonder bevindingen met de ernst CRITICAL.</p>
+  <details><summary>Zo ziet een stuk tasks.md er ongeveer uit</summary>
+    <p class="sample">Voorbeelduitvoer, verkort; die van jou wijkt af.</p>
+    <p><strong>Phase 3: User Story 1 – Resterende dagen zien (P1)</strong><br>
+    T004 [P] [US1] Test: concept van 75 dagen geeft geen melding<br>
+    T005 [P] [US1] Test: concept van 76 dagen geeft "Nog 14 dagen om in te dienen"<br>
+    T006 [P] [US1] Test: concept van 90 dagen geeft "Laatste dag om in te dienen"<br>
+    T007 [US1] Functie die de resterende dagen berekent, met de termijn uit config.js<br>
+    T008 [US1] Melding tonen in de lijst in ui.js, met aria-live</p>
+  </details>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add -A
+git commit -m "Spec, plan en taken verloopwaarschuwing"</pre></div>
+</section>
+
+<section class="step" id="stap-6">
+  <header><div class="num">6</div><h2>Laat de agent implementeren</h2></header>
+  <div class="box prompt"><div class="lbl"><span>Prompt</span><button class="cp" type="button">Kopieer</button></div><pre>/speckit-implement</pre></div>
+  <p>De agent werkt <code>tasks.md</code> fase voor fase af en vinkt taken af. VS Code vraagt toestemming voor terminalcommando's; lees wat je goedkeurt. Kijk mee:</p>
+  <ul>
+    <li>Schrijft hij de tests eerst, en falen die ook eerst?</li>
+    <li>Werkt hij de vinkjes in <code>tasks.md</code> bij?</li>
+    <li>Blijft hij binnen het plan, of past hij ongevraagd andere bestanden aan?</li>
+  </ul>
+  <p>Controleer zelf:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>npm test
+npm start</pre></div>
+  <p>Open <code>http://localhost:3000</code> en maak een concept met een uitgavedatum van 80 dagen geleden. <strong>Verwacht resultaat:</strong> alle tests zijn groen (meer dan de 12 basistests), en bij het concept staat "Nog 10 dagen om in te dienen".</p>
+  <div class="note">Een verlopen concept (91 dagen) kun je niet via het formulier maken: de validatie houdt het al tegen. Dat geval controleer je dus via de tests. Precies daarom moest <code>dienIn</code> zelf ook controleren.</div>
+</section>
+
+<section class="step" id="stap-7">
+  <header><div class="num">7</div><h2>Controleer: van spec naar test</h2></header>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git status
+git diff --stat HEAD</pre></div>
+  <p>Je verwacht wijzigingen in <code>config.js</code>, een rekenfunctie, <code>declaraties.js</code>, <code>ui.js</code> en de tests, plus de afgevinkte <code>tasks.md</code>. Geen <code>package.json</code> met nieuwe dependencies.</p>
+  <p>Traceer nu terug. Zoek bij elke grenswaarde de test, en bij die test de eis in <code>spec.md</code>:</p>
+  <table class="stack">
+    <thead><tr><th>Concept, uitgave … dagen oud</th><th>Verwacht</th><th>Test gevonden?</th><th>Eis (FR-…)</th></tr></thead>
+    <tbody>
+      <tr><td>75</td><td>Geen melding</td><td></td><td></td></tr>
+      <tr><td>76</td><td>"Nog 14 dagen om in te dienen"</td><td></td><td></td></tr>
+      <tr><td>89</td><td>"Nog 1 dag om in te dienen"</td><td></td><td></td></tr>
+      <tr><td>90</td><td>"Laatste dag om in te dienen"</td><td></td><td></td></tr>
+      <tr><td>91</td><td><span class="res n">Verlopen</span>, indienen geweigerd</td><td></td><td></td></tr>
+      <tr><td>Ingediend, 85</td><td>Geen melding</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p>Ontbreekt een test? Dan heb je een gat tussen spec en code gevonden. Leg vast wat er is:</p>
+  <div class="box"><div class="lbl"><span>Terminal</span><button class="cp" type="button">Kopieer</button></div><pre>git add -A
+git commit -m "Verloopwaarschuwing voor concepten"</pre></div>
+  <p><strong>Bespreek kort:</strong> de business wil voortaan al 21 dagen van tevoren waarschuwen. Wat pas je als eerste aan: <code>config.js</code> of <code>spec.md</code>? En wat gebeurt er met de spec als je alleen de code aanpast? Hoe ziet dat eruit in jouw team, waar specs vaak in Jira, Azure DevOps of Confluence staan?</p>
+</section>
+
+<section class="lesson">
+  <h2>Leermoment</h2>
+  <p>Bij Spec-Driven Development is de spec de bron van waarheid, niet de code. Wil je iets anders, dan pas je eerst de spec aan en laat je plan en code daaruit opnieuw afleiden.</p>
+  <p class="small">De constitution bewaakt het waarom, de spec het wat en het plan het hoe. Alleen de tests maken er een harde grens van.</p>
+</section>
+
+<section class="step" id="handmatig">
+  <header><div class="num">H</div><h2>Handmatige route: zonder Spec Kit</h2></header>
+  <p>Geen Python of uv, of verschijnen de <code>/speckit</code>-commando's niet? Doorloop dezelfde stappen met de standaard <strong>Agent</strong> en gewone prompts. De bestanden komen op vergelijkbare plekken.</p>
+  <table class="stack">
+    <thead><tr><th>Stap</th><th>Prompt</th></tr></thead>
+    <tbody>
+      <tr><td>2 Constitution</td><td>Maak <code>.github/instructions/constitution.instructions.md</code> met in de frontmatter <code>applyTo: "**"</code>. Schrijf daarin de constitution van dit project: [plak de tekst uit stap 2, zonder <code>/speckit-constitution</code>].</td></tr>
+      <tr><td>3 Specify</td><td>Schrijf <code>specs/001-verloopwaarschuwing/spec.md</code> voor deze story: [story uit stap 3]. Beschrijf alleen wat en waarom, geen techniek: user stories met prioriteit, acceptatiescenario's als Gegeven/Als/Dan, eisen FR-001 …, succescriteria SC-001 … en aannames. Markeer maximaal drie open punten als [NEEDS CLARIFICATION: …]. Schrijf geen code.</td></tr>
+      <tr><td>4 Clarify</td><td>Lees <code>specs/001-verloopwaarschuwing/spec.md</code>. Stel mij maximaal vijf vragen over onduidelijke punten, één tegelijk, elk met een aanbevolen antwoord. Verwerk mijn antwoorden in de spec onder <code>## Clarifications</code>.</td></tr>
+      <tr><td>5 Plan + Tasks</td><td>Maak <code>plan.md</code> en <code>tasks.md</code> in <code>specs/001-verloopwaarschuwing/</code>. [Plak de context uit stap 5.] Het plan noemt per bestand wat er verandert en controleert elk principe van de constitution. De taken zijn genummerd T001 …, met tests vóór de implementatie. Schrijf geen code. <em>Daarna keur je het plan zelf goed.</em></td></tr>
+      <tr><td>6 Implement</td><td>Voer de taken in <code>specs/001-verloopwaarschuwing/tasks.md</code> in volgorde uit en vink elke taak af. Schrijf eerst de tests en laat zien dat ze falen. Voer na elke fase <code>npm test</code> uit.</td></tr>
+    </tbody>
+  </table>
+  <p>Stap 7 doe je hetzelfde. Wat je hierbij merkt: Spec Kit is geen magie. Het zijn goede sjablonen, vaste stappen en scripts. De discipline zit in de volgorde, en die kun je ook zonder tool volgen. Een verschil: een <code>.instructions.md</code> met <code>applyTo: "**"</code> geldt in elke chat, terwijl de constitution van Spec Kit vooral door de <code>/speckit</code>-commando's wordt gelezen.</p>
+</section>
+
+<section class="step" id="problemen">
+  <header><div class="num">?</div><h2>Problemen oplossen</h2></header>
+  <table class="stack">
+    <thead><tr><th>Symptoom</th><th>Oplossing</th></tr></thead>
+    <tbody>
+      <tr><td><code>specify</code> wordt niet gevonden na de installatie</td><td>De map met uv-tools staat niet in je PATH. Voer <code>uv tool update-shell</code> uit en open een nieuwe terminal.</td></tr>
+      <tr><td><code>No such option: --integration</code></td><td>Je hebt een oude versie van de CLI. Installeer opnieuw met <code>uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git</code>.</td></tr>
+      <tr><td>De <code>/speckit</code>-commando's verschijnen niet in Chat</td><td>Controleer of de standaard <strong>Agent</strong> geselecteerd is en of <code>.github/skills/speckit-…</code> bestaat. Herlaad het venster met <strong>Developer: Reload Window</strong>. Lukt het dan nog niet, volg de handmatige route.</td></tr>
+      <tr><td>De agent meldt dat een <code>.ps1</code>-script niet mag draaien</td><td>De execution policy van PowerShell blokkeert lokale scripts. Vraag je trainer, of zet de policy voor je eigen account op <code>RemoteSigned</code>.</td></tr>
+      <tr><td><code>spec.md</code> noemt al bestanden, functies of frameworks</td><td>Dat hoort in het plan. Vraag: "Haal alle techniek uit de spec; beschrijf alleen wat en waarom."</td></tr>
+      <tr><td><code>tasks.md</code> bevat geen tests</td><td>Het sjabloon maakt tests optioneel. Vraag ze expliciet, met een verwijzing naar principe 4 van de constitution, en voer <code>/speckit-tasks</code> opnieuw uit.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="step" id="klaar">
+  <header><div class="num">✓</div><h2>Klaar wanneer</h2></header>
+  <ul class="ok">
+    <li><code>.specify/memory/constitution.md</code> bevat de North Star, de tegenmetric en de zes principes.</li>
+    <li><code>spec.md</code> bevat geen techniek, heeft een sectie <code>## Clarifications</code> en geen open <code>[NEEDS CLARIFICATION]</code>.</li>
+    <li>Je hebt <code>plan.md</code> gelezen en goedgekeurd vóór de implementatie; <code>tasks.md</code> zet tests vóór de code.</li>
+    <li><code>npm test</code> is groen, met tests voor de grenzen 75, 76, 90 en 91 dagen.</li>
+    <li><code>dienIn</code> weigert een verlopen concept.</li>
+    <li>Er zijn geen nieuwe dependencies bijgekomen.</li>
+  </ul>
+  <p>Vergelijk je uitkomst met <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/docs/Eindcheck.md">de eindcheck van de reeks</a>. Klaar met alle mini-labs? Test je kennis met <a href="oefenexamen.html">het mini-oefenexamen GH-600 (60 vragen)</a>.</p>
+</section>
+<!-- labnav:bottom:start -->
+<nav class="pager" aria-label="Vorige en volgende lab"><a class="prev" href="06%20-%20Mini-lab%20Break%20Your%20Agent.html" rel="prev"><small>← Vorige lab</small><strong>6. Break Your Agent</strong></a><a class="next" href="oefenexamen.html" rel="next"><small>Examen →</small><strong>Mini-oefenexamen GH-600</strong></a></nav>
+<!-- labnav:bottom:end -->
+</main>
+</div>
+</div>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.cp')) {
+    b.addEventListener('click', async () => {
+      const t = b.closest('.box').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Gekopieerd'; }
+      catch (e) { b.textContent = 'Selecteer en kopieer'; }
+      setTimeout(() => { b.textContent = 'Kopieer'; }, 1800);
+    });
+  }
+}
+</script>
+
+
+</body></html>
