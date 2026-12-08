@@ -210,6 +210,8 @@ input[type="checkbox"] { cursor: pointer; }
 .evaluation-table .status-cell[data-status="fail"] { color: var(--site-accent); }
 
 /* Standalone guide and compiled reference pages have fixed source colours. */
+:root[data-site-family="reference"] body { overflow-wrap: anywhere; }
+:root[data-site-family="reference"] .flex-1 { min-width: 0; }
 :root[data-site-family="guide"] body { color: var(--site-ink); }
 :root[data-site-family="guide"] body > header { background: var(--site-sidebar); color: #fff; }
 :root[data-site-family="guide"] :is(article, .kit-side, nav button) { background: var(--site-panel); color: var(--site-ink); border-color: var(--site-line); }

@@ -274,6 +274,15 @@ test('labgids bewaart alle vinkjes en houdt notities bij alles aanvinken en wiss
       assert.equal(Object.keys(saved.done).length, 11);
       assert.equal(document.querySelector('#done').checked, expected);
       assert.equal(document.querySelector('#notes').value, 'Mijn bewijs');
+      const restored = new JSDOM(html, { url: 'http://localhost/gh600-lab-guide.html', runScripts: 'outside-only' });
+      try {
+        restored.window.localStorage.setItem('gh600-guide-v1', JSON.stringify(saved));
+        restored.window.eval(inline);
+        restored.window.eval(presentationScript);
+        assert.equal(restored.window.document.querySelector('.complete-all-button').textContent,
+          expected ? 'Alle vinkjes wissen' : 'Alles aanvinken');
+        assert.equal(restored.window.document.querySelector('#notes').value, 'Mijn bewijs');
+      } finally { restored.window.close(); }
     }
   } finally { dom.window.close(); }
 });
