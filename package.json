@@ -1,0 +1,21 @@
+{
+  "name": "gh600-site-sync",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "site:download": "node .github/skills/site-download/scripts/download.mjs",
+    "site:compare": "node .github/skills/site-merge/scripts/compare.mjs",
+    "site:verify": "node .github/skills/site-verification/scripts/verify.mjs",
+    "site:test": "node --test .github/skills/site-download/scripts/*.test.mjs .github/skills/site-verification/scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "acorn": "^8.15.0",
+    "acorn-walk": "^8.3.4",
+    "parse5": "^7.3.0",
+    "postcss": "^8.5.6",
+    "postcss-value-parser": "^4.2.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

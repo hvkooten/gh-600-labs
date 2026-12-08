@@ -1,0 +1,26 @@
+---
+name: site-verification
+description: Verifieer lokale site-updates, bronverschillen, offline afhankelijkheden en bestaande functionaliteit.
+---
+
+# Onafhankelijk verifiëren
+
+- Controleer manifest, vergelijking en de lijst van lokale afwijkingen. Elke
+  gewijzigde of nieuwe bron moet zijn verwerkt of expliciet geblokkeerd.
+  Controleer dat eerdere lokale functies niet zijn overschreven.
+- Voer `npm run site:test` en `npm run site:verify -- <run-id>` uit. Het
+  laatste controleert de downloadkopie, niet de geïntegreerde website.
+  `site:test` controleert de lokale afwijkingen op alle bestaande labpagina's,
+  inclusief aanvinken, herladen, wissen en menustatus. De tests zijn verplicht:
+  een mislukte of ontbrekende test blokkeert acceptatie van de basis.
+  Controleer bestands- en fragmentlinks in HTML,
+  CSS en dynamisch gegenereerde menu's, ook vanaf geneste pagina's.
+- Test waar mogelijk de site via een lokale HTTP-server in de browser:
+  navigatie naar beide naslagpagina's, stylesheet en scripts, voortgang,
+  herladen en de lab-4-evaluatietabel. Stuur geen formulieren of persoonsgegevens.
+- Test met uitgeschakeld netwerk waar mogelijk. Meld alle nog online benodigde
+  resources, de bewust overgeslagen documenten en eventuele ontbrekende assets.
+  Controleer UTF-8 op foutieve tekens.
+- Geef concrete bevindingen en bewijs terug; meld beperkingen. Keur niet goed
+  wanneer bestanden ontbreken, tests falen, conflicten openstaan of checks
+  niet konden worden uitgevoerd.

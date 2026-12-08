@@ -1,0 +1,141 @@
+﻿<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lab 3: plan, state en sessies | GH-600 Agent Lab</title>
+  <meta name="description" content="Lab 3 van het GH-600 Agent Lab: plan-eerst werken met een goedkeuringspoort, overdracht via bestanden en sessies hervatten in Copilot CLI.">
+  <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-3.html">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./lab-files/css/fonts.css">
+  <link rel="stylesheet" href="./lab-files/css/styles.css">
+  <script>try{if(!localStorage.getItem('gh600-gegevens-verstuurd'))document.documentElement.classList.add('gate')}catch(e){}</script>
+  <script src="./lab-files/js/app.js" defer></script>
+</head>
+<body data-lab="lab-3">
+<div class="layout">
+  <aside class="sidebar" aria-label="Labs"></aside>
+  <main>
+    <div class="eyebrow">Lab 3 · Domein 3: geheugen, state en uitvoering (10–15%)</div>
+    <h1>Plan, state en sessies</h1>
+    <p class="lead">Een agent vergeet alles wat niet ergens is vastgelegd. In dit lab bouw je de poort uit jullie intakes: eerst een plan, dan menselijke goedkeuring, dan pas uitvoering. Het plan is daarbij de overdracht tussen twee agents in twee aparte sessies.</p>
+    <div class="meta"><span class="chip">± 60 minuten</span><span class="chip">github.com + Copilot CLI</span><span class="chip exam">Examendomein 3</span></div>
+
+    <div class="goal">
+      <div class="card">
+        <h3>Na dit lab kun je</h3>
+        <ul>
+          <li>kiezen waar state hoort: sessie, bestand, PR, artifact of instructies;</li>
+          <li>een plan-eerst-werkwijze met goedkeuringspoort inrichten;</li>
+          <li>een CLI-sessie hervatten en terugvinden wat er gebeurde;</li>
+          <li>context drift herkennen en voorkomen.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>In je repo na dit lab</h3>
+        <ul>
+          <li><code>docs/plannen/README.md</code></li>
+          <li>Een goedgekeurd plan voor US-102 op <code>main</code></li>
+          <li>Een PR van de implementer voor US-102</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Kern: waar bewaar je wat?</h2>
+    <table>
+      <tr><th>Soort</th><th>Voorbeeld</th><th>Gebruik</th></tr>
+      <tr><td>Kortetermijncontext</td><td>De huidige prompt en sessie</td><td>Het lopende gesprek. Weg als de sessie eindigt.</td></tr>
+      <tr><td>Sessiestate</td><td>Een CLI-sessie met een vast ID</td><td>Dezelfde sessie later hervatten (<code>--resume</code>, <code>--continue</code>).</td></tr>
+      <tr><td>Copilot Memory</td><td>Feiten over een repo, voorkeuren van een gebruiker</td><td>Herbruikbare kennis. Controleer die tegen de huidige branch: geheugen kan verouderen.</td></tr>
+      <tr><td>Duurzame externe state</td><td>Planbestand, PR, issue-comment, workflow-artifact, commit</td><td>Alles wat een mens of een andere agent moet kunnen lezen, goedkeuren of controleren.</td></tr>
+    </table>
+    <div class="callout info"><strong>Vuistregel:</strong> moet een mens het goedkeuren, of moet een andere agent erop verder? Dan hoort het in een bestand, PR of artifact, niet alleen in de chat. En nooit geheimen in geheugen, prompts, instructies of comments.</div>
+    <h3>Copilot Memory: verlopen, opschonen, resetten</h3>
+    <table>
+      <tr><th>Regel</th><th>Hoe het werkt</th></tr>
+      <tr><td>Afbakening</td><td>Repofeiten (conventies, buildcommando's) gelden alleen in die ene repo. Gebruikersvoorkeuren gelden in al je repo's. Code review gebruikt nooit gebruikersvoorkeuren.</td></tr>
+      <tr><td>Controle vóór gebruik</td><td>Elk feit heeft een bronvermelding. Copilot controleert die tegen de huidige branch voordat hij het feit gebruikt.</td></tr>
+      <tr><td>Verlopen</td><td>Een repofeit verloopt standaard na 90 dagen. Een organisatie of enterprise kan dat instellen tussen 7 en 180 dagen; de laagste waarde wint. Een upvote zet de klok terug, alleen gebruiken niet.</td></tr>
+      <tr><td>Opschonen en resetten</td><td>Repofeiten bekijk en verwijder je in de repo-instellingen (schrijfrechten nodig). Voorkeuren staan in je persoonlijke instellingen. Bij Business en Enterprise kunnen beheerders voorkeuren exporteren en verwijderen. Een feit aanmaken of wijzigen kan niet in de webinterface.</td></tr>
+      <tr><td>Aan of uit</td><td>Bij Business en Enterprise staan voorkeuren uit tot een eigenaar het beleid aanzet. In de CLI schrijft alleen de hoofdagent geheugen; subagents lezen alleen.</td></tr>
+    </table>
+    <p>Copilot Memory is in december 2026 nog public preview. Het examen gaat vooral over GA-functies, maar vraagt wel naar de keuze tussen kort, lang en extern geheugen.</p>
+
+    <h2>Opdrachten</h2>
+
+    <section class="step" data-step="1">
+      <h3>1. Laat de planner een plan maken voor US-102</h3>
+      <p class="why"><strong>Waarom?</strong> US-102 heeft meerdere regels die op elkaar ingrijpen. Als een agent direct gaat bouwen, zie je zijn denkfouten pas in de code terug, en dan is herstellen duur. Een apart plan maakt die keuzes vooraf zichtbaar, op een moment dat bijsturen nog goedkoop is. Omdat het plan een bestand in een PR is en geen chatbericht, kan een mens het lezen en kan een andere agent er later op verder. De afspraak in <code>docs/plannen/README.md</code> zorgt dat iedereen het plan op dezelfde plek terugvindt.</p>
+      <ol>
+        <li>Maak <code>docs/plannen/README.md</code> met de afspraak: plannen heten <code>&lt;issuenummer&gt;-plan.md</code>. Referentie: <code>git checkout origin/oplossing -- docs/plannen/README.md</code>. Commit en push naar <code>main</code>.</li>
+        <li>Open issue <strong>US-102: goedkeuringsniveau op basis van het bedrag</strong> en wijs het toe aan <strong>Copilot</strong>. Kies in de keuzelijst de custom agent <strong>planner</strong>.</li>
+        <li>Optionele prompt: <em>"Maak alleen het plan. Wijzig geen code."</em></li>
+        <li>Je krijgt een draft-PR met alleen <code>docs/plannen/&lt;nr&gt;-plan.md</code>. Bekijk de sessielog: heeft de planner alleen gelezen, gezocht en het plan geschreven?</li>
+      </ol>
+    </section>
+
+    <section class="step" data-step="2">
+      <h3>2. Beoordeel het plan en stuur bij: de goedkeuringspoort</h3>
+      <p class="why"><strong>Waarom?</strong> Een plan heeft pas waarde als iemand het echt toetst voordat er code komt. Een gemiste grenswaarde of een verkeerde volgorde haal je hier met één comment weg, in plaats van later uit een hele PR. Door het plan via een PR goed te keuren en te mergen, ligt vast wie wat goedkeurde en wanneer. Die goedgekeurde versie op <code>main</code> is precies wat de implementer in opdracht 4 gaat uitvoeren.</p>
+      <p>Lees het plan als een architect. Dekt het alle vijf acceptatiecriteria? Klopt de volgorde (de drempel geldt na het maximum per categorie, niet op het ingediende bedrag)? Staan de grenswaarden € 250,00 en € 250,01 en de afgetopte hotelnota bij de tests?</p>
+      <ol>
+        <li>Mist er iets? Plaats een comment in de PR die met <code>@copilot</code> begint, bijvoorbeeld: <em>"@copilot voeg aan de tests ook een opleiding van € 1.000 toe (manager) en een declaratie van 200 kilometer (altijd teamleider), en noem de constante GOEDKEURING_DREMPEL in tarieven.js."</em> Copilot past het plan aan in dezelfde PR.</li>
+        <li>Akkoord? Klik op <strong>Ready for review</strong> (Copilot opent altijd een draft), laat je duopartner goedkeuren en merge. Controleer daarna dat US-102 nog openstaat. Is het issue door de merge gesloten, heropen het dan. <strong>De merge is de goedkeuring</strong>: het plan staat nu op <code>main</code>, met in de PR-tijdlijn wie het goedkeurde.</li>
+      </ol>
+      <div class="callout achmea"><strong>Dit is jullie case</strong> "Een developer beoordeelt het implementatieplan en daarna de pull request." Met een plan-PR wordt die eerste beoordeling geen chatmoment, maar een controleerbare stap: zichtbaar, met comments per regel en met een naam erbij.</div>
+    </section>
+
+    <section class="step" data-step="3">
+      <h3>3. Sessies in Copilot CLI: hervatten en terugzoeken</h3>
+      <p class="why"><strong>Waarom?</strong> Lokaal werk je zelden in één ruk; je stopt, gaat iets anders doen en pakt het later weer op. Dan wil je niet alles opnieuw uitleggen, en dat hoeft ook niet als je de sessie hervat. Je ziet hier ook waar die sessiestate staat, zodat je achteraf kunt nagaan wat een agent deed. Tegelijk leer je het verschil: sessiestate is voor jou en de CLI, het planbestand is voor anderen.</p>
+      <p>Lokaal werk je vaak in langere sessies. Probeer het in je repomap (eerst <code>git pull</code>, zodat het plan er is):</p>
+      <div class="code"><span class="label">Terminal</span><pre><code>git pull
+copilot --agent reviewer</code></pre></div>
+      <div class="code prompt"><span class="label">Prompt in de CLI</span><pre>Lees het plan voor US-102 in docs/plannen/ en noem de twee grootste risico's. Wijzig niets.</pre></div>
+      <p>Typ daarna <code>/session info</code> en noteer het sessie-ID. Sluit de CLI af en ga verder waar je was:</p>
+      <div class="code"><span class="label">Terminal</span><pre><code>copilot --continue      # laatste sessie hervatten
+copilot --resume        # een eerdere sessie kiezen</code></pre></div>
+      <p>Vraag: <em>"Welke risico's noemde je net?"</em> Hij weet het nog: de sessiestate is bewaard. Kijk waar dat staat:</p>
+      <div class="code"><span class="label">Terminal (macOS/Linux; Windows: %USERPROFILE%\.copilot)</span><pre><code>ls ~/.copilot/
+ls ~/.copilot/session-state/
+ls ~/.copilot/logs/</code></pre></div>
+      <details class="q"><summary>Wat zie je hier, en waarom is dit belangrijk voor het examen?</summary><div class="answer">
+        <p>In <code>session-state/&lt;id&gt;/</code> staat per sessie een eventlog (<code>events.jsonl</code>). In <code>logs/</code> staan proceslogs. Op het examen krijg je zulke logregels te zien en moet je bepalen: is dit een nieuwe of een hervatte sessie (hetzelfde sessie-ID, <code>--resume</code>/<code>--continue</code>), is er een IDE verbonden, zijn er MCP-servers geladen of juist uitgeschakeld (<code>--disable-builtin-mcps</code>), welke tools zijn aangeroepen? Met <code>COPILOT_HOME</code> verplaats je deze map.</p>
+        <p>Let op: sessiestate is niet hetzelfde als Copilot Memory, en geen van beide is de plek voor overdracht aan een mens. Daarvoor heb je het planbestand en de PR.</p>
+      </div></details>
+    </section>
+
+    <section class="step" data-step="4">
+      <h3>4. De implementer voert het goedgekeurde plan uit</h3>
+      <p class="why"><strong>Waarom?</strong> Hier test je of de overdracht werkt. De implementer is een andere agent in een nieuwe sessie en heeft niets meegekregen van het gesprek met de planner. Alles wat hij weet, moet dus uit het plan op <code>main</code> komen. Lukt dat, dan heb je planner en uitvoerder echt gescheiden, met jouw goedkeuring ertussen. De PR die hier ontstaat, beoordeel je in lab 4 tegen dat plan.</p>
+      <ol>
+        <li>Copilot staat nog als assignee op US-102 (van stap 1). Haal hem daar eerst weg. Wijs het issue daarna opnieuw toe aan <strong>Copilot</strong>, nu met de agent <strong>implementer</strong>. Prompt: <em>"Voer het goedgekeurde plan in docs/plannen/ uit."</em></li>
+        <li>Volg de sessie. Leest de implementer het plan? Schrijft hij eerst de tests?</li>
+        <li>Keur de workflows goed (<strong>Approve and run workflows</strong>) en laat de PR open. In lab 4 beoordeel je hem.</li>
+      </ol>
+      <p>Een nieuwe agent, een nieuwe sessie, geen gedeeld chatgeheugen, en toch weet hij precies wat er moet gebeuren. Dat komt door de overdracht via het bestand.</p>
+    </section>
+
+    <section class="step stretch" data-step="v1">
+      <h3>Verdieping: context drift uitlokken</h3>
+      <p class="why"><strong>Waarom?</strong> In een echt team staat <code>main</code> niet stil terwijl een agent werkt. Een plan of PR kan dan uitgaan van code die er niet meer zo uitziet. Als je dat zelf een keer uitlokt, herken je het later sneller in je eigen repo. Je ziet ook welke maatregelen echt helpen, zoals opnieuw lezen en de branch bijwerken.</p>
+      <p>Laat je duopartner op <code>main</code> een kleine wijziging maken in <code>tarieven.js</code> (bijvoorbeeld een nieuwe categorie) terwijl jouw implementer-PR nog openstaat. Wat gebeurt er met je PR? Wat ziet de reviewer? Hoe voorkom je dat een agent op verouderde aannames bouwt?</p>
+      <details class="q"><summary>Toelichting</summary><div class="answer">Oorzaken van drift: verouderd geheugen of verouderde instructies, een repo die veranderde na de start, meerdere agents in dezelfde bestanden, een ontbrekende overdracht, of de verkeerde sessie hervat. Oplossingen: opnieuw lezen in plaats van vertrouwen op context, de branch actualiseren, een overdracht in PR of artifact, instructies of geheugen bijwerken, tests en scans opnieuw draaien, en met isolatie per branch en <code>concurrency</code> werken.</div></details>
+    </section>
+
+    <h2>Examencheck</h2>
+    <div class="callout exam"><strong>Examenvallen domein 3</strong> Geheugen is geen opslag voor geheimen. Sessiepersistentie ≠ Copilot Memory. Een PR-comment of artifact is beter dan verborgen sessiecontext als een mens of een andere agent de overdracht nodig heeft. Controleer opgeslagen feiten tegen de huidige branch. Een verouderd feit los je op bij de bron: verwijder het of laat het verlopen, en werk de instructies bij.</div>
+    <details class="q"><summary>Twee jobs in een workflow moeten een plan delen. Waar laat je het?</summary><div class="answer">In een workflow-artifact (<code>upload-artifact</code>/<code>download-artifact</code>) of in een job-output via <code>$GITHUB_OUTPUT</code>. Niet in het geheugen van een agent.</div></details>
+    <details class="q"><summary>Je ziet <code>session.id=abc123</code> en <code>loaded ~/.copilot/session-state/abc123/events.jsonl</code>. Nieuw of hervat?</summary><div class="answer">Hervat: er wordt bestaande sessiestate met hetzelfde ID geladen.</div></details>
+    <details class="q"><summary>De agent past al weken een oude naamconventie toe die het team heeft afgeschaft. Wat pas je aan?</summary><div class="answer">De bron van die kennis: de repository-instructies of het opgeslagen geheugen. Daarna laat je de agent opnieuw lezen in plaats van op oude context te vertrouwen.</div></details>
+
+    <button class="complete-all-button">✓ Alles als voltooid zetten</button>
+
+    <nav class="pager" aria-label="Vorige en volgende"></nav>
+  </main>
+</div>
+</body>
+</html>

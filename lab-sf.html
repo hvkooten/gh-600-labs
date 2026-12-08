@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<!-- saved from url=(0068)https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-sf.html -->
+<html lang="nl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bonuslab: Software factory met zeven agents | GH-600 Agent Lab</title>
+  <meta name="description" content="Bonuslab van het GH-600 Agent Lab: een feature van issue tot PR met zeven gespecialiseerde agents, een menselijke goedkeuringspoort, bevroren acceptatietests en een mutatietest.">
+  <link rel="canonical" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-sf.html">
+  <link rel="icon" href="https://www.skills4-it.nl/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link rel="stylesheet" href="./lab-files/css/fonts.css">
+  <link rel="stylesheet" href="./lab-files/css/styles.css">
+  <script>try{if(!localStorage.getItem('gh600-gegevens-verstuurd'))document.documentElement.classList.add('gate')}catch(e){}</script>
+  <script src="./lab-files/js/app.js" defer=""></script>
+</head>
+<body data-lab="lab-sf">
+<div class="layout">
+  <aside class="sidebar" aria-label="Labs">
+      <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand" href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/">GH-600 Agent Lab</a>
+      <div class="brand-sub">Van user story naar gecontroleerde PR</div>
+      <div class="progress" aria-hidden="true"><i style="width: 19%;"></i></div>
+      <div class="brand-sub" data-voortgang="">7 van 37 stappen afgerond</div>
+      <ul class="nav"><li data-nav="index"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/"><span class="num"><span>★</span></span>Start</a></li><li data-nav="labgids"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/gh600-lab-guide.html"><span class="num"><span>G</span></span>Labgids: Agentic Software Factory</a></li><li data-nav="lab-0" class="done"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html"><span class="num"><span>0</span></span>Voorbereiding</a></li><li data-nav="lab-1"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-1.html"><span class="num"><span>1</span></span>Van melding naar agenttaak</a></li><li data-nav="lab-2"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-2.html"><span class="num"><span>2</span></span>Instructies, agents en tools</a></li><li data-nav="lab-3"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-3.html"><span class="num"><span>3</span></span>Plan, state en sessies</a></li><li data-nav="lab-4"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-4.html"><span class="num"><span>4</span></span>Evalueren en bijsturen</a></li><li data-nav="lab-5"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-5.html"><span class="num"><span>5</span></span>Meerdere agents</a></li><li data-nav="lab-6"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-6.html"><span class="num"><span>6</span></span>Guardrails en bewijs</a></li><li data-nav="lab-7"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-7.html"><span class="num"><span>7</span></span>Eindopdracht</a></li><li data-nav="lab-mcp"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-mcp.html"><span class="num"><span>M</span></span>Bonus: MCP in de praktijk</a></li><li data-nav="lab-aw"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-aw.html"><span class="num"><span>W</span></span>Bonus: Agentic Workflows</a></li><li data-nav="lab-sf"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-sf.html" aria-current="page"><span class="num"><span>F</span></span>Bonus: Software factory</a></li><li data-nav="examen"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html"><span class="num"><span>E</span></span>Examenvoorbereiding</a></li><li data-nav="naslag-frontend"><a href="./github-copilot-customization.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (frontend)</a></li><li data-nav="naslag-backend"><a href="./github-copilot-customization-backend.html"><span class="num"><span>N</span></span>Naslag: Copilot customization (backend)</a></li></ul>
+      <div class="sidebar-foot">
+        Starter-repo: <a href="https://github.com/RemseyMailjard/gh-600-agent-lab" target="_blank" rel="noopener">gh-600-agent-lab</a><br>
+        Trainer: Remsey Mailjard, <a href="https://www.skills4-it.nl/" target="_blank" rel="noopener">Skills4-IT</a>
+      </div></aside>
+  <main>
+    <div class="eyebrow">Bonuslab · Domein 4, 5 en 6 · Software factory</div>
+    <h1>Een software factory: zeven agents van issue tot PR</h1>
+    <p class="lead">In lab 5 stuurde één orchestrator een paar specialisten aan. Hier ga je verder: zeven agents met elk één rol en minimale tools, een stop waarop jij goedkeurt, acceptatietests die een onafhankelijke agent schrijft voordat er code is, en twee engineers die tegelijk werken zonder elkaars bestanden aan te raken. Aan het eind bewijs je met een mutatietest dat je tests echt iets vangen. En je beoordeelt eerlijk of al die coördinatie het waard was.</p>
+    <div class="meta"><span class="chip">± 120 minuten</span><span class="chip">In je duo of trio</span><span class="chip">VS Code + terminal</span><span class="chip exam">Domein 4: evaluatie · 5: multi-agent · 6: bewijs</span></div>
+
+    <div class="goal">
+      <div class="card">
+        <h3>Na dit lab kun je</h3>
+        <ul>
+          <li>werk verdelen over agents met één rol en minimale tools;</li>
+          <li>een menselijke goedkeuringspoort inbouwen en vastleggen;</li>
+          <li>implementatie en verificatie scheiden met bevroren acceptatietests;</li>
+          <li>agents parallel laten werken via een contract en gescheiden bestandseigendom;</li>
+          <li>met een mutatietest aantonen dat je tests een fout vangen;</li>
+          <li>de kosten van coördinatie afwegen tegen wat het oplevert.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>In je repo na dit lab</h3>
+        <ul>
+          <li><code>.github/agents/sf-*.agent.md</code> (8 agents)</li>
+          <li><code>.github/prompts/feature-fabriek.prompt.md</code></li>
+          <li><code>docs/features/F-201/</code> met story, contract, rapporten en <code>state.md</code></li>
+          <li><code>test/acceptatie/f-201-thuiswerk.test.js</code></li>
+          <li>Een PR met bewijs, door je duopartner gereviewd</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flow">Issue F-201: thuiswerkplek declareren
+  ▼
+sf-researcher            leest alleen         → research.md
+sf-story-writer          leest alleen         → user-story.md (AC-001 …)
+sf-architect             leest alleen         → api-contract.md, technisch-ontwerp.md
+  ■ STOP: jij keurt story en contract goed     (commit in state.md)
+  ▼
+sf-verifier ONTWERP      eigen worktree, alleen story + contract
+                         → acceptatietests, rood, bevroren
+  ▼
+sf-rekenregel-engineer ‖ sf-api-engineer       elk een eigen branch en eigen bestanden
+  ▼
+jij integreert
+  ▼
+sf-verifier UITVOEREN    → verificatierapport.md
+sf-validator             leest alleen         → READY / CHANGES REQUIRED / BLOCKED
+  ▼
+PR met bewijs → CI → review door je duopartner → merge door een mens</div>
+
+    <div class="callout warn"><strong>Eerlijk over deze kit.</strong> De agents zijn niet met elke versie van Copilot getest. Welke toolnamen werken en of een agent een andere agent als subagent kan aanroepen, verschilt per versie van VS Code. Daarom doe je eerst de <strong>handmatige route</strong>: jij kiest per stap de agent en bewaart het resultaat. De automatische route met de orchestrator probeer je in de verdieping. En onthoud: een prompt of agentinstructie is geen beveiliging. Echte grenzen zijn aparte worktrees, branchregels, verplichte checks en menselijke review.</div>
+
+    <h2>Wat heb je nodig?</h2>
+    <table>
+      <tbody><tr><th>Wat</th><th>Waarvoor</th></tr>
+      <tr><td>Je repo <code>Skills4-IT/gh-600-agent-lab-NN</code> uit <a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-0.html">lab 0</a>, lokaal gekloond</td><td>Hierin bouw je de feature. Liefst na lab 5; lab 2 is het minimum.</td></tr>
+      <tr><td>VS Code met GitHub Copilot Chat, ingelogd met je <code>cursistNN</code>-account</td><td>De custom agents uit de kit</td></tr>
+      <tr><td>Node.js 22 en git</td><td><code>npm run check</code> en worktrees</td></tr>
+    </tbody></table>
+    <div class="callout info"><strong>Staat de ruleset uit lab 6 op <code>main</code>?</strong> Prima: je werkt de hele tijd op branches en eindigt met een PR. Door CODEOWNERS keurt je duopartner hem goed.</div>
+
+    <h2>Kern: wanneer is een factory het waard?</h2>
+    <table>
+      <tbody><tr><th>Principe</th><th>Waarom</th><th>Waar in dit lab</th></tr>
+      <tr><td>Eén rol, minimale tools</td><td>Een agent die alleen leest, kan niets slopen. Je ziet aan de tools wat hij mag.</td><td>Stap 1</td></tr>
+      <tr><td>Menselijke goedkeuring vóór code</td><td>Een fout in de story kost later het meest</td><td>Stap 3</td></tr>
+      <tr><td>Verificatie los van implementatie</td><td>Wie de code schrijft, test vaak wat hij bouwde, niet wat er gevraagd werd</td><td>Stap 4 en 7</td></tr>
+      <tr><td>Contract en gescheiden bestanden</td><td>Alleen dan kunnen twee agents tegelijk werken zonder conflicten</td><td>Stap 5 en 6</td></tr>
+      <tr><td>Bewijs in plaats van beweringen</td><td>"Tests geslaagd" zonder uitvoer is geen bewijs</td><td>Stap 6 tot 8</td></tr>
+    </tbody></table>
+    <div class="callout warn"><strong>Niet doen</strong> voor een fout van één regel, voor werk dat alleen na elkaar kan, of als het samenvoegen en controleren meer tijd kost dan het bouwen. In stap 9 meet je dat.</div>
+
+    <h2>Opdrachten</h2>
+
+    <section class="step" data-step="1"><input type="checkbox" class="check" aria-label="Afgerond: 1. Zet de kit in je repo en maak het issue">
+      <h3>1. Zet de kit in je repo en maak het issue</h3>
+      <p class="why"><strong>Waarom?</strong> Een factory begint met afspraken over wie wat mag. Door de tools van de agents naast elkaar te leggen, zie je dat de meeste alleen lezen en dat maar een paar iets kunnen wijzigen. Die verdeling is de basis voor de rest van het lab. De eigen branch, het issue en de map <code>docs/features/F-201/</code> geven elk resultaat een vaste plek, zodat je aan het eind kunt laten zien hoe de feature tot stand kwam.</p>
+      <p>Maak een branch voor de feature en haal de kit op. De kit zet 8 agents, een promptbestand, instructies voor de acceptatietests en sjablonen in je repo. De namen beginnen met <code>sf-</code>, zodat ze niet botsen met je agents uit lab 2 en 5.</p>
+      <div class="code"><span class="label">Terminal, in je repo</span><pre><code>git switch main
+git pull
+git switch -c factory/f-201</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <div class="code"><span class="label">macOS, Linux of Git Bash</span><pre><code>curl -LO https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/downloads/software-factory-kit.zip
+unzip -o software-factory-kit.zip
+rm software-factory-kit.zip</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <div class="code"><span class="label">PowerShell op Windows</span><pre><code>curl.exe -LO https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/downloads/software-factory-kit.zip
+tar -xf software-factory-kit.zip
+Remove-Item software-factory-kit.zip</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <div class="code"><span class="label">Terminal</span><pre><code>git add .github docs
+git commit -m "Software factory-kit toegevoegd"</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Maak op github.com een issue met deze tekst en onthoud het nummer:</p>
+      <div class="code prompt"><span class="label">Issue</span><pre>Titel: F-201 Thuiswerkplek declareren
+
+Medewerkers mogen de inrichting van hun thuiswerkplek declareren (bureau,
+bureaustoel, scherm) in een nieuwe categorie: thuiswerk.
+
+- Tot en met € 500 wordt het bedrag volledig vergoed.
+- Boven € 500 gaat er een vaste eigen bijdrage van € 150 af.
+- Een negatief bedrag, een bedrag van nul of een ongeldig bedrag wordt geweigerd.
+- Het antwoord toont het ingediende bedrag, de eigen bijdrage en het uit te keren bedrag.
+- Een frontend wil de regel kunnen tonen: de API geeft daarvoor de grens en de eigen bijdrage.</pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Maak de map voor de feature:</p>
+      <div class="code"><span class="label">macOS, Linux of Git Bash</span><pre><code>mkdir -p docs/features/F-201
+cp docs/features/_sjablonen/*.md docs/features/F-201/</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <div class="code"><span class="label">PowerShell op Windows</span><pre><code>New-Item -ItemType Directory -Force docs/features/F-201
+Copy-Item docs/features/_sjablonen/*.md docs/features/F-201/</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Open de repo in VS Code. Open in Copilot Chat de lijst met agents: zie je de 8 <code>sf-</code>-agents? Open er een paar en vergelijk de regel <code>tools</code>:</p>
+      <table>
+        <tbody><tr><th>Agent</th><th>Tools</th><th>Bezit</th></tr>
+        <tr><td>sf-orchestrator</td><td>read, search, edit, agent</td><td><code>docs/features/**</code></td></tr>
+        <tr><td>sf-researcher, sf-story-writer, sf-architect, sf-validator</td><td>read, search</td><td>niets</td></tr>
+        <tr><td>sf-verifier</td><td>read, search, edit, execute</td><td><code>test/acceptatie/**</code></td></tr>
+        <tr><td>sf-rekenregel-engineer</td><td>read, search, edit, execute</td><td><code>src/vergoeding/**</code>, <code>test/vergoeding.test.js</code></td></tr>
+        <tr><td>sf-api-engineer</td><td>read, search, edit, execute</td><td><code>src/server.js</code>, <code>test/server.test.js</code></td></tr>
+      </tbody></table>
+      <details class="q"><summary>De verifier heeft <code>edit</code>, net als de engineers. Wat houdt hem uit <code>src/</code>?</summary><div class="answer">
+        <p>Alleen zijn instructie. De tool <code>edit</code> kent geen padbeperking: hij <em>kan</em> <code>src/</code> wijzigen. Dat is precies de waarschuwing uit de kit: een prompt is geen grens. Wat het wel afdwingt: je ziet in stap 5 per branch welke bestanden zijn gewijzigd, en de validator controleert het eigendom. In een echte omgeving voeg je een check in CI toe die faalt als een branch bestanden buiten zijn pakket raakt.</p>
+      </div></details>
+    </section>
+
+    <section class="step" data-step="2"><input type="checkbox" class="check" aria-label="Afgerond: 2. Research: wat raakt deze feature?">
+      <h3>2. Research: wat raakt deze feature?</h3>
+      <p class="why"><strong>Waarom?</strong> Wie niet weet wat een feature raakt, mist de valkuilen die al in de code zitten. Door eerst een researcher te laten lezen en jou te laten controleren, beginnen story en ontwerp bij feiten met pad en regelnummer. De researcher mag niets schrijven, dus in deze fase kan er niets kapotgaan. Zijn bevindingen bepalen in stap 3 wat er in de story komt en wat buiten scope valt.</p>
+      <p>Kies in Copilot Chat de agent <strong>sf-researcher</strong>, in een nieuwe chat:</p>
+      <div class="code prompt"><span class="label">Prompt aan sf-researcher</span><pre>Issue #&lt;nummer&gt; (F-201): medewerkers declareren hun thuiswerkplek in een nieuwe
+categorie thuiswerk. Tot en met € 500 volledig vergoed, daarboven € 150 eigen
+bijdrage. De API toont de regel. Breng in kaart welke code, tests en risico's
+dit raakt. Noem bij elke bewering het pad en het regelnummer.</pre><button type="button" class="copy">Kopieer</button></div>
+      <p>De researcher mag niets schrijven. Plak zijn antwoord zelf in <code>docs/features/F-201/research.md</code>. Controleer het:</p>
+      <ul>
+        <li>Noemt hij <code>src/vergoeding/tarieven.js</code> (<code>CATEGORIEEN</code>, <code>MAXIMUM_PER_CATEGORIE</code>), <code>src/vergoeding/bereken.js</code> (<code>berekenVergoeding</code>, <code>parseBedrag</code>), <code>src/server.js</code> en <code>test/vergoeding.test.js</code>?</li>
+        <li>Kloppen de regelnummers? Open er twee en kijk.</li>
+        <li>Ziet hij de twee valkuilen hieronder?</li>
+      </ul>
+      <details class="q"><summary>Welke twee risico's had de researcher moeten melden?</summary><div class="answer">
+        <p><strong>1. Alleen de categorie toevoegen is niet genoeg.</strong> <code>berekenVergoeding</code> zoekt <code>MAXIMUM_PER_CATEGORIE[categorie]</code> op. Voor <code>thuiswerk</code> is dat <code>undefined</code>, en <code>Math.min(bedrag, undefined)</code> geeft <code>NaN</code>. Dan krijgt de medewerker een leeg antwoord terug in plaats van een foutmelding.</p>
+        <p><strong>2. <code>parseBedrag</code> leest <code>"1.000,00"</code> als 1.</strong> Dat is de bekende fout uit US-104. Hij valt buiten F-201. De researcher moet hem noemen, maar niet oplossen. De story-writer zet hem onder <em>Buiten scope</em>.</p>
+      </div></details>
+    </section>
+
+    <section class="step" data-step="3"><input type="checkbox" class="check" aria-label="Afgerond: 3. Story en contract, daarna jouw goedkeuring">
+      <h3>3. Story en contract, daarna jouw goedkeuring</h3>
+      <p class="why"><strong>Waarom?</strong> Een fout in de story kost later het meest, omdat alle volgende stappen erop bouwen. Daarom keur je story en contract goed voordat er een test of regel code bestaat. Het contract is ook wat de twee engineers in stap 5 tegelijk laat werken. De commit-hash in <code>state.md</code> maakt je goedkeuring controleerbaar: iedereen ziet welke versie je hebt goedgekeurd.</p>
+      <p>Kies <strong>sf-story-writer</strong> in een nieuwe chat. Geef het issue en vraag om de user story volgens het sjabloon, op basis van <code>docs/features/F-201/research.md</code>. Plak het resultaat in <code>user-story.md</code>.</p>
+      <p>Kies daarna <strong>sf-architect</strong> en vraag om <code>api-contract.md</code> en <code>technisch-ontwerp.md</code> op basis van de story. Plak beide resultaten in de map.</p>
+      <p>Controleer de acceptatiecriteria tegen deze controlepunten. Ontbreekt er een, stuur de agent dan bij. Typ het niet zelf in.</p>
+      <table>
+        <tbody><tr><th>Ingediend</th><th>Eigen bijdrage</th><th>Uit te keren</th></tr>
+        <tr><td>€ 499</td><td>€ 0</td><td>€ 499</td></tr>
+        <tr><td>€ 500</td><td>€ 0</td><td>€ 500</td></tr>
+        <tr><td>€ 501</td><td>€ 150</td><td>€ 351</td></tr>
+        <tr><td>€ 1000</td><td>€ 150</td><td>€ 850</td></tr>
+        <tr><td>negatief, nul, <code>"abc"</code> of geen bedrag</td><td colspan="2">geweigerd: status 400 met een melding over het bedrag</td></tr>
+      </tbody></table>
+      <p>Controleer in het contract: een endpoint voor de regel (bijvoorbeeld <code>GET /regels/thuiswerk</code>), de vorm van <code>opbouw</code> in het antwoord van <code>POST /vergoeding</code>, en de namen van de gedeelde constanten. In het ontwerp moet elk bestand bij precies één pakket horen.</p>
+      <p><strong>Nu stop je.</strong> Lees story en contract als product owner. Akkoord? Leg het vast in <code>state.md</code> onder <em>Menselijke goedkeuring</em>: je naam, de tijd en "story en contract goedgekeurd". Commit dan:</p>
+      <div class="code"><span class="label">Terminal</span><pre><code>git add docs/features/F-201
+git commit -m "F-201: story en contract goedgekeurd"
+git rev-parse --short HEAD</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Zet die commit-hash in <code>state.md</code> en commit nog een keer. Vanaf nu is dit de afgesproken versie. Wijzigt het contract later, dan keur je opnieuw goed.</p>
+      <details class="q"><summary>De story-writer schrijft "boven of gelijk aan € 500 gaat er € 150 af". Wat doe je?</summary><div class="answer">
+        <p>Je keurt niet goed. Het issue zegt "tot en met € 500 volledig vergoed". € 500 zelf valt er dus binnen. Precies op zo'n grens gaat het in de code vaak mis (<code>&gt;</code> of <code>&gt;=</code>), en in stap 7 test je dat. Is een regel echt dubbelzinnig, dan hoort de agent een vraag te stellen. Kiezen is aan jou.</p>
+      </div></details>
+    </section>
+
+    <section class="step" data-step="4"><input type="checkbox" class="check" aria-label="Afgerond: 4. De verifier schrijft de tests, apart van de code">
+      <h3>4. De verifier schrijft de tests, apart van de code</h3>
+      <p class="why"><strong>Waarom?</strong> Wie de code schrijft, test vaak wat hij bouwde en niet wat er gevraagd werd. Daarom schrijft een aparte agent de tests, alleen vanuit story en contract en voordat er een implementatie is. Een test moet nu rood zijn, en om de goede reden, anders bewijst hij later niets. Door de tests met een commit te bevriezen, kun je in stap 6 aantonen dat niemand ze heeft afgezwakt.</p>
+      <p>De verifier mag alleen de story en het contract zien, niet de implementatie. Geef hem daarom een eigen worktree en een eigen VS Code-venster, met een lege chatgeschiedenis.</p>
+      <div class="code"><span class="label">Terminal, in je repo</span><pre><code>git worktree add ../f201-verifier -b factory/f-201-tests
+code ../f201-verifier</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Kies in het nieuwe venster <strong>sf-verifier</strong>:</p>
+      <div class="code prompt"><span class="label">Prompt aan sf-verifier</span><pre>Fase ONTWERP voor F-201. Gebruik alleen docs/features/F-201/user-story.md en
+docs/features/F-201/api-contract.md. Lees src/ niet. Schrijf per acceptatiecriterium
+minimaal één test in test/acceptatie/f-201-thuiswerk.test.js, via HTTP op
+maakServer(). Draai ze en laat zien dat ze falen.</pre><button type="button" class="copy">Kopieer</button></div>
+      <div class="code"><span class="label">Terminal, in ../f201-verifier</span><pre><code>node --test "test/acceptatie/**/*.test.js"</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Alles moet rood zijn. <strong>Is een test nu al groen?</strong> Dan bewijst hij niets. Grote kans dat het de test voor een negatief bedrag is: die krijgt nu al status 400, maar omdat <code>thuiswerk</code> nog een onbekende categorie is. Rood of groen om de verkeerde reden. Laat de verifier de test strenger maken, bijvoorbeeld zo:</p>
+      <div class="code"><span class="label">Fragment uit een goede test</span><pre><code>const res = await vergoeding({ categorie: 'thuiswerk', bedrag: -20 });
+assert.equal(res.status, 400);
+const { fout } = await res.json();
+// De fout moet over het bedrag gaan, niet over een onbekende categorie.
+assert.match(fout, /Bedrag/);</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Bevries de tests: commit ze, zet de hash in <code>state.md</code> onder <em>Bevroren tests</em>, en neem ze op in de featurebranch.</p>
+      <div class="code"><span class="label">Terminal, in ../f201-verifier</span><pre><code>git add test/acceptatie docs/features/F-201/state.md
+git commit -m "F-201: acceptatietests bevroren"
+git rev-parse --short HEAD</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <div class="code"><span class="label">Terminal, terug in je repo</span><pre><code>git merge --ff-only factory/f-201-tests</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <details class="q"><summary>Is de verifier nu echt geïsoleerd?</summary><div class="answer">
+        <p>Niet helemaal. In de worktree staat de hele repo, dus hij <em>kan</em> <code>src/</code> lezen. Er is alleen nog geen implementatie van F-201 om naar te kijken, en zijn instructie verbiedt het. Een worktree is geen beveiligde sandbox. Het bewijs dat hij zich aan de regel hield, staat in de chat: welke bestanden heeft hij gelezen? Voor echte isolatie gebruik je een aparte checkout met alleen de docs, of een cloud agent met een eigen omgeving.</p>
+      </div></details>
+    </section>
+
+    <section class="step" data-step="5"><input type="checkbox" class="check" aria-label="Afgerond: 5. Twee engineers tegelijk, elk in hun eigen bestanden">
+      <h3>5. Twee engineers tegelijk, elk in hun eigen bestanden</h3>
+      <p class="why"><strong>Waarom?</strong> Twee agents tegelijk laten werken scheelt alleen tijd als ze elkaar niet in de weg zitten. Het contract uit stap 3 en de verdeling van de bestanden maken dat mogelijk. Met de diff per branch controleer je of elke engineer in zijn eigen bestanden bleef, want een instructie alleen dwingt dat niet af. Je ziet ook wat parallel werken kost: een vast contract en een aparte integratiestap.</p>
+      <p>Maak voor elk pakket een eigen worktree vanaf de featurebranch, met de bevroren tests erin:</p>
+      <div class="code"><span class="label">Terminal, in je repo</span><pre><code>git worktree add ../f201-rekenregel -b factory/f-201-rekenregel factory/f-201
+git worktree add ../f201-api -b factory/f-201-api factory/f-201
+code ../f201-rekenregel
+code ../f201-api</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Verdeel het in je duo: de een werkt in het venster <code>f201-rekenregel</code> met <strong>sf-rekenregel-engineer</strong>, de ander in <code>f201-api</code> met <strong>sf-api-engineer</strong>. Werk tegelijk.</p>
+      <div class="code prompt"><span class="label">Prompt aan elke engineer</span><pre>Implementeer jouw pakket van F-201 volgens docs/features/F-201/technisch-ontwerp.md
+en docs/features/F-201/api-contract.md. Schrijf eerst je eigen tests en laat zien
+dat ze falen. Lever daarna je rapport op volgens het sjabloon.</pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Commit in elk venster het werk en het rapport (<code>rapport-rekenregel.md</code> of <code>rapport-api.md</code>). Laat <code>state.md</code> in deze worktrees met rust: dat bestand werk je alleen in je repo bij, anders krijg je bij het samenvoegen een conflict. Controleer dan of iedereen in zijn eigen bestanden bleef:</p>
+      <div class="code"><span class="label">Terminal, in je repo</span><pre><code>git diff --name-only factory/f-201...factory/f-201-rekenregel
+git diff --name-only factory/f-201...factory/f-201-api</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Verwacht: bij de rekenregel alleen <code>src/vergoeding/</code>, <code>test/vergoeding.test.js</code> en zijn rapport. Bij de API alleen <code>src/server.js</code>, <code>test/server.test.js</code> en zijn rapport. Staat er iets anders, of iets in <code>test/acceptatie/</code>? Dan is het eigendom geschonden. Laat het terugdraaien.</p>
+      <details class="q"><summary>De API-engineer importeert een constante die op zijn branch nog niet bestaat. Wat nu?</summary><div class="answer">
+        <p>Dat is normaal bij parallel werk: de constante komt uit het rekenregelpakket. Omdat de naam in het contract staat, kan hij er toch tegen bouwen. Zijn tests falen tot de integratie, en dat hoort hij in zijn rapport te melden. Dit is de prijs van parallel werken: je hebt een vast contract nodig, en de integratie is een aparte stap. Wijzigt een engineer de naam toch, dan breekt de integratie. Contractwijzigingen gaan daarom terug naar stap 3.</p>
+      </div></details>
+    </section>
+
+    <section class="step" data-step="6"><input type="checkbox" class="check" aria-label="Afgerond: 6. Integreren en de bevroren tests draaien">
+      <h3>6. Integreren en de bevroren tests draaien</h3>
+      <p class="why"><strong>Waarom?</strong> Pas na het samenvoegen weet je of de twee pakketten samen werken. De bevroren tests zijn hier de toets. De diff tegen de bevroren commit bewijst dat niemand ze heeft aangepast om groen te worden. Het verificatierapport legt per acceptatiecriterium vast wat er gebeurde, met de uitvoer erbij. Dat rapport heeft de validator in stap 8 nodig.</p>
+      <div class="code"><span class="label">Terminal, in je repo</span><pre><code>git switch factory/f-201
+git merge factory/f-201-rekenregel
+git merge factory/f-201-api
+npm run check
+node --test "test/acceptatie/**/*.test.js"</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Twee merges zonder conflict? Dan klopte de verdeling van de bestanden. Een conflict in een broncode-bestand betekent dat twee pakketten hetzelfde bestand raakten.</p>
+      <p>Bewijs nu dat niemand de bevroren tests heeft aangepast. Gebruik de hash uit <code>state.md</code>:</p>
+      <div class="code"><span class="label">Terminal</span><pre><code>git diff &lt;bevroren-commit&gt; -- test/acceptatie/</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Geen uitvoer betekent ongewijzigd. Kies daarna <strong>sf-verifier</strong> in fase UITVOEREN. Hij draait de tests en vult <code>verificatierapport.md</code>: per AC wat verwacht werd, wat er gebeurde, de status en de uitvoer als bewijs.</p>
+      <details class="q"><summary>Er faalt één acceptatietest. De rekenregel-engineer stelt voor de test aan te passen. Wat doe je?</summary><div class="answer">
+        <p>Nee. De test volgt de goedgekeurde story. Twee mogelijkheden: de code is fout, dan gaat de bevinding terug naar de engineer van dat pakket. Of de story of het contract is fout, dan ga je terug naar stap 3: nieuwe goedkeuring, en pas daarna past de verifier de test aan. Maximaal twee herstelrondes. Daarna stop je en meld je wat openstaat.</p>
+      </div></details>
+    </section>
+
+    <section class="step" data-step="7"><input type="checkbox" class="check" aria-label="Afgerond: 7. Mutatietest: vangen je tests een fout?">
+      <h3>7. Mutatietest: vangen je tests een fout?</h3>
+      <p class="why"><strong>Waarom?</strong> Een test die nooit faalt, geeft je vals vertrouwen. Met een bewuste fout op de grens van € 500 controleer je of je tests precies het geval vangen waar het in code vaak misgaat. Je ziet ook het verschil tussen de tests van de engineer en de onafhankelijke, bevroren tests. Het resultaat neem je in stap 8 mee als bewijs in de PR.</p>
+      <p>Groene tests zeggen alleen iets als ze rood worden zodra de code fout is. Maak de code expres fout: zoek in <code>src/vergoeding/</code> de vergelijking met de grens van € 500. Maak van <code>&gt;</code> een <code>&gt;=</code>.</p>
+      <div class="code"><span class="label">Terminal</span><pre><code>node --test "test/acceptatie/**/*.test.js"
+node --test "test/*.test.js"</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>De eerste regel draait de bevroren acceptatietests, de tweede alleen de bestaande tests en die van de engineers. Noteer welke tests de fout vangen. Draai de fout daarna terug en controleer dat alles weer groen is:</p>
+      <div class="code"><span class="label">Terminal</span><pre><code>git restore src/
+npm run check</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <details class="q"><summary>Wat had je moeten zien?</summary><div class="answer">
+        <p>De acceptatietest voor € 500 faalt: hij verwacht € 500 en krijgt € 350. In de referentie-oplossing blijven alle 16 oorspronkelijke tests van de repo groen. Zonder de onafhankelijke test was deze fout dus doorgeglipt.</p>
+        <p>Vangt ook een test van je rekenregel-engineer de fout? Mooi. Maar die test is van dezelfde agent als de code. Past hij de regel aan, dan kan hij zijn eigen test even makkelijk meeveranderen. De bevroren test kan hij niet aanraken. Daarom scheid je bouwen en controleren.</p>
+      </div></details>
+    </section>
+
+    <section class="step" data-step="8"><input type="checkbox" class="check" aria-label="Afgerond: 8. Validator en pull request">
+      <h3>8. Validator en pull request</h3>
+      <p class="why"><strong>Waarom?</strong> De validator heeft zelf niets gebouwd en kan niets wijzigen, dus hij kijkt zonder eigen belang naar het resultaat. Hij toetst de diff aan story, contract en rapporten en geeft één duidelijk oordeel. De PR bundelt het bewijs uit de vorige stappen, zodat je duopartner niet hoeft te vertrouwen op een bewering als ‘tests geslaagd’. Dat een mens reviewt en merget, is de laatste grens, en die neemt geen agent over.</p>
+      <p>Kies <strong>sf-validator</strong> in een nieuwe chat:</p>
+      <p>De validator heeft geen terminal. Haal de diff daarom zelf op en plak hem in de prompt:</p>
+      <div class="code"><span class="label">Terminal</span><pre><code>git diff main...factory/f-201</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <div class="code prompt"><span class="label">Prompt aan sf-validator</span><pre>Review F-201: issue #&lt;nummer&gt;, docs/features/F-201/user-story.md,
+api-contract.md, verificatierapport.md en state.md. De diff van
+main...factory/f-201 staat hieronder. De diff van test/acceptatie/ sinds de
+bevroren commit was leeg. Eindig met één oordeel.
+
+&lt;plak hier de diff&gt;</pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Plak het resultaat in <code>validatierapport.md</code>. Bij <strong>CHANGES REQUIRED</strong> gaat elke bevinding terug naar de agent van dat pakket, daarna draai je stap 6 opnieuw. Noteer de herstelrondes in <code>state.md</code>. Bij <strong>READY FOR HUMAN REVIEW</strong> push je en open je de PR:</p>
+      <div class="code"><span class="label">Terminal</span><pre><code>git add docs/features/F-201
+git commit -m "F-201: verificatie- en validatierapport"
+git push -u origin factory/f-201</code></pre><button type="button" class="copy">Kopieer</button></div>
+      <p>Zet in de PR-beschrijving: <code>Closes #&lt;nummer&gt;</code>, een tabel met per AC de status, de bevroren commit en de lege diff uit stap 6, het resultaat van de mutatietest, en wat er nog openstaat. Laat CI en je agent-reviewpipeline uit lab 5 draaien. Je duopartner reviewt. Niemand merget automatisch, ook geen agent.</p>
+    </section>
+
+    <section class="step" data-step="9"><input type="checkbox" class="check" aria-label="Afgerond: 9. Was het de moeite waard?">
+      <h3>9. Was het de moeite waard?</h3>
+      <p class="why"><strong>Waarom?</strong> Coördinatie kost tijd: meer agents, meer overdrachten en een aparte integratie. Een factory is alleen zinvol als die kosten opwegen tegen wat ze opleveren. Door tijd en ingrepen te noteren, baseer je dat oordeel op wat je hebt gemeten en niet op een gevoel. Zo kun je na de training onderbouwen voor welk werk je deze aanpak wel en niet kiest.</p>
+      <p>Vul in <code>state.md</code> onder <em>Tijd en ingrepen</em> in:</p>
+      <ul>
+        <li>hoeveel minuten je per stap kwijt was;</li>
+        <li>hoe vaak je een agent moest bijsturen, en waarom;</li>
+        <li>welke fouten de factory vond die één implementer had gemist, of andersom;</li>
+        <li>welke acceptatiecriteria nog openstaan.</li>
+      </ul>
+      <p>Bespreek in je duo: voor welk soort feature zou je dit opnieuw doen, en voor welk soort zeker niet?</p>
+      <div class="callout info"><strong>Met de groep.</strong> De trainer kan twee teams dezelfde feature laten bouwen met één implementer-agent, en twee teams met de factory. Zelfde issue, zelfde startcommit, zelfde tijd. De trainer draait daarna eigen tests die niet in jullie repo staan. Beoordeling: requirements 20, implementatie 20, onafhankelijke tests 20, mutatie gevangen 10, beveiliging en scope 10, bewijs en CI 10, reflectie 10. Ontbreekt het bewijs, dan is het geen voldoende. En vier teams zijn te weinig om te zeggen dat de aanpak het verschil maakte.</div>
+    </section>
+
+    <section class="step stretch" data-step="v1"><input type="checkbox" class="check" aria-label="Afgerond: Verdieping: de automatische route met de orchestrator">
+      <h3>Verdieping: de automatische route met de orchestrator</h3>
+      <p class="why"><strong>Waarom?</strong> In de praktijk wil je niet elke stap met de hand doorgeven, en een orchestrator kan dat overnemen. Of dat goed werkt, verschilt per versie van VS Code, zoals bovenaan in dit lab staat. Na de handmatige route weet je wat er moet gebeuren. Nu kun je beoordelen of de automatische route de stop voor jouw goedkeuring en de onafhankelijke tests overeind houdt. Dat is de echte toets: niet of hij sneller is, maar of de grenzen blijven staan.</p>
+      <p>Maak een nieuwe branch vanaf <code>main</code> en een kleine variant van het issue, bijvoorbeeld een categorie <code>fiets</code> met een eigen grens. Start dan de hele keten in één keer: kies <strong>sf-orchestrator</strong>, of typ in de chat <code>/feature-fabriek</code>.</p>
+      <ul>
+        <li>Roept hij de agents echt aan als subagent? Kijk in de chat welke agent elk deel uitvoerde. Doet de orchestrator het werk zelf, of schrijft hij code? Stop dan: dat mag hij niet.</li>
+        <li>Stopt hij voor jouw goedkeuring, of loopt hij door?</li>
+        <li>Werkt hij de verifier in een aparte werkruimte, of in dezelfde context als de engineers? Wat betekent dat voor de onafhankelijkheid van de tests?</li>
+        <li>Vergelijk tijd, ingrepen en kwaliteit met je handmatige route.</li>
+      </ul>
+    </section>
+
+    <h2>Examencheck</h2>
+    <div class="callout exam"><strong>Examenfeiten software factory</strong>
+      Geef elke agent één rol en alleen de tools die daarbij horen. Agents zonder <code>edit</code> en <code>execute</code> kunnen niets wijzigen. Een orchestrator met de tool <code>agent</code> coördineert en schrijft zelf geen code. Plaats een menselijke goedkeuring vóór het dure werk. Scheid implementatie en verificatie: tests uit de specificatie, bevroren voor de implementatie begint. Parallel werken kan alleen met een vast contract en gescheiden bestandseigendom. Instructies en prompts zijn geen beveiligingsgrens. Afdwingen doe je met permissies, branchregels, verplichte checks en review.</div>
+    <details class="q"><summary>Twee agents moeten tegelijk aan één feature werken. Wat heb je vooraf nodig?</summary><div class="answer">Een vastgesteld contract (interfaces, namen, foutcodes), een verdeling waarin elk bestand bij één agent hoort, en aparte branches of worktrees. Daarna een aparte integratiestap. Zonder die drie krijg je conflicten of werkt het ene deel niet met het andere.</div></details>
+    <details class="q"><summary>Alle tests zijn groen. Waarom is dat nog geen bewijs dat de feature klopt?</summary><div class="answer">De tests kunnen zijn geschreven door dezelfde agent als de code, ze kunnen zijn afgezwakt, of ze kunnen de grensgevallen missen. Bewijs vraagt om tests die onafhankelijk uit de specificatie komen, aantoonbaar ongewijzigd zijn (diff tegen de bevroren commit), en een fout vangen (mutatietest).</div></details>
+    <details class="q"><summary>Een agent heeft in zijn instructie "wijzig alleen src/vergoeding/". Is dat een guardrail?</summary><div class="answer">Een zwakke. Het model kan zich eraan houden, maar niets dwingt het af. Sterkere maatregelen: een hook die schrijfacties buiten het pad blokkeert (lab 6), een CI-check op gewijzigde paden per branch, CODEOWNERS en een ruleset die review verplicht.</div></details>    <button class="complete-all-button">✓ Alles als voltooid zetten</button>
+
+    <nav class="pager" aria-label="Vorige en volgende"><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/lab-aw.html">← Bonus: Agentic Workflows</a><a href="https://www.skills4-it.nl/online-leeromgeving/gh-600-lab/examen.html">Examenvoorbereiding →</a></nav>
+  </main>
+</div>
+
+
+</body></html>
+
+
